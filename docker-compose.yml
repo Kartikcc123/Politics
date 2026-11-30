@@ -32,6 +32,7 @@ services:
       - OCR_DPI=250
       - PYTHONUNBUFFERED=1
       - OMP_THREAD_LIMIT=1
+      - DISABLE_S3=true
 
 volumes:
   mongo_data:

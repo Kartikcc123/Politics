@@ -3,8 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 let s3Client = null;
+const s3Disabled = String(process.env.DISABLE_S3 || '').trim().toLowerCase() === 'true';
 
-if (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_S3_BUCKET) {
+if (!s3Disabled && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_S3_BUCKET) {
   s3Client = new S3Client({
     region: process.env.AWS_REGION || 'ap-south-1',
     credentials: {
