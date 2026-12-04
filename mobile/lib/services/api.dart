@@ -292,6 +292,14 @@ class Api {
                 body: json.encode(data),
               )),
           attempts: 1));
+  Future<Map<String, dynamic>> patch(String path, Map data) async =>
+      Map<String, dynamic>.from(await _withNetworkRetry<dynamic>(
+          () => _send(http.patch(
+                Uri.parse('$baseUrl$path'),
+                headers: headers,
+                body: json.encode(data),
+              )),
+          attempts: 1));
   Future<void> delete(String path) async => await _withNetworkRetry(
       () => _send(http.delete(Uri.parse('$baseUrl$path'), headers: headers)),
       attempts: 1);

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api_client.dart';
+import '../../core/caste_data.dart';
 import '../../core/contact_actions.dart';
 import '../../core/india_locations.dart';
 import '../../core/offline_voter_cache.dart';
@@ -132,6 +133,7 @@ class _VoterEditPageState extends State<VoterEditPage> {
     'municipality',
     'caste',
     'subCaste',
+    'gotra',
     'organizationPost',
     'organizationLevel',
     'occupation',
@@ -763,8 +765,9 @@ class _VoterEditPageState extends State<VoterEditPage> {
                 enabled: _canEditVoters),
             _field('organizationPost', 'राजनीतिक / सामाजिक पद'),
             _field('organizationLevel', 'पद स्तर (गाँव/मंडल/ब्लॉक/जिला)'),
-            _field('caste', 'जाति'),
-            _field('subCaste', 'उपजाति'),
+            _castePickerField(field: 'caste', label: 'जाति'),
+            _castePickerField(field: 'subCaste', label: 'उपजाति'),
+            _castePickerField(field: 'gotra', label: 'गोत्र'),
             _field('notes', 'टिप्पणी / विशेष जानकारी', lines: 4, full: true),
           ]),
         ]),
@@ -1242,6 +1245,69 @@ class _VoterEditPageState extends State<VoterEditPage> {
           : null,
     );
     return full ? _FullWidth(field) : field;
+  }
+
+  Widget _castePickerField({required String field, required String label}) {
+    final locked = _isFieldLocked(field);
+    Future<void> openPicker() async {
+      if (locked) return;
+      final prevCaste = (fields['caste']?.text ?? '').trim();
+      final prevSub = (fields['subCaste']?.text ?? '').trim();
+      final picked = await showCasteCascadePicker(
+        context,
+        field: field,
+        title: '$label चुनें (या नया जोड़ें)',
+        currentCaste: prevCaste,
+        currentSubCaste: prevSub,
+        allowClear: true,
+        allowCustomAdd: true,
+        clearLabel: 'खाली छोड़ें / साफ़ करें',
+      );
+      if (picked == null || !mounted) return;
+      setState(() {
+        fields[field]?.text = picked;
+        if (field == 'caste' && picked != prevCaste) {
+          fields['subCaste']?.clear();
+          fields['gotra']?.clear();
+        } else if (field == 'subCaste' && picked != prevSub) {
+          fields['gotra']?.clear();
+        }
+      });
+    }
+
+    return TextFormField(
+      controller: fields[field],
+      readOnly: true,
+      onTap: locked ? null : openPicker,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: 'चुनें या नया जोड़ें',
+        prefixIcon: const Icon(Icons.diversity_3_rounded, size: 20),
+        suffixIcon: locked
+            ? const Icon(Icons.lock_outline_rounded, size: 18)
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if ((fields[field]?.text ?? '').isNotEmpty)
+                    IconButton(
+                      tooltip: 'साफ़ करें',
+                      onPressed: () => setState(() {
+                        fields[field]?.clear();
+                        if (field == 'caste') {
+                          fields['subCaste']?.clear();
+                          fields['gotra']?.clear();
+                        }
+                      }),
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                    ),
+                  const Padding(
+                    padding: EdgeInsets.only(right: 8),
+                    child: Icon(Icons.arrow_drop_down_circle_outlined, size: 20),
+                  ),
+                ],
+              ),
+      ),
+    );
   }
 
   Widget _dateField(String key, String label) => TextFormField(

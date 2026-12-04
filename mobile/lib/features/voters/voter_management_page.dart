@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../../core/api_client.dart';
+import '../../core/caste_data.dart';
 import '../../core/contact_actions.dart';
 import '../../core/file_saver.dart';
 import '../../core/offline_voter_cache.dart';
@@ -25,6 +26,7 @@ import '../../widgets/voter_phonebook.dart'
 import '../families/family_members.dart';
 import 'voter_contact_actions.dart';
 import 'voter_edit_page.dart';
+import 'voter_spreadsheet_page.dart';
 import 'bulk_anubhag_editor_page.dart';
 
 class VoterManagementPage extends StatefulWidget {
@@ -1472,144 +1474,22 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     }
   }
 
-  static const Map<String, List<String>> _defaultCasteSubCastes = {
-    'जाट': ['चौधरी', 'पूनिया', 'बेनीवाल', 'कस्वां', 'गोदारा', 'महिया', 'सियाग', 'डूडी', 'मूंड', 'ताखर'],
-    'राजपूत': ['राठौड़', 'चौहान', 'शेखावत', 'सिसोदिया', 'भाटी', 'सोलंकी', 'पंवार', 'गहलोत'],
-    'ब्राह्मण': ['शर्मा', 'पारीक', 'जोशी', 'दाधीच', 'गौड़', 'पालीवाल', 'तिवारी'],
-    'गुर्जर': ['भाटी', 'कसाना', 'बैंसला', 'चंदीला', 'तंवर'],
-    'मीणा': ['जमींदार', 'चौकीदार', 'रावत', 'मीना'],
-    'कुम्हार / प्रजापत': ['प्रजापत', 'कुम्हार'],
-    'जांगिड़ / सुथार': ['जांगिड़', 'सुथार', 'खाती'],
-    'वैश्य / महाजन': ['अग्रवाल', 'जैन', 'माहेश्वरी', 'खंडेलवाल', 'ओसवाल'],
-    'माली / सैनी': ['माली', 'सैनी', 'कच्छवाहा'],
-    'कुमावत': ['कुमावत'],
-    'मेघवाल / SC': ['मेघवाल', 'बैरवा', 'रेगर', 'वाल्मीकि', 'बलाई'],
-    'भील / ST': ['भील', 'गरासिया', 'डामोर'],
-    'मुस्लिम': ['कायमखानी', 'पठान', 'खान', 'शेख', 'कुरैशी', 'मंसूरी'],
-    'यादव / अहीर': ['यादव', 'अहीर'],
-    'नाई / सेन': ['सेन', 'नाई'],
-    'तेली / राठौर': ['राठौर', 'साहू', 'तेली'],
-  };
-
   Future<String?> _pickCasteCascadeOption({
     required String field,
     required String title,
     String currentCaste = '',
     String currentSubCaste = '',
-  }) async {
-    final queryParams = <String, String?>{'field': field};
-    if (currentCaste.trim().isNotEmpty) {
-      queryParams['caste'] = currentCaste.trim();
-    }
-    if (field == 'gotra' && currentSubCaste.trim().isNotEmpty) {
-      queryParams['subCaste'] = currentSubCaste.trim();
-    }
-
-    final counts = <String, int>{};
-    try {
-      final res = await api.getQuery('/api/members/field-values', queryParams);
-      final items = (res['items'] as List? ?? const []);
-      for (final item in items) {
-        if (item is Map) {
-          final val = '${item['value'] ?? ''}'.trim();
-          final cnt = int.tryParse('${item['count'] ?? 0}') ?? 0;
-          if (val.isNotEmpty) counts[val] = cnt;
-        }
-      }
-    } catch (_) {}
-
-    final merged = <String>{...counts.keys};
-    if (field == 'caste') {
-      merged.addAll(_defaultCasteSubCastes.keys);
-    } else if (field == 'subCaste') {
-      if (currentCaste.isNotEmpty && _defaultCasteSubCastes.containsKey(currentCaste)) {
-        merged.addAll(_defaultCasteSubCastes[currentCaste]!);
-      } else if (currentCaste.isEmpty) {
-        for (final subs in _defaultCasteSubCastes.values) {
-          merged.addAll(subs);
-        }
-      }
-    }
-
-    final sorted = merged.toList()
-      ..sort((a, b) {
-        final ca = counts[a] ?? 0;
-        final cb = counts[b] ?? 0;
-        if (ca != cb) return cb.compareTo(ca);
-        return a.compareTo(b);
-      });
-
-    if (!mounted) return null;
-    final searchCtrl = TextEditingController();
-    final picked = await showDialog<String>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDlgState) {
-          final q = searchCtrl.text.trim().toLowerCase();
-          final filtered = q.isEmpty
-              ? sorted
-              : sorted.where((e) => e.toLowerCase().contains(q)).toList();
-          return AlertDialog(
-            title: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-            content: SizedBox(
-              width: 360,
-              height: 400,
-              child: Column(
-                children: [
-                  TextField(
-                    controller: searchCtrl,
-                    decoration: const InputDecoration(
-                      hintText: 'खोजें...',
-                      prefixIcon: Icon(Icons.search_rounded),
-                      isDense: true,
-                    ),
-                    onChanged: (_) => setDlgState(() {}),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: filtered.isEmpty
-                        ? const Center(child: Text('कोई विकल्प नहीं मिला'))
-                        : ListView.separated(
-                            itemCount: filtered.length + 1,
-                            separatorBuilder: (_, __) => const Divider(height: 1),
-                            itemBuilder: (_, idx) {
-                              if (idx == 0) {
-                                return ListTile(
-                                  dense: true,
-                                  leading: const Icon(Icons.clear_all_rounded, size: 18),
-                                  title: const Text('सभी (फ़िल्टर हटाएं)',
-                                      style: TextStyle(fontWeight: FontWeight.w700)),
-                                  onTap: () => Navigator.pop(ctx, ''),
-                                );
-                              }
-                              final val = filtered[idx - 1];
-                              final cnt = counts[val];
-                              return ListTile(
-                                dense: true,
-                                title: Text(val, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                trailing: cnt != null && cnt > 0
-                                    ? Text('$cnt',
-                                        style: const TextStyle(
-                                            color: Color(0xff64748b), fontWeight: FontWeight.w700))
-                                    : null,
-                                onTap: () => Navigator.pop(ctx, val),
-                              );
-                            },
-                          ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('बंद करें')),
-            ],
-          );
-        },
-      ),
-    );
-    searchCtrl.dispose();
-    return picked;
-  }
+  }) =>
+      showCasteCascadePicker(
+        context,
+        field: field,
+        title: title,
+        currentCaste: currentCaste,
+        currentSubCaste: currentSubCaste,
+        allowClear: true,
+        allowCustomAdd: false,
+        clearLabel: 'सभी (फ़िल्टर हटाएं)',
+      );
 
   Future<void> openPhoneFilters() async {
     var nextSupport = support;
@@ -3162,6 +3042,17 @@ class _VoterManagementPageState extends State<VoterManagementPage>
                 icon: const Icon(Icons.tune_rounded, color: navy),
               ),
               IconButton(
+                tooltip: 'एक्सेल शीट व्यू (तेज़ एडिट)',
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        VoterSpreadsheetPage(initialFilters: filterQuery),
+                  ),
+                ),
+                icon: const Icon(Icons.table_chart_rounded, color: blue),
+              ),
+              IconButton(
                 tooltip: 'नाम क्रम',
                 onPressed: () => showModalBottomSheet<void>(
                   context: context,
@@ -3353,6 +3244,145 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     }
   }
 
+  Future<void> _bulkCaste() async {
+    if (selectedIds.isEmpty) return;
+    String selectedCaste = '';
+    String selectedSubCaste = '';
+    String selectedGotra = '';
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlgState) => AlertDialog(
+          title: Text('जाति / उपजाति बदलें (${selectedIds.length} मतदाता)'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('जाति (Caste)'),
+                subtitle: Text(
+                  selectedCaste.isEmpty ? 'टैप करके चुनें या नई जोड़ें' : selectedCaste,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: selectedCaste.isEmpty ? muted : navy,
+                  ),
+                ),
+                trailing: const Icon(Icons.arrow_drop_down_circle_outlined),
+                onTap: () async {
+                  final v = await showCasteCascadePicker(
+                    ctx,
+                    field: 'caste',
+                    title: 'जाति चुनें',
+                    allowCustomAdd: true,
+                  );
+                  if (v != null) {
+                    setDlgState(() {
+                      if (v != selectedCaste) {
+                        selectedSubCaste = '';
+                        selectedGotra = '';
+                      }
+                      selectedCaste = v;
+                    });
+                  }
+                },
+              ),
+              const Divider(height: 1),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('उपजाति (Sub-Caste)'),
+                subtitle: Text(
+                  selectedSubCaste.isEmpty
+                      ? 'टैप करके चुनें या नई जोड़ें'
+                      : selectedSubCaste,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: selectedSubCaste.isEmpty ? muted : navy,
+                  ),
+                ),
+                trailing: const Icon(Icons.arrow_drop_down_circle_outlined),
+                onTap: () async {
+                  final v = await showCasteCascadePicker(
+                    ctx,
+                    field: 'subCaste',
+                    title: 'उपजाति चुनें',
+                    currentCaste: selectedCaste,
+                    allowCustomAdd: true,
+                  );
+                  if (v != null) {
+                    setDlgState(() {
+                      if (v != selectedSubCaste) selectedGotra = '';
+                      selectedSubCaste = v;
+                    });
+                  }
+                },
+              ),
+              const Divider(height: 1),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('गोत्र (Gotra)'),
+                subtitle: Text(
+                  selectedGotra.isEmpty ? 'टैप करके चुनें या नया जोड़ें' : selectedGotra,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: selectedGotra.isEmpty ? muted : navy,
+                  ),
+                ),
+                trailing: const Icon(Icons.arrow_drop_down_circle_outlined),
+                onTap: () async {
+                  final v = await showCasteCascadePicker(
+                    ctx,
+                    field: 'gotra',
+                    title: 'गोत्र चुनें',
+                    currentCaste: selectedCaste,
+                    currentSubCaste: selectedSubCaste,
+                    allowCustomAdd: true,
+                  );
+                  if (v != null) setDlgState(() => selectedGotra = v);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('रद्द करें'),
+            ),
+            FilledButton(
+              onPressed: (selectedCaste.isEmpty &&
+                      selectedSubCaste.isEmpty &&
+                      selectedGotra.isEmpty)
+                  ? null
+                  : () => Navigator.pop(ctx, true),
+              child: const Text('सब पर लागू करें'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await api.post('/api/members/bulk-caste', {
+        'memberIds': selectedIds.toList(),
+        if (selectedCaste.isNotEmpty) 'caste': selectedCaste,
+        if (selectedSubCaste.isNotEmpty) 'subCaste': selectedSubCaste,
+        if (selectedGotra.isNotEmpty) 'gotra': selectedGotra,
+      });
+      await OfflineVoterCache.clear();
+      if (!mounted) return;
+      setState(() => selectedIds.clear());
+      api.notifyDataChanged();
+      _refreshInPlace();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('चयनित मतदाताओं की जाति अपडेट हो गई')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('$error')));
+    }
+  }
+
   Widget? _buildStickySelectionBar() {
     if (selectedIds.isEmpty) return null;
     return Material(
@@ -3386,6 +3416,12 @@ class _VoterManagementPageState extends State<VoterManagementPage>
                   onPressed: _bulkHouse,
                   icon: const Icon(Icons.home_work_outlined, size: 16),
                   label: const Text('मकान नं.'),
+                ),
+                const SizedBox(width: 6),
+                FilledButton.tonalIcon(
+                  onPressed: _bulkCaste,
+                  icon: const Icon(Icons.diversity_3_rounded, size: 16),
+                  label: const Text('जाति'),
                 ),
                 const SizedBox(width: 6),
                 FilledButton.tonalIcon(

@@ -3,6 +3,7 @@ import base64
 import json
 import os
 import re
+import socket
 import sys
 import tempfile
 import time
@@ -110,18 +111,31 @@ def upload_batch(base_url: str, token: str, header: dict, members: list):
             time.sleep(2)
 
 
-def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int, total_files: int):
+def _api_json(url: str, token: str, method: str = "GET", body: dict = None):
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Authorization", f"Bearer {token}")
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int, total_files: int, on_event=None):
     part_num = extract_part_number(pdf_path)
     doc = pymupdf.open(str(pdf_path))
     total_pages = len(doc)
-    emit({
+    start_ev = {
         "type": "file_start",
         "file": pdf_path.name,
         "partNumber": part_num,
         "fileIndex": file_idx,
         "totalFiles": total_files,
         "totalPages": total_pages,
-    })
+    }
+    emit(start_ev)
+    if on_event:
+        on_event(start_ev)
 
     with tempfile.TemporaryDirectory(prefix="desktop-ocr-") as tmp_dir:
         tmp_path = Path(tmp_dir)
@@ -142,7 +156,10 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
             doc[page_idx].get_pixmap(dpi=200).save(page_img)
 
             if not ocr_worker.is_voter_page(ocr_worker.cv2.imread(page_img), page_no):
-                emit({"type": "page_done", "file": pdf_path.name, "page": page_no, "totalPages": total_pages, "synced": synced_count})
+                ev = {"type": "page_done", "file": pdf_path.name, "page": page_no, "totalPages": total_pages, "synced": synced_count}
+                emit(ev)
+                if on_event:
+                    on_event(ev)
                 continue
 
             page_hdr = ocr_worker.read_fixed_header(page_img, is_voter_page=True)
@@ -180,52 +197,156 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
                     synced_count += len(batch)
                     batch = []
 
-            emit({"type": "page_done", "file": pdf_path.name, "page": page_no, "totalPages": total_pages, "synced": synced_count})
+            ev = {"type": "page_done", "file": pdf_path.name, "page": page_no, "totalPages": total_pages, "synced": synced_count}
+            emit(ev)
+            if on_event:
+                if on_event(ev) == "cancelled":
+                    return synced_count
 
         if batch:
             upload_batch(base_url, token, cover_header, batch)
             synced_count += len(batch)
 
-    emit({"type": "file_done", "file": pdf_path.name, "partNumber": part_num, "synced": synced_count})
+    done_ev = {"type": "file_done", "file": pdf_path.name, "partNumber": part_num, "synced": synced_count}
+    emit(done_ev)
+    if on_event:
+        on_event(done_ev)
+    return synced_count
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Desktop Fast Folder PDF Sync (Laptop CPU -> VPS JSON API)")
-    parser.add_argument("--path", required=True, help="Folder path containing PDFs or a single PDF file path")
-    parser.add_argument("--base-url", required=True, help="Backend API base URL")
-    parser.add_argument("--token", required=True, help="Admin JWT token")
-    parser.add_argument("--parts", default="all", help="Optional part numbers e.g. '185,186' or '1-10' or 'all'")
-    args = parser.parse_args()
-
-    target = Path(args.path.strip().strip('"'))
+def run_folder_sync(path_str: str, parts_str: str, base_url: str, token: str, on_event=None):
+    target = Path(str(path_str or "").strip().strip('"'))
     if not target.exists():
-        emit({"type": "error", "message": f"Path not found: {target}"})
-        sys.exit(1)
+        raise FileNotFoundError(f"Path not found: {target}")
 
     if target.is_file() and target.suffix.lower() == ".pdf":
         pdfs = [target]
     elif target.is_dir():
         pdfs = sorted(target.glob("*.pdf"), key=lambda p: (int(extract_part_number(p)) if extract_part_number(p).isdigit() else 999999, p.name))
     else:
-        emit({"type": "error", "message": "Please select a valid PDF file or folder containing PDFs."})
-        sys.exit(1)
+        raise ValueError("Please select a valid PDF file or folder containing PDFs.")
 
-    allowed = parse_parts_filter(args.parts)
+    allowed = parse_parts_filter(parts_str)
     if allowed:
         pdfs = [p for p in pdfs if extract_part_number(p) in allowed]
 
     if not pdfs:
-        emit({"type": "error", "message": "No matching PDF files found in the selected path."})
-        sys.exit(1)
+        raise ValueError("No matching PDF files found in the selected path.")
 
-    emit({"type": "scan_done", "totalFiles": len(pdfs)})
+    scan_ev = {"type": "scan_done", "totalFiles": len(pdfs)}
+    emit(scan_ev)
+    if on_event:
+        on_event(scan_ev)
+    total_synced = 0
     for idx, pdf in enumerate(pdfs, 1):
         try:
-            process_single_pdf(pdf, args.base_url, args.token, idx, len(pdfs))
+            res_synced = process_single_pdf(pdf, base_url, token, idx, len(pdfs), on_event=on_event)
+            total_synced += res_synced or 0
         except Exception as err:
-            emit({"type": "file_error", "file": pdf.name, "message": str(err)})
+            err_ev = {"type": "file_error", "file": pdf.name, "message": str(err)}
+            emit(err_ev)
+            if on_event:
+                on_event(err_ev)
 
-    emit({"type": "all_done", "totalFiles": len(pdfs)})
+    all_ev = {"type": "all_done", "totalFiles": len(pdfs), "totalSynced": total_synced}
+    emit(all_ev)
+    if on_event:
+        on_event(all_ev)
+
+
+def watch_jobs(base_url: str, token: str):
+    worker_name = socket.gethostname()
+    claim_url = base_url.rstrip("/") + "/api/import/desktop-sync-jobs/claim"
+    emit({"type": "watch_ready", "message": f"Desktop CPU तैयार ({worker_name}) — मोबाइल जॉब की प्रतीक्षा में…"})
+    while True:
+        try:
+            claimed = _api_json(claim_url, token, method="POST", body={"workerName": worker_name})
+            job = claimed.get("job")
+            if not job:
+                time.sleep(3)
+                continue
+            job_id = job["_id"]
+            update_url = base_url.rstrip("/") + f"/api/import/desktop-sync-jobs/{job_id}"
+            state = {"synced": 0, "file_synced": 0}
+
+            def report(ev):
+                t = ev.get("type")
+                payload = {}
+                if t == "scan_done":
+                    payload = {"totalFiles": ev.get("totalFiles", 0), "message": f"कुल {ev.get('totalFiles', 0)} PDF मिलीं"}
+                elif t == "file_start":
+                    state["file_synced"] = 0
+                    payload = {
+                        "currentFileIndex": ev.get("fileIndex", 0),
+                        "totalFiles": ev.get("totalFiles", 0),
+                        "currentFile": ev.get("file", ""),
+                        "currentPage": 0,
+                        "totalPages": ev.get("totalPages", 0),
+                        "message": f"[{ev.get('fileIndex', 0)}/{ev.get('totalFiles', 0)}] {ev.get('file', '')}",
+                    }
+                elif t == "page_done":
+                    delta = int(ev.get("synced", 0) or 0) - state["file_synced"]
+                    if delta > 0:
+                        state["synced"] += delta
+                        state["file_synced"] = int(ev.get("synced", 0) or 0)
+                    payload = {
+                        "currentPage": ev.get("page", 0),
+                        "totalPages": ev.get("totalPages", 0),
+                        "totalSynced": state["synced"],
+                        "message": f"{ev.get('file', '')} पेज {ev.get('page', 0)}/{ev.get('totalPages', 0)} ({state['synced']} मतदाता)",
+                    }
+                elif t == "file_done":
+                    delta = int(ev.get("synced", 0) or 0) - state["file_synced"]
+                    if delta > 0:
+                        state["synced"] += delta
+                    payload = {"totalSynced": state["synced"], "message": f"✅ {ev.get('file', '')} पूरा"}
+                elif t == "all_done":
+                    payload = {"status": "completed", "totalSynced": state["synced"], "message": f"🎉 पूरा! {state['synced']} मतदाता अपलोड हुए"}
+                elif t == "file_error":
+                    payload = {"message": f"⚠️ {ev.get('file', '')}: {ev.get('message', '')}"}
+                if payload:
+                    try:
+                        updated = _api_json(update_url, token, method="PATCH", body=payload)
+                        if updated.get("job", {}).get("status") == "cancelled":
+                            return "cancelled"
+                    except Exception:
+                        pass
+                return None
+
+            try:
+                run_folder_sync(job.get("folderPath", ""), job.get("partsFilter", "all"), base_url, token, on_event=report)
+            except Exception as err:
+                try:
+                    _api_json(update_url, token, method="PATCH", body={"status": "failed", "message": f"❌ {err}"})
+                except Exception:
+                    pass
+        except Exception as loop_err:
+            emit({"type": "watch_error", "message": str(loop_err)})
+            time.sleep(5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Desktop Fast Folder PDF Sync (Laptop CPU -> VPS JSON API)")
+    parser.add_argument("--path", required=False, default="", help="Folder path containing PDFs or a single PDF file path")
+    parser.add_argument("--base-url", required=True, help="Backend API base URL")
+    parser.add_argument("--token", required=True, help="Admin JWT token")
+    parser.add_argument("--parts", default="all", help="Optional part numbers e.g. '185,186' or '1-10' or 'all'")
+    parser.add_argument("--watch", action="store_true", help="Poll backend queue for mobile-submitted folder jobs")
+    args = parser.parse_args()
+
+    if args.watch:
+        watch_jobs(args.base_url, args.token)
+        return
+
+    if not args.path:
+        emit({"type": "error", "message": "Please select a valid PDF file or folder containing PDFs."})
+        sys.exit(1)
+
+    try:
+        run_folder_sync(args.path, args.parts, args.base_url, args.token)
+    except Exception as err:
+        emit({"type": "error", "message": str(err)})
+        sys.exit(1)
 
 
 if __name__ == "__main__":

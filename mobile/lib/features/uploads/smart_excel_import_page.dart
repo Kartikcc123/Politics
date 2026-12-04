@@ -23,6 +23,7 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
   final corrections = <String, Map<String, String>>{};
   String? ward;
   String? booth;
+  bool updateOnly = true;
   bool busy = false;
   final List<PlatformFile> _queuedFiles = [];
   int _queueIndex = 0;
@@ -83,15 +84,18 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
 
   Future<void> validate() async {
     final result = await api.post(
-        '/api/import-previews/${preview!['previewId']}/validate',
-        {'mapping': mapping, 'corrections': corrections});
+        '/api/import-previews/${preview!['previewId']}/validate', {
+      'mapping': mapping,
+      'corrections': corrections,
+      'mode': updateOnly ? 'update_only' : 'upsert',
+    });
     setState(() => validation = result);
   }
 
   Future<void> commit() async {
-    if (ward == null || booth == null) {
+    if (!updateOnly && (ward == null || booth == null)) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('वार्ड और बूथ चुनें।')));
+          .showSnackBar(const SnackBar(content: Text('नए मतदाता जोड़ने के लिए वार्ड और बूथ चुनें।')));
       return;
     }
     final confirmed = await _confirmFinalImport();
@@ -101,8 +105,10 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
       final result = await api
           .post('/api/import-previews/${preview!['previewId']}/commit', {
         'mapping': mapping,
-        'ward': ward,
-        'booth': booth,
+        'corrections': corrections,
+        'mode': updateOnly ? 'update_only' : 'upsert',
+        if (ward != null) 'ward': ward,
+        if (booth != null) 'booth': booth,
       });
       await OfflineVoterCache.clear();
       api.notifyDataChanged();
@@ -119,10 +125,12 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
           booth = null;
         }
       });
+      final skipped = (result['notFoundSkipped'] ?? 0) +
+          (result['duplicateSkipped'] ?? 0);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(hasNextFile
-            ? '${result['created']} मतदाता सहेजे गए। अगली फाइल: ${nextFile!.name}'
-            : '${result['created']} नए मतदाता जोड़े गए, ${result['updated']} रिकॉर्ड अपडेट हुए और ${result['reviewRequired']} रिकॉर्ड समीक्षा के लिए रखे गए।'),
+            ? '${result['created'] ?? 0} नए, ${result['updated'] ?? 0} अपडेट सहेजे गए। अगली फाइल: ${nextFile!.name}'
+            : '${result['created'] ?? 0} नए मतदाता, ${result['updated'] ?? 0} अपडेट, $skipped स्किप और ${result['reviewRequired'] ?? 0} समीक्षा के लिए रखे गए।'),
       ));
       if (nextFile != null) {
         await _loadPreview(nextFile);
@@ -195,11 +203,34 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
                         ),
                       )),
               const SizedBox(height: 14),
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                decoration: BoxDecoration(
+                  color: blue.withValues(alpha: .06),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: blue.withValues(alpha: .2)),
+                ),
+                child: SwitchListTile(
+                  value: updateOnly,
+                  onChanged: (v) => setState(() => updateOnly = v),
+                  title: const Text(
+                    'केवल मौजूदा मतदाता अपडेट करें (Update Only)',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+                  ),
+                  subtitle: const Text(
+                    'EPIC ID, भाग+क्रमांक या मोबाइल से मैच होकर केवल चुने गए कॉलम अपडेट होंगे (Ward/Booth ज़रूरी नहीं)। बंद करने पर नए मतदाता भी बनेंगे।',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                ),
+              ),
               _sectionHeader(
                 icon: Icons.location_on_rounded,
-                title: 'Default वार्ड / बूथ',
-                subtitle:
-                    'Excel में missing ward/booth हो तो यह default value लगेगी।',
+                title: updateOnly
+                    ? 'Default वार्ड / बूथ (वैकल्पिक)'
+                    : 'Default वार्ड / बूथ',
+                subtitle: updateOnly
+                    ? 'Update Only में यह खाली छोड़ सकते हैं (या नया असाइन करने के लिए चुनें)।'
+                    : 'Excel में missing ward/booth हो तो यह default value लगेगी।',
               ),
               Wrap(spacing: 12, runSpacing: 12, children: [
                 FutureBlock<List<dynamic>>(
@@ -207,7 +238,7 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
                   builder: (items) => SizedBox(
                     width: 330,
                     child: _SearchablePickerField(
-                      label: 'वार्ड चुनें *',
+                      label: updateOnly ? 'वार्ड चुनें (वैकल्पिक)' : 'वार्ड चुनें *',
                       icon: Icons.map_rounded,
                       value: ward,
                       options: _locationOptions(items),
@@ -220,7 +251,7 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
                   builder: (items) => SizedBox(
                     width: 330,
                     child: _SearchablePickerField(
-                      label: 'बूथ चुनें *',
+                      label: updateOnly ? 'बूथ चुनें (वैकल्पिक)' : 'बूथ चुनें *',
                       icon: Icons.how_to_vote_rounded,
                       value: booth,
                       options: _locationOptions(items),
@@ -238,7 +269,9 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
                 FilledButton.icon(
                     onPressed: commit,
                     icon: const Icon(Icons.save),
-                    label: const Text('मतदाता जोड़ें')),
+                    label: Text(updateOnly
+                        ? 'डेटा अपडेट करें'
+                        : 'मतदाता जोड़ें / अपडेट करें')),
               ]),
             ]),
           ),
@@ -565,12 +598,16 @@ class _MappingRow extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: DropdownButtonFormField<String>(
-              value: value,
-              decoration: const InputDecoration(labelText: 'Voter field'),
+              value: targets.contains(value) ? value : '',
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: 'App का Dataset Field'),
               items: [
-                const DropdownMenuItem(value: '', child: Text('छोड़ें')),
-                ...targets.map((target) =>
-                    DropdownMenuItem(value: target, child: Text(target))),
+                const DropdownMenuItem(
+                    value: '', child: Text('छोड़ें (Ignore)')),
+                ...targets.map((target) => DropdownMenuItem(
+                    value: target,
+                    child: Text(_targetLabels[target] ?? target,
+                        overflow: TextOverflow.ellipsis))),
               ],
               onChanged: onChanged,
             ),
@@ -578,6 +615,42 @@ class _MappingRow extends StatelessWidget {
         ]),
       );
 }
+
+const Map<String, String> _targetLabels = {
+  'name': 'नाम (Name)',
+  'relativeName': 'पिता / पति का नाम (Relative)',
+  'fatherName': 'पिता का नाम (Father)',
+  'husbandName': 'पति का नाम (Husband)',
+  'motherName': 'माता का नाम (Mother)',
+  'spouseName': 'जीवनसाथी (Spouse)',
+  'voterId': 'EPIC / वोटर ID (Voter ID)',
+  'partNumber': 'भाग संख्या (Part No.)',
+  'partName': 'भाग का नाम (Part Name)',
+  'voterSerial': 'मतदाता क्रमांक (Serial No.)',
+  'sectionNumber': 'अनुभाग संख्या (Section No.)',
+  'sectionName': 'अनुभाग / मोहल्ला (Section Name)',
+  'boothNumber': 'बूथ संख्या (Booth No.)',
+  'wardNumber': 'वार्ड संख्या (Ward No.)',
+  'mobile': 'मोबाइल नंबर (Mobile)',
+  'alternateMobile': 'दूसरा मोबाइल (Alt Mobile)',
+  'age': 'उम्र (Age)',
+  'gender': 'लिंग (Gender)',
+  'caste': 'जाति (Caste)',
+  'subCaste': 'उपजाति (Sub-Caste)',
+  'gotra': 'गोत्र (Gotra)',
+  'religion': 'धर्म (Religion)',
+  'houseNumber': 'मकान नंबर (House No.)',
+  'address': 'पता (Address)',
+  'village': 'गाँव / क्षेत्र (Village)',
+  'municipality': 'नगर / पंचायत (Municipality)',
+  'pinCode': 'पिन कोड (PIN Code)',
+  'partyPreference': 'पार्टी झुकाव (Party Pref)',
+  'organizationPost': 'पद / जिम्मेदारी (Post)',
+  'organizationLevel': 'पद स्तर (Level)',
+  'occupation': 'व्यवसाय (Occupation)',
+  'education': 'शिक्षा (Education)',
+  'notes': 'टिप्पणी (Notes)',
+};
 
 class _PickerOption {
   const _PickerOption({

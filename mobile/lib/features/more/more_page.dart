@@ -23,6 +23,7 @@ import '../uploads/smart_excel_import_page.dart';
 import '../settings/settings_page.dart';
 import '../uploads/upload_page.dart';
 import '../users/booth_user_page.dart';
+import '../voters/voter_spreadsheet_page.dart';
 
 class MorePage extends StatelessWidget {
   const MorePage({super.key, required this.role});
@@ -83,6 +84,12 @@ class MorePage extends StatelessWidget {
             const AdminReviewHubPage()),
     ];
     final workOptions = <_Option>[
+      _Option(
+          'एक्सेल शीट व्यू (तेज़ सर्च व एडिट)',
+          'एक्सेल की तरह टेबल में तेज़ी से सर्च, सेल-एडिट, जाति अपडेट और एक्सपोर्ट करें',
+          Icons.table_chart_rounded,
+          green,
+          const VoterSpreadsheetPage()),
       _Option('फ़ोनबुक संपर्क (लोकल फ़ोन डायरेक्टरी)', 'फ़ोन के सभी नंबर, लोकेशन, पते, नोट्स देखें, एडिट करें और WhatsApp भेजें',
           Icons.contact_phone_rounded, const Color(0xff0284c7), const DevicePhonebookPage()),
       if (canPrint)

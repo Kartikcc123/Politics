@@ -16,6 +16,10 @@ router.post('/members/pdf', auth, permission('canImportData'), c.trackUploadProg
 router.post('/cleanup-duplicates', auth, permission('canImportData'), c.cleanupDuplicates);
 router.post('/reset-all-voters', auth, permission('canImportData'), c.resetAllVoters);
 router.post('/restore-voters', auth, permission('canImportData'), c.restoreCorruptedVoters);
+router.post('/desktop-sync-jobs', auth, permission('canImportData'), c.createDesktopSyncJob);
+router.get('/desktop-sync-jobs', auth, permission('canImportData'), c.listDesktopSyncJobs);
+router.post('/desktop-sync-jobs/claim', auth, permission('canImportData'), c.claimDesktopSyncJob);
+router.patch('/desktop-sync-jobs/:id', auth, permission('canImportData'), c.updateDesktopSyncJob);
 
 module.exports = router;
 

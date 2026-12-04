@@ -10,6 +10,7 @@ const Booth = require('../models/Booth');
 const Family = require('../models/Family');
 const ImportReview = require('../models/ImportReview');
 const ImportJob = require('../models/ImportJob');
+const DesktopSyncJob = require('../models/DesktopSyncJob');
 const ElectoralList = require('../models/ElectoralList');
 const ElectoralMembership = require('../models/ElectoralMembership');
 const { assertBoothAccess, assertWardAccess } = require('../utils/boothAccess');
@@ -3071,6 +3072,75 @@ exports.importMembersJson = async (req, res, next) => {
     });
   } catch (err) {
     next(err);
+  }
+};
+
+exports.createDesktopSyncJob = async (req, res, next) => {
+  try {
+    const folderPath = String(req.body.folderPath || '').trim();
+    const partsFilter = String(req.body.partsFilter || 'all').trim() || 'all';
+    if (!folderPath) {
+      return res.status(400).json({ message: 'कृपया फ़ोल्डर या PDF का path दर्ज करें।' });
+    }
+    const job = await DesktopSyncJob.create({
+      folderPath,
+      partsFilter,
+      status: 'queued',
+      message: 'Desktop वर्कर की प्रतीक्षा में… (Laptop पर Watch मोड चालू रखें)',
+      createdBy: req.currentUser?._id || null,
+    });
+    return res.status(201).json({ job });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+exports.listDesktopSyncJobs = async (req, res, next) => {
+  try {
+    const jobs = await DesktopSyncJob.find({}).sort({ createdAt: -1 }).limit(10).lean();
+    return res.json({ jobs });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+exports.claimDesktopSyncJob = async (req, res, next) => {
+  try {
+    const workerName = String(req.body.workerName || 'Desktop').trim().slice(0, 100);
+    const job = await DesktopSyncJob.findOneAndUpdate(
+      { status: 'queued' },
+      {
+        $set: {
+          status: 'running',
+          workerName,
+          heartbeatAt: new Date(),
+          message: `${workerName} के CPU पर प्रोसेसिंग शुरू…`,
+        },
+      },
+      { sort: { createdAt: 1 }, new: true },
+    ).lean();
+    return res.json({ job: job || null });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+exports.updateDesktopSyncJob = async (req, res, next) => {
+  try {
+    const allowed = ['status', 'totalFiles', 'currentFileIndex', 'currentFile', 'currentPage', 'totalPages', 'totalSynced', 'message', 'workerName'];
+    const updates = { heartbeatAt: new Date() };
+    for (const key of allowed) {
+      if (req.body[key] !== undefined) updates[key] = req.body[key];
+    }
+    const job = await DesktopSyncJob.findByIdAndUpdate(
+      req.params.id,
+      { $set: updates },
+      { new: true },
+    ).lean();
+    if (!job) return res.status(404).json({ message: 'Job not found' });
+    return res.json({ job });
+  } catch (error) {
+    return next(error);
   }
 };
 

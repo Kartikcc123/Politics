@@ -2619,6 +2619,54 @@ exports.bulkHouse = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
+exports.bulkCaste = async (req, res, next) => {
+  try {
+    const { memberIds, caste, subCaste, gotra } = req.body || {};
+    if (!Array.isArray(memberIds) || !memberIds.length) {
+      return res.status(400).json({ message: 'मतदाता चुनें।' });
+    }
+    const cleanCaste = typeof caste === 'string' ? caste.trim() : '';
+    const cleanSubCaste = typeof subCaste === 'string' ? subCaste.trim() : '';
+    const cleanGotra = typeof gotra === 'string' ? gotra.trim() : '';
+    if (!cleanCaste && !cleanSubCaste && !cleanGotra) {
+      return res.status(400).json({ message: 'कृपया कम से कम जाति, उपजाति या गोत्र चुनें।' });
+    }
+    const filter = applyMemberScope(req.currentUser, { _id: { $in: memberIds } });
+    const docs = await Member.find(filter).lean();
+    if (!docs.length) {
+      return res.status(404).json({ message: 'कोई मतदाता नहीं मिला।' });
+    }
+    const ops = docs.map((doc) => {
+      const updates = {};
+      if (cleanCaste) updates.caste = cleanCaste;
+      if (cleanSubCaste) updates.subCaste = cleanSubCaste;
+      if (cleanGotra) updates.gotra = cleanGotra;
+      const merged = { ...doc, ...updates };
+      const searchData = buildMemberSearchData(merged);
+      return {
+        updateOne: {
+          filter: { _id: doc._id },
+          update: {
+            $set: {
+              ...updates,
+              ...searchData,
+              updatedBy: req.currentUser._id,
+              updatedAt: new Date(),
+            },
+          },
+        },
+      };
+    });
+    const result = await Member.bulkWrite(ops, { ordered: false });
+    invalidateMemberData();
+    res.json({
+      message: `${result.modifiedCount} मतदाताओं की जाति जानकारी सफलतापूर्वक अपडेट की गई।`,
+      matchedCount: docs.length,
+      modifiedCount: result.modifiedCount,
+    });
+  } catch (error) { next(error); }
+};
+
 exports.assignPartToVillage = async (req, res, next) => {
   try {
     const { partNumber, village } = req.body;
