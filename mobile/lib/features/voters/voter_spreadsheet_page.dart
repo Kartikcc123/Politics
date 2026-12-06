@@ -31,9 +31,32 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     'nota': 'NOTA',
     'other': 'अन्य पार्टी',
   };
+  static const Map<String, String> _genderLabels = {
+    'male': 'पुरुष',
+    'female': 'महिला',
+    'other': 'अन्य',
+  };
+  static const Map<String, String> _verificationLabels = {
+    'verified': 'सत्यापित',
+    'needs_review': 'समीक्षा (Review)',
+    'pending': 'लंबित',
+  };
+  static const Map<String, String> _missingFieldLabels = {
+    'mobile': '🚫 बिना मोबाइल',
+    'caste': '🚫 बिना जाति',
+    'subCaste': '🚫 बिना उपजाति',
+    'gotra': '🚫 बिना गोत्र',
+    'house': '🏠 बिना मकान नं.',
+    'village': '🚫 बिना गाँव',
+    'section': '🚫 बिना अनुभाग',
+    'age': '🚫 बिना उम्र',
+  };
 
   final _searchCtrl = TextEditingController();
   final _partCtrl = TextEditingController();
+  final _houseCtrl = TextEditingController();
+  final _minAgeCtrl = TextEditingController();
+  final _maxAgeCtrl = TextEditingController();
   final _horizontalCtrl = ScrollController();
 
   Timer? _debounce;
@@ -41,8 +64,28 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
   bool _exporting = false;
   String? _error;
 
+  String _samitiFilter = '';
+  String _gpFilter = '';
+  String _villageFilter = '';
+  String _wardFilter = '';
+  String _sectionFilter = '';
   String _casteFilter = '';
   String _subCasteFilter = '';
+  String _gotraFilter = '';
+  String _religionFilter = '';
+  String _genderFilter = '';
+  String _partyFilter = '';
+  String _mobileFilter = ''; // '', 'has_mobile', 'no_mobile'
+  String _missingFieldFilter = ''; // '', 'mobile', 'caste', 'subCaste', 'gotra', 'house', 'village', 'section', 'age'
+  String _verificationFilter = '';
+  bool _favoriteOnly = false;
+  bool _familyMode = false;
+
+  // Excel Clipboard (Copy one cell -> Paste to selected rows)
+  String? _copiedField;
+  String? _copiedLabel;
+  dynamic _copiedValue;
+
   int _page = 1;
   int _totalPages = 1;
   int _total = 0;
@@ -55,8 +98,35 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     super.initState();
     _searchCtrl.text = (widget.initialFilters['q'] ?? '').trim();
     _partCtrl.text = (widget.initialFilters['partNumber'] ?? '').trim();
+    _samitiFilter =
+        (widget.initialFilters['samiti'] ?? widget.initialFilters['tehsil'] ?? '')
+            .trim();
+    _gpFilter = (widget.initialFilters['gramPanchayat'] ?? '').trim();
+    _villageFilter = (widget.initialFilters['village'] ?? '').trim();
+    _wardFilter = (widget.initialFilters['municipalWardNumber'] ??
+            widget.initialFilters['wardNumber'] ??
+            '')
+        .trim();
+    _sectionFilter = (widget.initialFilters['sectionName'] ?? '').trim();
     _casteFilter = (widget.initialFilters['caste'] ?? '').trim();
     _subCasteFilter = (widget.initialFilters['subCaste'] ?? '').trim();
+    _gotraFilter = (widget.initialFilters['gotra'] ?? '').trim();
+    _religionFilter = (widget.initialFilters['religion'] ?? '').trim();
+    _genderFilter = (widget.initialFilters['gender'] ?? '').trim();
+    _partyFilter = (widget.initialFilters['partyPreference'] ?? '').trim();
+    if (widget.initialFilters['hasMobile'] == 'true') {
+      _mobileFilter = 'has_mobile';
+    } else if (widget.initialFilters['missingMobile'] == 'true') {
+      _mobileFilter = 'no_mobile';
+      _missingFieldFilter = 'mobile';
+    }
+    if (widget.initialFilters['houseFilter'] == 'missing') {
+      _missingFieldFilter = 'house';
+    }
+    _houseCtrl.text = (widget.initialFilters['houseNumber'] ?? '').trim();
+    _verificationFilter =
+        (widget.initialFilters['verificationStatus'] ?? '').trim();
+    _favoriteOnly = widget.initialFilters['favorite'] == 'true';
     _loadPage(resetPage: false);
   }
 
@@ -65,8 +135,66 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     _debounce?.cancel();
     _searchCtrl.dispose();
     _partCtrl.dispose();
+    _houseCtrl.dispose();
+    _minAgeCtrl.dispose();
+    _maxAgeCtrl.dispose();
     _horizontalCtrl.dispose();
     super.dispose();
+  }
+
+  int get _activeFilterCount {
+    var count = 0;
+    if (_samitiFilter.isNotEmpty) count++;
+    if (_gpFilter.isNotEmpty) count++;
+    if (_villageFilter.isNotEmpty) count++;
+    if (_wardFilter.isNotEmpty) count++;
+    if (_partCtrl.text.trim().isNotEmpty) count++;
+    if (_sectionFilter.isNotEmpty) count++;
+    if (_casteFilter.isNotEmpty) count++;
+    if (_subCasteFilter.isNotEmpty) count++;
+    if (_gotraFilter.isNotEmpty) count++;
+    if (_religionFilter.isNotEmpty) count++;
+    if (_genderFilter.isNotEmpty) count++;
+    if (_partyFilter.isNotEmpty) count++;
+    if (_mobileFilter.isNotEmpty) count++;
+    if (_missingFieldFilter.isNotEmpty) count++;
+    if (_houseCtrl.text.trim().isNotEmpty) count++;
+    if (_verificationFilter.isNotEmpty) count++;
+    if (_favoriteOnly) count++;
+    if (_familyMode) count++;
+    if (_minAgeCtrl.text.trim().isNotEmpty ||
+        _maxAgeCtrl.text.trim().isNotEmpty) {
+      count++;
+    }
+    return count;
+  }
+
+  void _resetAllFilters() {
+    setState(() {
+      _searchCtrl.clear();
+      _partCtrl.clear();
+      _houseCtrl.clear();
+      _minAgeCtrl.clear();
+      _maxAgeCtrl.clear();
+      _samitiFilter = '';
+      _gpFilter = '';
+      _villageFilter = '';
+      _wardFilter = '';
+      _sectionFilter = '';
+      _casteFilter = '';
+      _subCasteFilter = '';
+      _gotraFilter = '';
+      _religionFilter = '';
+      _genderFilter = '';
+      _partyFilter = '';
+      _mobileFilter = '';
+      _missingFieldFilter = '';
+      _verificationFilter = '';
+      _favoriteOnly = false;
+      _familyMode = false;
+      _selectedIds.clear();
+    });
+    _loadPage(resetPage: true);
   }
 
   Map<String, String?> _buildQuery({int? page, int? limit}) {
@@ -76,28 +204,73 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       'page': '${page ?? _page}',
       'limit': '${limit ?? _pageSize}',
     };
-    final searchText = _searchCtrl.text.trim();
-    if (searchText.isNotEmpty) {
-      q['q'] = searchText;
-    } else {
-      q.remove('q');
+    void setOrDrop(String key, String val) {
+      final t = val.trim();
+      if (t.isNotEmpty) {
+        q[key] = t;
+      } else {
+        q.remove(key);
+      }
     }
-    final partText = _partCtrl.text.trim();
-    if (partText.isNotEmpty) {
-      q['partNumber'] = partText;
-    } else {
-      q.remove('partNumber');
+
+    setOrDrop('q', _searchCtrl.text);
+    setOrDrop('partNumber', _partCtrl.text);
+    setOrDrop('samiti', _samitiFilter);
+    q.remove('tehsil');
+    setOrDrop('gramPanchayat', _gpFilter);
+    setOrDrop('village', _villageFilter);
+    setOrDrop('municipalWardNumber', _wardFilter);
+    q.remove('wardNumber');
+    setOrDrop('sectionName', _sectionFilter);
+    setOrDrop('caste', _casteFilter);
+    setOrDrop('subCaste', _subCasteFilter);
+    setOrDrop('gotra', _gotraFilter);
+    setOrDrop('religion', _religionFilter);
+    setOrDrop('gender', _genderFilter);
+    setOrDrop('partyPreference', _partyFilter);
+    setOrDrop('houseNumber', _houseCtrl.text);
+    setOrDrop('verificationStatus', _verificationFilter);
+    setOrDrop('minAge', _minAgeCtrl.text);
+    setOrDrop('maxAge', _maxAgeCtrl.text);
+
+    for (final k in const [
+      'hasMobile',
+      'missingMobile',
+      'missingCaste',
+      'missingSubCaste',
+      'missingGotra',
+      'houseFilter',
+      'missingVillage',
+      'missingSection',
+      'missingAge',
+    ]) {
+      q.remove(k);
     }
-    if (_casteFilter.isNotEmpty) {
-      q['caste'] = _casteFilter;
-    } else {
-      q.remove('caste');
+
+    if (_mobileFilter == 'has_mobile') q['hasMobile'] = 'true';
+    if (_mobileFilter == 'no_mobile' || _missingFieldFilter == 'mobile') {
+      q['missingMobile'] = 'true';
     }
-    if (_subCasteFilter.isNotEmpty) {
-      q['subCaste'] = _subCasteFilter;
+    if (_missingFieldFilter == 'caste') q['missingCaste'] = 'true';
+    if (_missingFieldFilter == 'subCaste') q['missingSubCaste'] = 'true';
+    if (_missingFieldFilter == 'gotra') q['missingGotra'] = 'true';
+    if (_missingFieldFilter == 'house') q['houseFilter'] = 'missing';
+    if (_missingFieldFilter == 'village') q['missingVillage'] = 'true';
+    if (_missingFieldFilter == 'section') q['missingSection'] = 'true';
+    if (_missingFieldFilter == 'age') q['missingAge'] = 'true';
+
+    if (_favoriteOnly) {
+      q['favorite'] = 'true';
     } else {
-      q.remove('subCaste');
+      q.remove('favorite');
     }
+
+    if (_familyMode) {
+      q['sort'] = 'family';
+    } else {
+      q.remove('sort');
+    }
+
     return q;
   }
 
@@ -117,7 +290,8 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
           .toList();
       final totalPages =
           res['pages'] is num ? (res['pages'] as num).toInt() : 1;
-      final total = res['total'] is num ? (res['total'] as num).toInt() : list.length;
+      final total =
+          res['total'] is num ? (res['total'] as num).toInt() : list.length;
       setState(() {
         _rows = list;
         _totalPages = totalPages < 1 ? 1 : totalPages;
@@ -138,6 +312,760 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     _debounce = Timer(const Duration(milliseconds: 350), () {
       if (mounted) _loadPage(resetPage: true);
     });
+  }
+
+  void _copyToClipboard(String field, String label, dynamic value) {
+    final text = '${value ?? ''}'.trim();
+    if (text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('खाली मान कॉपी नहीं किया जा सकता।')),
+      );
+      return;
+    }
+    setState(() {
+      _copiedField = field;
+      _copiedLabel = label;
+      _copiedValue = value;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('📋 "$text" ($label) कॉपी हो गया — पंक्तियां चुनकर पेस्ट करें'),
+        duration: const Duration(milliseconds: 1600),
+      ),
+    );
+  }
+
+  Future<void> _pasteClipboardToSelected() async {
+    if (_copiedField == null || _selectedIds.isEmpty) return;
+    try {
+      final res = await api.post('/api/members/bulk-field-update', {
+        'memberIds': _selectedIds.toList(),
+        'updates': {_copiedField!: _copiedValue},
+      });
+      await OfflineVoterCache.clear();
+      api.notifyDataChanged();
+      if (!mounted) return;
+      await _loadPage(resetPage: false);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                '✅ ${res['modifiedCount'] ?? _selectedIds.length} मतदाताओं में $_copiedLabel पेस्ट हो गया'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('पेस्ट त्रुटि: $e')));
+    }
+  }
+
+  void _selectFamilyFromRow(Map<String, dynamic> row) {
+    final part = '${row['partNumber'] ?? ''}'.trim();
+    final house = '${row['houseNumber'] ?? ''}'.trim();
+    final village = '${row['village'] ?? ''}'.trim();
+    final section = '${row['sectionName'] ?? ''}'.trim();
+    if (house.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('इस मतदाता का मकान नंबर खाली है।')),
+      );
+      return;
+    }
+    final matchingIds = <String>{};
+    for (final r in _rows) {
+      final rId = '${r['_id'] ?? ''}'.trim();
+      if (rId.isEmpty) continue;
+      final samePart = part.isEmpty || '${r['partNumber'] ?? ''}'.trim() == part;
+      final sameHouse = '${r['houseNumber'] ?? ''}'.trim().toLowerCase() ==
+          house.toLowerCase();
+      final sameVillage =
+          village.isEmpty || '${r['village'] ?? ''}'.trim() == village;
+      final sameSec =
+          section.isEmpty || '${r['sectionName'] ?? ''}'.trim() == section;
+      if (samePart && sameHouse && sameVillage && sameSec) {
+        matchingIds.add(rId);
+      }
+    }
+    setState(() => _selectedIds.addAll(matchingIds));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+            '🏠 मकान नं. $house के ${matchingIds.length} सदस्य चुने गए'),
+      ),
+    );
+  }
+
+  void _filterFamilyFromRow(Map<String, dynamic> row) {
+    final part = '${row['partNumber'] ?? ''}'.trim();
+    final house = '${row['houseNumber'] ?? ''}'.trim();
+    final village = '${row['village'] ?? ''}'.trim();
+    final section = '${row['sectionName'] ?? ''}'.trim();
+    if (house.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('इस मतदाता का मकान नंबर खाली है।')),
+      );
+      return;
+    }
+    setState(() {
+      if (part.isNotEmpty) _partCtrl.text = part;
+      if (village.isNotEmpty) _villageFilter = village;
+      if (section.isNotEmpty) _sectionFilter = section;
+      _houseCtrl.text = house;
+      _familyMode = true;
+    });
+    _loadPage(resetPage: true);
+  }
+
+  Future<void> _showFamilyRowMenu(Map<String, dynamic> row) async {
+    final house = '${row['houseNumber'] ?? ''}'.trim();
+    final action = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(
+          'परिवार विकल्प${house.isNotEmpty ? " (मकान नं. $house)" : ""}',
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+        ),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, 'select'),
+            child: const ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.checklist_rounded, color: blue),
+              title: Text('इस परिवार के सभी सदस्य चुनें'),
+              subtitle: Text('समान भाग + गाँव + अनुभाग + मकान नं. वाले चुनें'),
+            ),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, 'filter'),
+            child: const ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.home_work_rounded, color: green),
+              title: Text('केवल यही परिवार दिखाएं'),
+              subtitle: Text('पूरे घर के सदस्यों को एक साथ फ़िल्टर करके देखें'),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (action == 'select') _selectFamilyFromRow(row);
+    if (action == 'filter') _filterFamilyFromRow(row);
+  }
+
+  Future<String?> _pickDbFieldOption({
+    required String field,
+    required String title,
+    String currentSamiti = '',
+    String currentGp = '',
+    String currentVillage = '',
+    String currentPart = '',
+  }) =>
+      showFieldDropdownPicker(
+        context,
+        field: field,
+        title: title,
+        currentSamiti: currentSamiti,
+        currentGp: currentGp,
+        currentVillage: currentVillage,
+        currentPart: currentPart,
+        allowClear: true,
+        allowCustomAdd: false,
+      );
+
+  Future<void> _pickSimpleChoice({
+    required String title,
+    required Map<String, String> options,
+    required String current,
+    required ValueChanged<String> onSelected,
+  }) async {
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(title,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+        children: [
+          RadioListTile<String>(
+            value: '',
+            groupValue: current,
+            title: const Text('सभी (फ़िल्टर हटाएं)'),
+            onChanged: (v) => Navigator.pop(ctx, v ?? ''),
+          ),
+          ...options.entries.map(
+            (e) => RadioListTile<String>(
+              value: e.key,
+              groupValue: current,
+              title: Text(e.value),
+              onChanged: (v) => Navigator.pop(ctx, v ?? ''),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (picked == null || !mounted) return;
+    onSelected(picked);
+  }
+
+  Future<void> _openAllFiltersSheet() async {
+    var nextSamiti = _samitiFilter;
+    var nextGp = _gpFilter;
+    var nextVillage = _villageFilter;
+    var nextWard = _wardFilter;
+    var nextSection = _sectionFilter;
+    var nextCaste = _casteFilter;
+    var nextSubCaste = _subCasteFilter;
+    var nextGotra = _gotraFilter;
+    var nextReligion = _religionFilter;
+    var nextGender = _genderFilter;
+    var nextParty = _partyFilter;
+    var nextMobile = _mobileFilter;
+    var nextMissingField = _missingFieldFilter;
+    var nextVerif = _verificationFilter;
+    var nextFav = _favoriteOnly;
+    var nextFamily = _familyMode;
+    final nextPartCtrl = TextEditingController(text: _partCtrl.text.trim());
+    final nextHouseCtrl = TextEditingController(text: _houseCtrl.text.trim());
+    final nextMinAgeCtrl = TextEditingController(text: _minAgeCtrl.text.trim());
+    final nextMaxAgeCtrl = TextEditingController(text: _maxAgeCtrl.text.trim());
+
+    final apply = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          Widget pickerTile({
+            required String label,
+            required String value,
+            required IconData icon,
+            required VoidCallback onTap,
+          }) =>
+              ListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(icon, color: blue, size: 20),
+                title: Text(label,
+                    style: const TextStyle(
+                        fontSize: 12.5, fontWeight: FontWeight.w800)),
+                subtitle: Text(
+                  value.isEmpty ? 'सभी' : value,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: value.isEmpty ? muted : navy,
+                  ),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: onTap,
+              );
+
+          return DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.88,
+            minChildSize: 0.5,
+            maxChildSize: 0.95,
+            builder: (_, scrollCtrl) => SafeArea(
+              top: false,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.tune_rounded, color: navy),
+                        const SizedBox(width: 8),
+                        const Expanded(
+                          child: Text(
+                            'शीट के सभी फ़िल्टर',
+                            style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w900,
+                                color: navy),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            setSheetState(() {
+                              nextSamiti = '';
+                              nextGp = '';
+                              nextVillage = '';
+                              nextWard = '';
+                              nextSection = '';
+                              nextCaste = '';
+                              nextSubCaste = '';
+                              nextGotra = '';
+                              nextReligion = '';
+                              nextGender = '';
+                              nextParty = '';
+                              nextMobile = '';
+                              nextMissingField = '';
+                              nextVerif = '';
+                              nextFav = false;
+                              nextFamily = false;
+                              nextPartCtrl.clear();
+                              nextHouseCtrl.clear();
+                              nextMinAgeCtrl.clear();
+                              nextMaxAgeCtrl.clear();
+                            });
+                          },
+                          child: const Text('सब साफ़ करें'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Expanded(
+                    child: ListView(
+                      controller: scrollCtrl,
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          value: nextFamily,
+                          onChanged: (v) =>
+                              setSheetState(() => nextFamily = v),
+                          title: const Text(
+                            '🏠 परिवार क्रम (समान गाँव + अनुभाग + मकान नं.)',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800, fontSize: 13.5),
+                          ),
+                          subtitle: const Text(
+                            'एक ही घर के सभी सदस्यों को एक साथ नीचे-ऊपर दिखाएगा',
+                            style: TextStyle(fontSize: 11.5),
+                          ),
+                        ),
+                        const Divider(height: 14),
+                        const Text('खाली डेटा फ़िल्टर (जल्दी भरने के लिए)',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w900, color: blue)),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('सभी रिकॉर्ड'),
+                              selected: nextMissingField.isEmpty,
+                              onSelected: (_) =>
+                                  setSheetState(() => nextMissingField = ''),
+                            ),
+                            ..._missingFieldLabels.entries.map(
+                              (e) => ChoiceChip(
+                                label: Text(e.value),
+                                selected: nextMissingField == e.key,
+                                onSelected: (_) => setSheetState(
+                                    () => nextMissingField = e.key),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const Divider(height: 20),
+                        const Text('क्षेत्र व मतदान केंद्र',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w900, color: blue)),
+                        pickerTile(
+                          label: 'समिति / तहसील',
+                          value: nextSamiti,
+                          icon: Icons.account_balance_outlined,
+                          onTap: () async {
+                            final v = await _pickDbFieldOption(
+                                field: 'tehsil',
+                                title: 'समिति / तहसील चुनें');
+                            if (v != null) {
+                              setSheetState(() {
+                                if (v != nextSamiti) {
+                                  nextGp = '';
+                                  nextVillage = '';
+                                }
+                                nextSamiti = v;
+                              });
+                            }
+                          },
+                        ),
+                        pickerTile(
+                          label: 'ग्राम पंचायत',
+                          value: nextGp,
+                          icon: Icons.location_city_outlined,
+                          onTap: () async {
+                            final v = await _pickDbFieldOption(
+                              field: 'gramPanchayat',
+                              title: 'ग्राम पंचायत चुनें',
+                              currentSamiti: nextSamiti,
+                            );
+                            if (v != null) {
+                              setSheetState(() {
+                                if (v != nextGp) nextVillage = '';
+                                nextGp = v;
+                              });
+                            }
+                          },
+                        ),
+                        pickerTile(
+                          label: 'गाँव / क्षेत्र',
+                          value: nextVillage,
+                          icon: Icons.holiday_village_outlined,
+                          onTap: () async {
+                            final v = await _pickDbFieldOption(
+                              field: 'village',
+                              title: 'गाँव चुनें',
+                              currentSamiti: nextSamiti,
+                              currentGp: nextGp,
+                            );
+                            if (v != null) {
+                              setSheetState(() => nextVillage = v);
+                            }
+                          },
+                        ),
+                        pickerTile(
+                          label: 'वार्ड नंबर',
+                          value: nextWard,
+                          icon: Icons.map_outlined,
+                          onTap: () async {
+                            final v = await _pickDbFieldOption(
+                              field: 'wardNumber',
+                              title: 'वार्ड चुनें',
+                              currentSamiti: nextSamiti,
+                              currentGp: nextGp,
+                              currentVillage: nextVillage,
+                            );
+                            if (v != null) setSheetState(() => nextWard = v);
+                          },
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: nextPartCtrl,
+                          decoration: InputDecoration(
+                            labelText: 'भाग / बूथ नं. (जैसे 1 या 1,2,3)',
+                            isDense: true,
+                            border: const OutlineInputBorder(),
+                            suffixIcon: IconButton(
+                              tooltip: 'लिस्ट से चुनें',
+                              icon: const Icon(Icons.list_alt_rounded),
+                              onPressed: () async {
+                                final v = await _pickDbFieldOption(
+                                  field: 'partNumber',
+                                  title: 'भाग संख्या चुनें',
+                                  currentSamiti: nextSamiti,
+                                  currentGp: nextGp,
+                                  currentVillage: nextVillage,
+                                );
+                                if (v != null) {
+                                  setSheetState(() => nextPartCtrl.text = v);
+                                }
+                              },
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        pickerTile(
+                          label: 'अनुभाग / मोहल्ला',
+                          value: nextSection,
+                          icon: Icons.signpost_outlined,
+                          onTap: () async {
+                            final v = await _pickDbFieldOption(
+                              field: 'sectionName',
+                              title: 'अनुभाग चुनें',
+                              currentSamiti: nextSamiti,
+                              currentGp: nextGp,
+                              currentVillage: nextVillage,
+                              currentPart: nextPartCtrl.text.trim(),
+                            );
+                            if (v != null) {
+                              setSheetState(() => nextSection = v);
+                            }
+                          },
+                        ),
+                        const Divider(height: 20),
+                        const Text('जाति, उपजाति व गोत्र',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w900, color: blue)),
+                        pickerTile(
+                          label: 'जाति',
+                          value: nextCaste,
+                          icon: Icons.diversity_3_rounded,
+                          onTap: () async {
+                            final v = await showCasteCascadePicker(
+                              ctx,
+                              field: 'caste',
+                              title: 'जाति से फ़िल्टर करें',
+                              allowCustomAdd: false,
+                              clearLabel: 'सभी जातियां',
+                            );
+                            if (v != null) {
+                              setSheetState(() {
+                                if (v != nextCaste) {
+                                  nextSubCaste = '';
+                                  nextGotra = '';
+                                }
+                                nextCaste = v;
+                              });
+                            }
+                          },
+                        ),
+                        pickerTile(
+                          label: 'उपजाति',
+                          value: nextSubCaste,
+                          icon: Icons.account_tree_outlined,
+                          onTap: () async {
+                            final v = await showCasteCascadePicker(
+                              ctx,
+                              field: 'subCaste',
+                              title: 'उपजाति से फ़िल्टर करें',
+                              currentCaste: nextCaste,
+                              allowCustomAdd: false,
+                              clearLabel: 'सभी उपजातियां',
+                            );
+                            if (v != null) {
+                              setSheetState(() {
+                                if (v != nextSubCaste) nextGotra = '';
+                                nextSubCaste = v;
+                              });
+                            }
+                          },
+                        ),
+                        pickerTile(
+                          label: 'गोत्र',
+                          value: nextGotra,
+                          icon: Icons.groups_outlined,
+                          onTap: () async {
+                            final v = await showCasteCascadePicker(
+                              ctx,
+                              field: 'gotra',
+                              title: 'गोत्र से फ़िल्टर करें',
+                              currentCaste: nextCaste,
+                              currentSubCaste: nextSubCaste,
+                              allowCustomAdd: false,
+                              clearLabel: 'सभी गोत्र',
+                            );
+                            if (v != null) setSheetState(() => nextGotra = v);
+                          },
+                        ),
+                        const Divider(height: 20),
+                        const Text('जनसांख्यिकी, पार्टी व संपर्क',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w900, color: blue)),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('सभी लिंग'),
+                              selected: nextGender.isEmpty,
+                              onSelected: (_) =>
+                                  setSheetState(() => nextGender = ''),
+                            ),
+                            ..._genderLabels.entries.map(
+                              (e) => ChoiceChip(
+                                label: Text(e.value),
+                                selected: nextGender == e.key,
+                                onSelected: (_) =>
+                                    setSheetState(() => nextGender = e.key),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('सभी पार्टी'),
+                              selected: nextParty.isEmpty,
+                              onSelected: (_) =>
+                                  setSheetState(() => nextParty = ''),
+                            ),
+                            ..._partyLabels.entries.map(
+                              (e) => ChoiceChip(
+                                label: Text(e.value),
+                                selected: nextParty == e.key,
+                                onSelected: (_) =>
+                                    setSheetState(() => nextParty = e.key),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('सभी मोबाइल'),
+                              selected: nextMobile.isEmpty,
+                              onSelected: (_) =>
+                                  setSheetState(() => nextMobile = ''),
+                            ),
+                            ChoiceChip(
+                              label: const Text('📱 मोबाइल वाले'),
+                              selected: nextMobile == 'has_mobile',
+                              onSelected: (_) =>
+                                  setSheetState(() => nextMobile = 'has_mobile'),
+                            ),
+                            ChoiceChip(
+                              label: const Text('🚫 बिना मोबाइल'),
+                              selected: nextMobile == 'no_mobile',
+                              onSelected: (_) =>
+                                  setSheetState(() => nextMobile = 'no_mobile'),
+                            ),
+                            ChoiceChip(
+                              label: const Text('⭐ केवल पसंदीदा'),
+                              selected: nextFav,
+                              onSelected: (v) =>
+                                  setSheetState(() => nextFav = v),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('सभी धर्म'),
+                              selected: nextReligion.isEmpty,
+                              onSelected: (_) =>
+                                  setSheetState(() => nextReligion = ''),
+                            ),
+                            ChoiceChip(
+                              label: const Text('हिन्दू'),
+                              selected: nextReligion == 'hindu',
+                              onSelected: (_) =>
+                                  setSheetState(() => nextReligion = 'hindu'),
+                            ),
+                            ChoiceChip(
+                              label: const Text('मुस्लिम'),
+                              selected: nextReligion == 'muslim',
+                              onSelected: (_) =>
+                                  setSheetState(() => nextReligion = 'muslim'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('सभी सत्यापन'),
+                              selected: nextVerif.isEmpty,
+                              onSelected: (_) =>
+                                  setSheetState(() => nextVerif = ''),
+                            ),
+                            ..._verificationLabels.entries.map(
+                              (e) => ChoiceChip(
+                                label: Text(e.value),
+                                selected: nextVerif == e.key,
+                                onSelected: (_) =>
+                                    setSheetState(() => nextVerif = e.key),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: nextHouseCtrl,
+                                decoration: const InputDecoration(
+                                  labelText: 'मकान नंबर',
+                                  isDense: true,
+                                  border: OutlineInputBorder(),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: TextField(
+                                controller: nextMinAgeCtrl,
+                                keyboardType: TextInputType.number,
+                                decoration: const InputDecoration(
+                                  labelText: 'न्यूनतम उम्र',
+                                  isDense: true,
+                                  border: OutlineInputBorder(),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: TextField(
+                                controller: nextMaxAgeCtrl,
+                                keyboardType: TextInputType.number,
+                                decoration: const InputDecoration(
+                                  labelText: 'अधिकतम उम्र',
+                                  isDense: true,
+                                  border: OutlineInputBorder(),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.pop(ctx, false),
+                            child: const Text('रद्द करें'),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          flex: 2,
+                          child: FilledButton.icon(
+                            onPressed: () => Navigator.pop(ctx, true),
+                            icon: const Icon(Icons.check_rounded),
+                            label: const Text('फ़िल्टर लागू करें'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+
+    if (apply == true && mounted) {
+      setState(() {
+        _samitiFilter = nextSamiti;
+        _gpFilter = nextGp;
+        _villageFilter = nextVillage;
+        _wardFilter = nextWard;
+        _sectionFilter = nextSection;
+        _casteFilter = nextCaste;
+        _subCasteFilter = nextSubCaste;
+        _gotraFilter = nextGotra;
+        _religionFilter = nextReligion;
+        _genderFilter = nextGender;
+        _partyFilter = nextParty;
+        _mobileFilter = nextMobile;
+        _missingFieldFilter = nextMissingField;
+        _verificationFilter = nextVerif;
+        _favoriteOnly = nextFav;
+        _familyMode = nextFamily;
+        _partCtrl.text = nextPartCtrl.text.trim();
+        _houseCtrl.text = nextHouseCtrl.text.trim();
+        _minAgeCtrl.text = nextMinAgeCtrl.text.trim();
+        _maxAgeCtrl.text = nextMaxAgeCtrl.text.trim();
+      });
+      _loadPage(resetPage: true);
+    }
+    nextPartCtrl.dispose();
+    nextHouseCtrl.dispose();
+    nextMinAgeCtrl.dispose();
+    nextMaxAgeCtrl.dispose();
   }
 
   Future<void> _updateCell(
@@ -170,44 +1098,203 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     }
   }
 
+  Future<void> _applyBulkFindReplace({
+    required String matchField,
+    required String oldVal,
+    required Map<String, dynamic> updates,
+    required bool scopePartOnly,
+    required String partNumber,
+  }) async {
+    try {
+      final scope = <String, dynamic>{};
+      if (scopePartOnly && partNumber.trim().isNotEmpty) {
+        scope['partNumber'] = partNumber.trim();
+      } else if (_partCtrl.text.trim().isNotEmpty) {
+        scope['partNumber'] = _partCtrl.text.trim();
+      }
+      if (_villageFilter.isNotEmpty) scope['village'] = _villageFilter;
+      if (_gpFilter.isNotEmpty) scope['gramPanchayat'] = _gpFilter;
+      if (_samitiFilter.isNotEmpty) scope['samiti'] = _samitiFilter;
+
+      final res = await api.post('/api/members/bulk-field-update', {
+        'matchField': matchField,
+        'matchValue': oldVal,
+        'scope': scope,
+        'updates': updates,
+      });
+      await OfflineVoterCache.clear();
+      api.notifyDataChanged();
+      if (!mounted) return;
+      await _loadPage(resetPage: false);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                '✅ इस जैसे ${res['modifiedCount'] ?? 0} रिकॉर्ड एक साथ अपडेट हुए'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('त्रुटि: $e')));
+    }
+  }
+
   Future<void> _editTextCell(
     Map<String, dynamic> row, {
     required String field,
     required String label,
+    String? initialValue,
     bool number = false,
     int maxLines = 1,
+    bool allowBulkSimilar = true,
   }) async {
-    final ctrl = TextEditingController(text: '${row[field] ?? ''}');
-    final saved = await showDialog<String>(
+    final oldVal = (initialValue ?? '${row[field] ?? ''}').trim();
+    final ctrl = TextEditingController(text: oldVal);
+    bool applySimilar = false;
+    bool scopePartOnly = true;
+
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('$label एडिट करें'),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          maxLines: maxLines,
-          keyboardType: number ? TextInputType.number : TextInputType.text,
-          decoration: InputDecoration(
-            labelText: label,
-            border: const OutlineInputBorder(),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlgState) => AlertDialog(
+          title: Row(
+            children: [
+              Expanded(child: Text('$label एडिट करें')),
+              if (oldVal.isNotEmpty)
+                IconButton(
+                  tooltip: 'मान कॉपी करें',
+                  onPressed: () {
+                    Navigator.pop(ctx, false);
+                    _copyToClipboard(field, label, oldVal);
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 18),
+                ),
+            ],
           ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                maxLines: maxLines,
+                keyboardType:
+                    number ? TextInputType.number : TextInputType.text,
+                decoration: InputDecoration(
+                  labelText: label,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              if (allowBulkSimilar && oldVal.isNotEmpty && !number) ...[
+                const SizedBox(height: 10),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  value: applySimilar,
+                  onChanged: (v) =>
+                      setDlgState(() => applySimilar = v == true),
+                  title: Text(
+                    'इस जैसे सभी बदलें ("$oldVal" → नया)',
+                    style: const TextStyle(
+                        fontSize: 12.5, fontWeight: FontWeight.w700),
+                  ),
+                ),
+                if (applySimilar &&
+                    '${row['partNumber'] ?? ''}'.trim().isNotEmpty)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    value: scopePartOnly,
+                    onChanged: (v) =>
+                        setDlgState(() => scopePartOnly = v ?? true),
+                    title: Text(
+                      'केवल भाग ${row['partNumber']} में लागू करें',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('रद्द करें'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('सेव करें'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('रद्द करें'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('सेव करें'),
-          ),
-        ],
       ),
     );
+    final newVal = ctrl.text.trim();
     ctrl.dispose();
-    if (saved == null) return;
-    final dynamic value = number ? (int.tryParse(saved) ?? saved) : saved;
-    await _updateCell(row, {field: value});
+    if (confirmed != true) return;
+    final dynamic value = number ? (int.tryParse(newVal) ?? newVal) : newVal;
+    if (applySimilar && oldVal.isNotEmpty && newVal != oldVal) {
+      await _applyBulkFindReplace(
+        matchField: field,
+        oldVal: oldVal,
+        updates: {field: value},
+        scopePartOnly: scopePartOnly,
+        partNumber: '${row['partNumber'] ?? ''}',
+      );
+    } else {
+      await _updateCell(row, {field: value});
+    }
+  }
+
+  Future<void> _editDropdownFieldCell(
+    Map<String, dynamic> row, {
+    required String field,
+    required String label,
+  }) async {
+    final oldVal = '${row[field] ?? ''}'.trim();
+    final picked = await showFieldDropdownPicker(
+      context,
+      field: field,
+      title: '$label चुनें (या नया जोड़ें)',
+      currentSamiti: '${row['tehsil'] ?? ''}'.trim(),
+      currentGp: '${row['gramPanchayat'] ?? ''}'.trim(),
+      currentVillage: '${row['village'] ?? ''}'.trim(),
+      currentPart: '${row['partNumber'] ?? ''}'.trim(),
+    );
+    if (picked == null || !mounted) return;
+    if (oldVal.isNotEmpty && picked != oldVal) {
+      final scopeChoice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('$label बदलें'),
+          content: Text(
+            'क्या "$oldVal" → "$picked" सिर्फ इसी मतदाता पर लागू करें या इस जैसे सभी मतदाताओं पर?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'single'),
+              child: const Text('केवल यह 1'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, 'all_part'),
+              child: const Text('इस जैसे सभी बदलें'),
+            ),
+          ],
+        ),
+      );
+      if (scopeChoice == 'all_part') {
+        await _applyBulkFindReplace(
+          matchField: field,
+          oldVal: oldVal,
+          updates: {field: picked},
+          scopePartOnly: true,
+          partNumber: '${row['partNumber'] ?? ''}',
+        );
+        return;
+      }
+    }
+    await _updateCell(row, {field: picked});
   }
 
   Future<void> _editCasteCell(
@@ -217,6 +1304,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
   }) async {
     final currentCaste = '${row['caste'] ?? ''}'.trim();
     final currentSub = '${row['subCaste'] ?? ''}'.trim();
+    final oldVal = '${row[field] ?? ''}'.trim();
     final picked = await showCasteCascadePicker(
       context,
       field: field,
@@ -236,16 +1324,53 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     } else if (field == 'subCaste' && picked != currentSub) {
       updates['gotra'] = '';
     }
+    if (oldVal.isNotEmpty && picked != oldVal) {
+      final scopeChoice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('$label अपडेट विकल्प'),
+          content: Text(
+            'क्या "$oldVal" → "$picked" केवल इस मतदाता पर करें या इसी भाग में "$oldVal" वाले सभी मतदाताओं पर?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'single'),
+              child: const Text('केवल यह 1'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, 'all_part'),
+              child: const Text('इस जैसे सभी बदलें'),
+            ),
+          ],
+        ),
+      );
+      if (scopeChoice == 'all_part') {
+        await _applyBulkFindReplace(
+          matchField: field,
+          oldVal: oldVal,
+          updates: updates,
+          scopePartOnly: true,
+          partNumber: '${row['partNumber'] ?? ''}',
+        );
+        return;
+      }
+    }
     await _updateCell(row, updates);
   }
 
-  Future<void> _editPartyCell(Map<String, dynamic> row) async {
-    final current = '${row['partyPreference'] ?? 'undecided'}'.trim();
+  Future<void> _editChoiceCell(
+    Map<String, dynamic> row, {
+    required String field,
+    required String title,
+    required Map<String, String> choices,
+    required String fallback,
+  }) async {
+    final current = '${row[field] ?? fallback}'.trim();
     final picked = await showDialog<String>(
       context: context,
       builder: (ctx) => SimpleDialog(
-        title: const Text('पार्टी पसंद चुनें'),
-        children: _partyLabels.entries
+        title: Text(title),
+        children: choices.entries
             .map(
               (entry) => RadioListTile<String>(
                 value: entry.key,
@@ -258,7 +1383,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       ),
     );
     if (picked == null || !mounted) return;
-    await _updateCell(row, {'partyPreference': picked});
+    await _updateCell(row, {field: picked});
   }
 
   Future<void> _bulkUpdateCaste() async {
@@ -279,7 +1404,9 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 contentPadding: EdgeInsets.zero,
                 title: const Text('जाति (Caste)'),
                 subtitle: Text(
-                  selectedCaste.isEmpty ? 'टैप करके चुनें या जोड़ें' : selectedCaste,
+                  selectedCaste.isEmpty
+                      ? 'टैप करके चुनें या जोड़ें'
+                      : selectedCaste,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: selectedCaste.isEmpty ? muted : navy,
@@ -339,7 +1466,9 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 contentPadding: EdgeInsets.zero,
                 title: const Text('गोत्र (Gotra)'),
                 subtitle: Text(
-                  selectedGotra.isEmpty ? 'टैप करके चुनें या जोड़ें' : selectedGotra,
+                  selectedGotra.isEmpty
+                      ? 'टैप करके चुनें या जोड़ें'
+                      : selectedGotra,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: selectedGotra.isEmpty ? muted : navy,
@@ -457,34 +1586,108 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     }
   }
 
+  Future<void> _bulkUpdateParty() async {
+    if (_selectedIds.isEmpty) return;
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text('पार्टी चुनें (${_selectedIds.length} मतदाता)'),
+        children: _partyLabels.entries
+            .map(
+              (e) => SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, e.key),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(e.value,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+              ),
+            )
+            .toList(),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    try {
+      await api.post('/api/members/bulk-party', {
+        'memberIds': _selectedIds.toList(),
+        'partyPreference': picked,
+      });
+      await OfflineVoterCache.clear();
+      api.notifyDataChanged();
+      if (!mounted) return;
+      setState(() => _selectedIds.clear());
+      await _loadPage(resetPage: false);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('पार्टी "${_partyLabels[picked]}" अपडेट हो गई')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('त्रुटि: $e')));
+    }
+  }
+
   Future<void> _exportCurrentSheet() async {
     if (_exporting) return;
+    final scope = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Excel डाउनलोड विकल्प'),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, 'current_page'),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.description_outlined, color: blue),
+              title: Text('केवल यह पेज (${_rows.length} मतदाता)'),
+            ),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, 'all'),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.table_chart_outlined, color: green),
+              title: Text('पूरी फ़िल्टर सूची (कुल $_total मतदाता)'),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (scope == null || !mounted) return;
+
     setState(() => _exporting = true);
     try {
       final exportMembers = <Map<String, dynamic>>[];
-      var page = 1;
-      while (exportMembers.length < 5000) {
-        final res = await api.getQuery(
-          '/api/members',
-          _buildQuery(page: page, limit: 1000),
-        );
-        final dynamic rawItems = res['items'] ?? res['data'];
-        final chunk = (rawItems is List ? rawItems : const [])
-            .whereType<Map>()
-            .map((e) => Map<String, dynamic>.from(e))
-            .toList();
-        if (chunk.isEmpty) break;
-        exportMembers.addAll(chunk);
-        final totalPages =
-            res['pages'] is num ? (res['pages'] as num).toInt() : 1;
-        if (page >= totalPages) break;
-        page++;
+      if (scope == 'current_page') {
+        exportMembers.addAll(_rows);
+      } else {
+        var page = 1;
+        while (exportMembers.length < 5000) {
+          final res = await api.getQuery(
+            '/api/members',
+            _buildQuery(page: page, limit: 1000),
+          );
+          final dynamic rawItems = res['items'] ?? res['data'];
+          final chunk = (rawItems is List ? rawItems : const [])
+              .whereType<Map>()
+              .map((e) => Map<String, dynamic>.from(e))
+              .toList();
+          if (chunk.isEmpty) break;
+          exportMembers.addAll(chunk);
+          final totalPages =
+              res['pages'] is num ? (res['pages'] as num).toInt() : 1;
+          if (page >= totalPages) break;
+          page++;
+        }
       }
 
       if (exportMembers.isEmpty) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('एक्सपोर्ट करने के लिए कोई डेटा नहीं मिला।')),
+            const SnackBar(
+                content: Text('एक्सपोर्ट करने के लिए कोई डेटा नहीं मिला।')),
           );
         }
         return;
@@ -494,16 +1697,22 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
         'partNumber',
         'voterSerial',
         'name',
-        'relativeName',
+        'guardianName',
         'voterId',
         'age',
         'gender',
         'mobile',
         'houseNumber',
+        'village',
+        'gramPanchayat',
+        'sectionName',
         'caste',
         'subCaste',
         'gotra',
         'partyPreference',
+        'occupation',
+        'education',
+        'organizationPost',
         'notes',
       ];
       final bytes = ExcelGenerator.createXlsx(
@@ -537,6 +1746,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
   DataCell _editableCell(
     String value, {
     required VoidCallback onTap,
+    VoidCallback? onLongPress,
     double maxWidth = 170,
     bool bold = false,
     String? subtitle,
@@ -576,12 +1786,14 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 ),
               ),
               const SizedBox(width: 4),
-              const Icon(Icons.edit_outlined, size: 12, color: Color(0xff94a3b8)),
+              const Icon(Icons.edit_outlined,
+                  size: 12, color: Color(0xff94a3b8)),
             ],
           ),
         ),
       ),
       onTap: onTap,
+      onLongPress: onLongPress,
     );
   }
 
@@ -593,6 +1805,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
         .toList();
     final allSelectedOnPage =
         allPageIds.isNotEmpty && allPageIds.every(_selectedIds.contains);
+    final filterCount = _activeFilterCount;
 
     return Scaffold(
       backgroundColor: const Color(0xfff8fafc),
@@ -623,7 +1836,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       ),
       body: Column(
         children: [
-          // Top Excel-style Search & Quick Filter Bar
+          // Top Excel-style Search & Multi-Filter Bar
           Container(
             color: Colors.white,
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -638,11 +1851,13 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                         onChanged: _onSearchChanged,
                         onSubmitted: (_) => _loadPage(resetPage: true),
                         decoration: InputDecoration(
-                          hintText: 'नाम, पिता/पति, EPIC, मोबाइल, मकान नं. खोजें…',
+                          hintText:
+                              'नाम, जाति, उपजाति, गोत्र, EPIC, मोबाइल, मकान खोजें…',
                           prefixIcon: const Icon(Icons.search_rounded, size: 20),
                           suffixIcon: _searchCtrl.text.isNotEmpty
                               ? IconButton(
-                                  icon: const Icon(Icons.clear_rounded, size: 18),
+                                  icon:
+                                      const Icon(Icons.clear_rounded, size: 18),
                                   onPressed: () {
                                     _searchCtrl.clear();
                                     _loadPage(resetPage: true);
@@ -658,10 +1873,10 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                     ),
                     const SizedBox(width: 8),
                     SizedBox(
-                      width: 90,
+                      width: 82,
                       child: TextField(
                         controller: _partCtrl,
-                        keyboardType: TextInputType.number,
+                        keyboardType: TextInputType.text,
                         onSubmitted: (_) => _loadPage(resetPage: true),
                         onChanged: _onSearchChanged,
                         decoration: InputDecoration(
@@ -673,6 +1888,13 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                         ),
                       ),
                     ),
+                    const SizedBox(width: 8),
+                    FilledButton.tonalIcon(
+                      onPressed: _openAllFiltersSheet,
+                      icon: const Icon(Icons.tune_rounded, size: 18),
+                      label: Text(
+                          filterCount > 0 ? 'फ़िल्टर ($filterCount)' : 'फ़िल्टर'),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -680,11 +1902,155 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
+                      if (filterCount > 0 || _searchCtrl.text.trim().isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ActionChip(
+                            avatar: const Icon(Icons.close_rounded,
+                                size: 16, color: Colors.red),
+                            label: const Text('फ़िल्टर हटाएं',
+                                style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.w700)),
+                            onPressed: _resetAllFilters,
+                          ),
+                        ),
                       FilterChip(
-                        avatar: const Icon(Icons.diversity_3_rounded, size: 16),
+                        avatar: const Icon(Icons.home_work_rounded, size: 16),
+                        label: const Text('🏠 परिवार क्रम'),
+                        selected: _familyMode,
+                        onSelected: (v) {
+                          setState(() => _familyMode = v);
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.warning_amber_rounded,
+                            size: 16),
+                        label: Text(_missingFieldFilter.isEmpty
+                            ? 'खाली विवरण फ़िल्टर'
+                            : (_missingFieldLabels[_missingFieldFilter] ??
+                                _missingFieldFilter)),
+                        selected: _missingFieldFilter.isNotEmpty,
+                        onSelected: (_) => _pickSimpleChoice(
+                          title: 'खाली जानकारी वाले मतदाता खोजें',
+                          options: _missingFieldLabels,
+                          current: _missingFieldFilter,
+                          onSelected: (v) {
+                            setState(() => _missingFieldFilter = v);
+                            _loadPage(resetPage: true);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.account_balance_outlined,
+                            size: 16),
+                        label: Text(_samitiFilter.isEmpty
+                            ? 'समिति'
+                            : 'समिति: $_samitiFilter'),
+                        selected: _samitiFilter.isNotEmpty,
+                        onSelected: (_) async {
+                          final v = await _pickDbFieldOption(
+                              field: 'tehsil', title: 'समिति / तहसील चुनें');
+                          if (v == null || !mounted) return;
+                          setState(() {
+                            if (v != _samitiFilter) {
+                              _gpFilter = '';
+                              _villageFilter = '';
+                            }
+                            _samitiFilter = v;
+                          });
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar:
+                            const Icon(Icons.location_city_outlined, size: 16),
+                        label: Text(
+                            _gpFilter.isEmpty ? 'ग्राम पंचायत' : _gpFilter),
+                        selected: _gpFilter.isNotEmpty,
+                        onSelected: (_) async {
+                          final v = await _pickDbFieldOption(
+                            field: 'gramPanchayat',
+                            title: 'ग्राम पंचायत चुनें',
+                            currentSamiti: _samitiFilter,
+                          );
+                          if (v == null || !mounted) return;
+                          setState(() {
+                            if (v != _gpFilter) _villageFilter = '';
+                            _gpFilter = v;
+                          });
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar:
+                            const Icon(Icons.holiday_village_outlined, size: 16),
+                        label: Text(
+                            _villageFilter.isEmpty ? 'गाँव' : _villageFilter),
+                        selected: _villageFilter.isNotEmpty,
+                        onSelected: (_) async {
+                          final v = await _pickDbFieldOption(
+                            field: 'village',
+                            title: 'गाँव चुनें',
+                            currentSamiti: _samitiFilter,
+                            currentGp: _gpFilter,
+                          );
+                          if (v == null || !mounted) return;
+                          setState(() => _villageFilter = v);
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.map_outlined, size: 16),
+                        label: Text(
+                            _wardFilter.isEmpty ? 'वार्ड' : 'वार्ड: $_wardFilter'),
+                        selected: _wardFilter.isNotEmpty,
+                        onSelected: (_) async {
+                          final v = await _pickDbFieldOption(
+                            field: 'wardNumber',
+                            title: 'वार्ड चुनें',
+                            currentSamiti: _samitiFilter,
+                            currentGp: _gpFilter,
+                            currentVillage: _villageFilter,
+                          );
+                          if (v == null || !mounted) return;
+                          setState(() => _wardFilter = v);
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.signpost_outlined, size: 16),
+                        label: Text(
+                            _sectionFilter.isEmpty ? 'अनुभाग' : _sectionFilter),
+                        selected: _sectionFilter.isNotEmpty,
+                        onSelected: (_) async {
+                          final v = await _pickDbFieldOption(
+                            field: 'sectionName',
+                            title: 'अनुभाग चुनें',
+                            currentSamiti: _samitiFilter,
+                            currentGp: _gpFilter,
+                            currentVillage: _villageFilter,
+                            currentPart: _partCtrl.text.trim(),
+                          );
+                          if (v == null || !mounted) return;
+                          setState(() => _sectionFilter = v);
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar:
+                            const Icon(Icons.diversity_3_rounded, size: 16),
                         label: Text(
                           _casteFilter.isEmpty
-                              ? 'जाति फ़िल्टर'
+                              ? 'जाति'
                               : 'जाति: $_casteFilter',
                         ),
                         selected: _casteFilter.isNotEmpty,
@@ -698,18 +2064,22 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                           );
                           if (picked == null || !mounted) return;
                           setState(() {
+                            if (picked != _casteFilter) {
+                              _subCasteFilter = '';
+                              _gotraFilter = '';
+                            }
                             _casteFilter = picked;
-                            if (picked.isEmpty) _subCasteFilter = '';
                           });
                           _loadPage(resetPage: true);
                         },
                       ),
                       const SizedBox(width: 8),
                       FilterChip(
-                        avatar: const Icon(Icons.account_tree_outlined, size: 16),
+                        avatar: const Icon(Icons.account_tree_outlined,
+                            size: 16),
                         label: Text(
                           _subCasteFilter.isEmpty
-                              ? 'उपजाति फ़िल्टर'
+                              ? 'उपजाति'
                               : 'उपजाति: $_subCasteFilter',
                         ),
                         selected: _subCasteFilter.isNotEmpty,
@@ -723,18 +2093,152 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                             clearLabel: 'सभी उपजातियां',
                           );
                           if (picked == null || !mounted) return;
-                          setState(() => _subCasteFilter = picked);
+                          setState(() {
+                            if (picked != _subCasteFilter) _gotraFilter = '';
+                            _subCasteFilter = picked;
+                          });
                           _loadPage(resetPage: true);
                         },
                       ),
-                      const SizedBox(width: 10),
-                      const Text(
-                        '💡 किसी भी सेल पर टैप करके सीधे एडिट करें',
-                        style: TextStyle(fontSize: 11.5, color: muted),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.groups_outlined, size: 16),
+                        label: Text(_gotraFilter.isEmpty
+                            ? 'गोत्र'
+                            : 'गोत्र: $_gotraFilter'),
+                        selected: _gotraFilter.isNotEmpty,
+                        onSelected: (_) async {
+                          final picked = await showCasteCascadePicker(
+                            context,
+                            field: 'gotra',
+                            title: 'गोत्र से फ़िल्टर करें',
+                            currentCaste: _casteFilter,
+                            currentSubCaste: _subCasteFilter,
+                            allowCustomAdd: false,
+                            clearLabel: 'सभी गोत्र',
+                          );
+                          if (picked == null || !mounted) return;
+                          setState(() => _gotraFilter = picked);
+                          _loadPage(resetPage: true);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.wc_rounded, size: 16),
+                        label: Text(_genderFilter.isEmpty
+                            ? 'लिंग'
+                            : (_genderLabels[_genderFilter] ?? _genderFilter)),
+                        selected: _genderFilter.isNotEmpty,
+                        onSelected: (_) => _pickSimpleChoice(
+                          title: 'लिंग से फ़िल्टर करें',
+                          options: _genderLabels,
+                          current: _genderFilter,
+                          onSelected: (v) {
+                            setState(() => _genderFilter = v);
+                            _loadPage(resetPage: true);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.flag_outlined, size: 16),
+                        label: Text(_partyFilter.isEmpty
+                            ? 'पार्टी'
+                            : (_partyLabels[_partyFilter] ?? _partyFilter)),
+                        selected: _partyFilter.isNotEmpty,
+                        onSelected: (_) => _pickSimpleChoice(
+                          title: 'पार्टी से फ़िल्टर करें',
+                          options: _partyLabels,
+                          current: _partyFilter,
+                          onSelected: (v) {
+                            setState(() => _partyFilter = v);
+                            _loadPage(resetPage: true);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.phone_android_rounded, size: 16),
+                        label: Text(_mobileFilter == 'has_mobile'
+                            ? 'मोबाइल वाले'
+                            : (_mobileFilter == 'no_mobile'
+                                ? 'बिना मोबाइल'
+                                : 'मोबाइल')),
+                        selected: _mobileFilter.isNotEmpty,
+                        onSelected: (_) => _pickSimpleChoice(
+                          title: 'मोबाइल स्थिति से फ़िल्टर करें',
+                          options: const {
+                            'has_mobile': '📱 केवल मोबाइल नंबर वाले',
+                            'no_mobile': '🚫 बिना मोबाइल वाले',
+                          },
+                          current: _mobileFilter,
+                          onSelected: (v) {
+                            setState(() => _mobileFilter = v);
+                            _loadPage(resetPage: true);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: Icon(
+                          _favoriteOnly ? Icons.star : Icons.star_border,
+                          size: 16,
+                          color: _favoriteOnly ? orange : null,
+                        ),
+                        label: const Text('पसंदीदा'),
+                        selected: _favoriteOnly,
+                        onSelected: (v) {
+                          setState(() => _favoriteOnly = v);
+                          _loadPage(resetPage: true);
+                        },
                       ),
                     ],
                   ),
                 ),
+                if (_copiedField != null)
+                  Container(
+                    margin: const EdgeInsets.only(top: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xffecfdf5),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xffa7f3d0)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.content_paste_rounded,
+                            size: 16, color: Color(0xff059669)),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            '📋 कॉपी: "$_copiedValue" ($_copiedLabel)',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xff065f46),
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (_selectedIds.isNotEmpty)
+                          TextButton(
+                            onPressed: _pasteClipboardToSelected,
+                            child: Text(
+                                '${_selectedIds.length} पर पेस्ट करें'),
+                          ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => setState(() {
+                            _copiedField = null;
+                            _copiedLabel = null;
+                            _copiedValue = null;
+                          }),
+                          icon: const Icon(Icons.close_rounded, size: 16),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
@@ -750,7 +2254,8 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(_error!, style: const TextStyle(color: Colors.red)),
+                              Text(_error!,
+                                  style: const TextStyle(color: Colors.red)),
                               const SizedBox(height: 12),
                               FilledButton(
                                 onPressed: () => _loadPage(resetPage: false),
@@ -793,36 +2298,118 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                             if (checked == true) {
                                               _selectedIds.addAll(allPageIds);
                                             } else {
-                                              _selectedIds.removeAll(allPageIds);
+                                              _selectedIds
+                                                  .removeAll(allPageIds);
                                             }
                                           });
                                         },
                                       ),
                                     ),
-                                    const DataColumn(label: Text('भाग', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('क्र.', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('नाम / अभिभावक', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('EPIC ID', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('उम्र/लिंग', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('मोबाइल', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('मकान नं.', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('जाति', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('उपजाति', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('गोत्र', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('पार्टी', style: TextStyle(fontWeight: FontWeight.w900))),
-                                    const DataColumn(label: Text('टिप्पणी', style: TextStyle(fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('परिवार',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('भाग',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('क्र.',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('नाम',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('पिता / पति',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('EPIC ID',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('उम्र',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('लिंग',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('मोबाइल',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('मकान नं.',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('गाँव / पंचायत',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('अनुभाग',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('जाति',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('उपजाति',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('गोत्र',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('पार्टी',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('पद',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('व्यवसाय',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('शिक्षा',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('टिप्पणी',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('⭐',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
                                   ],
-                                  rows: List<DataRow>.generate(_rows.length, (idx) {
+                                  rows: List<DataRow>.generate(_rows.length,
+                                      (idx) {
                                     final r = _rows[idx];
                                     final id = '${r['_id'] ?? ''}';
-                                    final isSelected =
-                                        id.isNotEmpty && _selectedIds.contains(id);
-                                    final genderRaw = '${r['gender'] ?? ''}'.toLowerCase();
-                                    final genderShort = genderRaw == 'female'
-                                        ? 'म'
-                                        : (genderRaw == 'male' ? 'पु' : genderRaw);
-                                    final partyKey = '${r['partyPreference'] ?? 'undecided'}';
-                                    final partyLabel = _partyLabels[partyKey] ?? partyKey;
+                                    final isSelected = id.isNotEmpty &&
+                                        _selectedIds.contains(id);
+                                    final genderRaw =
+                                        '${r['gender'] ?? ''}'.toLowerCase();
+                                    final genderLabel =
+                                        _genderLabels[genderRaw] ??
+                                            (genderRaw.isEmpty
+                                                ? ''
+                                                : genderRaw);
+                                    final partyKey =
+                                        '${r['partyPreference'] ?? 'undecided'}';
+                                    final partyLabel =
+                                        _partyLabels[partyKey] ?? partyKey;
+                                    final guardian = '${r['guardianName'] ?? r['relativeName'] ?? ''}'
+                                        .trim();
+                                    final isFav = r['isFavorite'] == true;
 
                                     return DataRow(
                                       color: WidgetStatePropertyAll(
@@ -849,8 +2436,21 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                                   },
                                           ),
                                         ),
-                                        DataCell(Text('${r['partNumber'] ?? '-'}',
-                                            style: const TextStyle(fontSize: 12))),
+                                        DataCell(
+                                          IconButton(
+                                            tooltip: 'परिवार चुनें / देखें',
+                                            icon: const Icon(
+                                                Icons.home_work_outlined,
+                                                size: 18,
+                                                color: blue),
+                                            onPressed: () =>
+                                                _showFamilyRowMenu(r),
+                                          ),
+                                        ),
+                                        DataCell(Text(
+                                            '${r['partNumber'] ?? '-'}',
+                                            style: const TextStyle(
+                                                fontSize: 12))),
                                         _editableCell(
                                           '${r['voterSerial'] ?? ''}',
                                           maxWidth: 70,
@@ -859,17 +2459,33 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                             r,
                                             field: 'voterSerial',
                                             label: 'मतदाता क्रमांक',
+                                            allowBulkSimilar: false,
                                           ),
                                         ),
                                         _editableCell(
                                           '${r['name'] ?? ''}',
-                                          subtitle: '${r['relativeName'] ?? ''}',
-                                          maxWidth: 190,
+                                          maxWidth: 170,
                                           bold: true,
+                                          onLongPress: () => _copyToClipboard(
+                                              'name', 'नाम', r['name']),
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'name',
                                             label: 'नाम',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          guardian,
+                                          maxWidth: 160,
+                                          onLongPress: () => _copyToClipboard(
+                                              'guardianName',
+                                              'पिता / पति',
+                                              guardian),
+                                          onTap: () => _editTextCell(
+                                            r,
+                                            field: 'guardianName',
+                                            label: 'पिता / पति का नाम',
+                                            initialValue: guardian,
                                           ),
                                         ),
                                         DataCell(Text('${r['voterId'] ?? '-'}',
@@ -877,13 +2493,24 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600))),
                                         _editableCell(
-                                          '${r['age'] ?? '-'} / $genderShort',
-                                          maxWidth: 85,
+                                          '${r['age'] ?? ''}',
+                                          maxWidth: 65,
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'age',
                                             label: 'उम्र',
                                             number: true,
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          genderLabel,
+                                          maxWidth: 80,
+                                          onTap: () => _editChoiceCell(
+                                            r,
+                                            field: 'gender',
+                                            title: 'लिंग चुनें',
+                                            choices: _genderLabels,
+                                            fallback: 'male',
                                           ),
                                         ),
                                         _editableCell(
@@ -893,11 +2520,16 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                             r,
                                             field: 'mobile',
                                             label: 'मोबाइल नंबर',
+                                            allowBulkSimilar: false,
                                           ),
                                         ),
                                         _editableCell(
                                           '${r['houseNumber'] ?? ''}',
                                           maxWidth: 95,
+                                          onLongPress: () => _copyToClipboard(
+                                              'houseNumber',
+                                              'मकान नं.',
+                                              r['houseNumber']),
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'houseNumber',
@@ -905,8 +2537,36 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                           ),
                                         ),
                                         _editableCell(
+                                          '${r['village'] ?? ''}',
+                                          subtitle:
+                                              '${r['gramPanchayat'] ?? ''}',
+                                          maxWidth: 150,
+                                          onLongPress: () => _copyToClipboard(
+                                              'village', 'गाँव', r['village']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'village',
+                                            label: 'गाँव',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          '${r['sectionName'] ?? ''}',
+                                          maxWidth: 160,
+                                          onLongPress: () => _copyToClipboard(
+                                              'sectionName',
+                                              'अनुभाग',
+                                              r['sectionName']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'sectionName',
+                                            label: 'अनुभाग',
+                                          ),
+                                        ),
+                                        _editableCell(
                                           '${r['caste'] ?? ''}',
                                           maxWidth: 130,
+                                          onLongPress: () => _copyToClipboard(
+                                              'caste', 'जाति', r['caste']),
                                           onTap: () => _editCasteCell(
                                             r,
                                             field: 'caste',
@@ -916,6 +2576,10 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['subCaste'] ?? ''}',
                                           maxWidth: 130,
+                                          onLongPress: () => _copyToClipboard(
+                                              'subCaste',
+                                              'उपजाति',
+                                              r['subCaste']),
                                           onTap: () => _editCasteCell(
                                             r,
                                             field: 'subCaste',
@@ -925,6 +2589,8 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['gotra'] ?? ''}',
                                           maxWidth: 120,
+                                          onLongPress: () => _copyToClipboard(
+                                              'gotra', 'गोत्र', r['gotra']),
                                           onTap: () => _editCasteCell(
                                             r,
                                             field: 'gotra',
@@ -934,7 +2600,52 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           partyLabel,
                                           maxWidth: 135,
-                                          onTap: () => _editPartyCell(r),
+                                          onTap: () => _editChoiceCell(
+                                            r,
+                                            field: 'partyPreference',
+                                            title: 'पार्टी पसंद चुनें',
+                                            choices: _partyLabels,
+                                            fallback: 'undecided',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          '${r['organizationPost'] ?? ''}',
+                                          maxWidth: 140,
+                                          onLongPress: () => _copyToClipboard(
+                                              'organizationPost',
+                                              'पद',
+                                              r['organizationPost']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'organizationPost',
+                                            label: 'पद',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          '${r['occupation'] ?? ''}',
+                                          maxWidth: 135,
+                                          onLongPress: () => _copyToClipboard(
+                                              'occupation',
+                                              'व्यवसाय',
+                                              r['occupation']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'occupation',
+                                            label: 'व्यवसाय',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          '${r['education'] ?? ''}',
+                                          maxWidth: 135,
+                                          onLongPress: () => _copyToClipboard(
+                                              'education',
+                                              'शिक्षा',
+                                              r['education']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'education',
+                                            label: 'शिक्षा',
+                                          ),
                                         ),
                                         _editableCell(
                                           '${r['notes'] ?? ''}',
@@ -944,6 +2655,21 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                             field: 'notes',
                                             label: 'टिप्पणी',
                                             maxLines: 3,
+                                          ),
+                                        ),
+                                        DataCell(
+                                          IconButton(
+                                            icon: Icon(
+                                              isFav
+                                                  ? Icons.star_rounded
+                                                  : Icons.star_border_rounded,
+                                              color: isFav ? orange : muted,
+                                              size: 20,
+                                            ),
+                                            onPressed: () => _updateCell(
+                                              r,
+                                              {'isFavorite': !isFav},
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -963,33 +2689,53 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 child: Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  child: Row(
-                    children: [
-                      Text(
-                        '${_selectedIds.length} चयनित',
-                        style: const TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(width: 10),
-                      FilledButton.tonalIcon(
-                        onPressed: _bulkUpdateCaste,
-                        icon: const Icon(Icons.diversity_3_rounded, size: 16),
-                        label: const Text('जाति बदलें'),
-                      ),
-                      const SizedBox(width: 8),
-                      FilledButton.tonalIcon(
-                        onPressed: _bulkUpdateHouse,
-                        icon: const Icon(Icons.home_work_outlined, size: 16),
-                        label: const Text('मकान नं.'),
-                      ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () => setState(() => _selectedIds.clear()),
-                        style:
-                            TextButton.styleFrom(foregroundColor: Colors.white70),
-                        child: const Text('Clear'),
-                      ),
-                    ],
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        Text(
+                          '${_selectedIds.length} चयनित',
+                          style: const TextStyle(
+                              color: Colors.white, fontWeight: FontWeight.w800),
+                        ),
+                        const SizedBox(width: 10),
+                        if (_copiedField != null) ...[
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                                backgroundColor: green),
+                            onPressed: _pasteClipboardToSelected,
+                            icon: const Icon(Icons.content_paste_rounded,
+                                size: 16),
+                            label: Text('पेस्ट: $_copiedLabel'),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        FilledButton.tonalIcon(
+                          onPressed: _bulkUpdateCaste,
+                          icon: const Icon(Icons.diversity_3_rounded, size: 16),
+                          label: const Text('जाति बदलें'),
+                        ),
+                        const SizedBox(width: 8),
+                        FilledButton.tonalIcon(
+                          onPressed: _bulkUpdateHouse,
+                          icon: const Icon(Icons.home_work_outlined, size: 16),
+                          label: const Text('मकान नं.'),
+                        ),
+                        const SizedBox(width: 8),
+                        FilledButton.tonalIcon(
+                          onPressed: _bulkUpdateParty,
+                          icon: const Icon(Icons.flag_outlined, size: 16),
+                          label: const Text('पार्टी बदलें'),
+                        ),
+                        const SizedBox(width: 8),
+                        TextButton(
+                          onPressed: () => setState(() => _selectedIds.clear()),
+                          style: TextButton.styleFrom(
+                              foregroundColor: Colors.white70),
+                          child: const Text('Clear'),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

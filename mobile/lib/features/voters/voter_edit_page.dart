@@ -730,11 +730,11 @@ class _VoterEditPageState extends State<VoterEditPage> {
             _field('assemblyName', 'विधानसभा क्षेत्र'),
             _field('partNumber', 'भाग / बूथ संख्या'),
             _field('sectionNumber', 'अनुभाग संख्या'),
-            _field('sectionName', 'अनुभाग नाम'),
-            _field('tehsil', 'तहसील'),
-            _field('gramPanchayat', 'ग्राम पंचायत'),
-            _field('village', 'गाँव'),
-            _field('municipality', 'नगर पालिका / वार्ड'),
+            _dropdownPickerField(field: 'sectionName', label: 'अनुभाग नाम', icon: Icons.signpost_outlined),
+            _dropdownPickerField(field: 'tehsil', label: 'तहसील / पंचायत समिति', icon: Icons.account_balance_outlined),
+            _dropdownPickerField(field: 'gramPanchayat', label: 'ग्राम पंचायत', icon: Icons.location_city_outlined),
+            _dropdownPickerField(field: 'village', label: 'गाँव', icon: Icons.holiday_village_outlined),
+            _dropdownPickerField(field: 'municipality', label: 'नगर पालिका / वार्ड', icon: Icons.apartment_outlined),
             _googleMapLocationSection(),
           ]),
         ]),
@@ -763,8 +763,16 @@ class _VoterEditPageState extends State<VoterEditPage> {
                 },
                 (v) => verificationStatus = v,
                 enabled: _canEditVoters),
-            _field('organizationPost', 'राजनीतिक / सामाजिक पद'),
-            _field('organizationLevel', 'पद स्तर (गाँव/मंडल/ब्लॉक/जिला)'),
+            _dropdownPickerField(
+              field: 'organizationPost',
+              label: 'राजनीतिक / सामाजिक पद',
+              icon: Icons.workspace_premium_outlined,
+            ),
+            _dropdownPickerField(
+              field: 'organizationLevel',
+              label: 'पद स्तर (गाँव/मंडल/ब्लॉक/जिला)',
+              icon: Icons.stairs_outlined,
+            ),
             _castePickerField(field: 'caste', label: 'जाति'),
             _castePickerField(field: 'subCaste', label: 'उपजाति'),
             _castePickerField(field: 'gotra', label: 'गोत्र'),
@@ -773,8 +781,16 @@ class _VoterEditPageState extends State<VoterEditPage> {
         ]),
         _stepPage([
           _section('व्यवसाय एवं कार्य-स्थान', Icons.work_outline, [
-            _field('occupation', 'व्यवसाय'),
-            _field('education', 'शिक्षा'),
+            _dropdownPickerField(
+              field: 'occupation',
+              label: 'व्यवसाय',
+              icon: Icons.work_outline_rounded,
+            ),
+            _dropdownPickerField(
+              field: 'education',
+              label: 'शिक्षा',
+              icon: Icons.school_outlined,
+            ),
             _field('workplaceVillage', 'कार्य-स्थान गाँव'),
             _statePickerField('workplaceState', 'कार्य-स्थान राज्य'),
             _cityPickerField('workplaceCity', 'कार्य-स्थान शहर',
@@ -1298,6 +1314,56 @@ class _VoterEditPageState extends State<VoterEditPage> {
                           fields['gotra']?.clear();
                         }
                       }),
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                    ),
+                  const Padding(
+                    padding: EdgeInsets.only(right: 8),
+                    child: Icon(Icons.arrow_drop_down_circle_outlined, size: 20),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+
+  Widget _dropdownPickerField({
+    required String field,
+    required String label,
+    IconData icon = Icons.list_alt_rounded,
+  }) {
+    final locked = _isFieldLocked(field);
+    Future<void> openPicker() async {
+      if (locked) return;
+      final picked = await showFieldDropdownPicker(
+        context,
+        field: field,
+        title: '$label चुनें (या नया जोड़ें)',
+        currentSamiti: (fields['tehsil']?.text ?? '').trim(),
+        currentGp: (fields['gramPanchayat']?.text ?? '').trim(),
+        currentVillage: (fields['village']?.text ?? '').trim(),
+        currentPart: (fields['partNumber']?.text ?? '').trim(),
+      );
+      if (picked == null || !mounted) return;
+      setState(() => fields[field]?.text = picked);
+    }
+
+    return TextFormField(
+      controller: fields[field],
+      readOnly: true,
+      onTap: locked ? null : openPicker,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: 'चुनें या नया जोड़ें',
+        prefixIcon: Icon(icon, size: 20),
+        suffixIcon: locked
+            ? const Icon(Icons.lock_outline_rounded, size: 18)
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if ((fields[field]?.text ?? '').isNotEmpty)
+                    IconButton(
+                      tooltip: 'साफ़ करें',
+                      onPressed: () => setState(() => fields[field]?.clear()),
                       icon: const Icon(Icons.close_rounded, size: 18),
                     ),
                   const Padding(

@@ -167,18 +167,42 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
             ),
           ),
         if (busy) const LinearProgressIndicator(),
-        if (!busy && preview == null)
+        if (!busy && preview == null) ...[
           PremiumEmptyState(
             icon: Icons.upload_file_rounded,
-            title: 'Excel या CSV फाइल चुनें',
+            title: 'कस्टम Excel या CSV फाइल चुनें',
             subtitle:
-                'पहले preview और validation दिखेगा—आपकी मंजूरी के बिना records import नहीं होंगे।',
+                'अपनी किसी भी Excel में से जो कॉलम चाहिए सिर्फ वही चुनकर मतदाता अपडेट या जोड़ें।',
             action: FilledButton.icon(
               onPressed: pick,
               icon: const Icon(Icons.folder_open_rounded),
-              label: const Text('फाइल चुनें'),
+              label: const Text('Excel / CSV फाइल चुनें'),
             ),
           ),
+          const SizedBox(height: 12),
+          Panel(
+            title: 'कस्टम Excel अपलोड कैसे काम करता है? (3 आसान स्टेप्स)',
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '1️⃣ फाइल चुनें: ऊपर "Excel / CSV फाइल चुनें" दबाकर अपनी फाइल चुनें।',
+                  style: TextStyle(fontWeight: FontWeight.w700, height: 1.5),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  '2️⃣ अपने कॉलम चुनें: Excel का हर कॉलम दिखेगा — दाईं तरफ ड्रॉपडाउन से चुनें कि कौन सा डेटा किस फ़ील्ड में जाए (जैसे मोबाइल, जाति, उपजाति, गोत्र, क्रमांक) और बाकी कॉलम को "छोड़ें (Ignore)" कर दें।',
+                  style: TextStyle(height: 1.45),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  '3️⃣ Update Only से सुरक्षित सेव: EPIC ID, भाग+क्रमांक या मोबाइल से मिलान होकर केवल वही कॉलम अपडेट होंगे जो आपने चुने हैं — पुराना डेटा नहीं हटेगा।',
+                  style: TextStyle(height: 1.45),
+                ),
+              ],
+            ),
+          ),
+        ],
         if (preview != null) ...[
           _summary(),
           _previewTable(),
@@ -188,8 +212,39 @@ class _SmartExcelImportPageState extends State<SmartExcelImportPage> {
             child: Column(children: [
               _sectionHeader(
                 icon: Icons.swap_horiz_rounded,
-                title: 'कॉलम मिलान',
-                subtitle: 'Excel के column को सही voter field से match करें।',
+                title: 'कॉलम मिलान (अपनी मर्ज़ी के कॉलम चुनें)',
+                subtitle:
+                    'बाईं ओर आपकी Excel का कॉलम है — दाईं ओर App का फ़ील्ड चुनें (या "छोड़ें" रखें)।',
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        setState(() {
+                          for (final h in List<String>.from(preview!['headers'] ?? [])) {
+                            mapping[h] = '';
+                          }
+                        });
+                      },
+                      icon: const Icon(Icons.clear_all_rounded, size: 17),
+                      label: const Text('सभी कॉलम छोड़ें (खाली करें)'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        setState(() {
+                          mapping = Map<String, String>.from(
+                              preview!['suggestedMapping'] ?? {});
+                        });
+                      },
+                      icon: const Icon(Icons.auto_fix_high_rounded, size: 17),
+                      label: const Text('Auto-Match वापस लाएं'),
+                    ),
+                  ],
+                ),
               ),
               ...List<String>.from(preview!['headers'] ?? [])
                   .map((header) => Padding(

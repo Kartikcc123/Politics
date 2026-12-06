@@ -971,10 +971,15 @@ class _VoterManagementPageState extends State<VoterManagementPage>
   }
 
   Future<void> openExcelExport() async {
+    final pageItems = (_lastVoterPageResult?.items ?? const [])
+        .whereType<Map>()
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     final result = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (_) => _ExcelExportDialog(
         selectedCount: selectedIds.length,
+        currentPageCount: pageItems.length,
         totalMatching: _lastVoterPageResult?.total ?? 0,
         filterSummary: _activeFiltersSummary(),
       ),
@@ -986,78 +991,89 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     final action = result['action'] as String? ?? 'download';
     final scope = result['scope'] as String? ?? 'all_filtered';
     final useSelectedOnly = scope == 'selected_only' && selectedIds.isNotEmpty;
+    final useCurrentPageOnly = scope == 'current_page' && pageItems.isNotEmpty;
 
     final titlePrefix = useSelectedOnly
         ? 'Selected_Voters_${selectedIds.length}'
-        : (favoriteOnly
-            ? 'Favorite_Voters_All'
-            : 'Voters_${gramPanchayat.text.isNotEmpty ? gramPanchayat.text.trim() : (municipalWardNumber.text.isNotEmpty ? "Ward_${municipalWardNumber.text.trim()}" : "All_List")}');
+        : (useCurrentPageOnly
+            ? 'Page_${currentPage}_Voters_${pageItems.length}'
+            : (favoriteOnly
+                ? 'Favorite_Voters_All'
+                : 'Voters_${gramPanchayat.text.isNotEmpty ? gramPanchayat.text.trim() : (municipalWardNumber.text.isNotEmpty ? "Ward_${municipalWardNumber.text.trim()}" : "All_List")}'));
     final fallbackFilename = '$titlePrefix.xlsx';
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('पूरी सूची का एक्सेल तैयार किया जा रहा है...'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(
+            useCurrentPageOnly
+                ? 'इस पेज के ${pageItems.length} मतदाताओं का एक्सेल तैयार हो रहा है...'
+                : 'पूरी सूची का एक्सेल तैयार किया जा रहा है...',
+          ),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
 
     try {
-      final baseQuery = <String, String?>{
-        ...filterQuery,
-        'limit': '3000',
-        'paged': 'true',
-      };
-      if (useSelectedOnly) {
-        baseQuery['ids'] = selectedIds.join(',');
-      }
-
       final allMembers = <Map<String, dynamic>>[];
-      final seenIds = <String>{};
-      int page = 1;
-      final selectedSet = useSelectedOnly ? selectedIds.toSet() : <String>{};
-
-      try {
-        while (true) {
-          final q = Map<String, String?>.from(baseQuery);
-          q['page'] = '$page';
-          final res = await api.getQuery('/api/members', q);
-          final dynamic rawItems = res['items'] ?? res['data'];
-          final List<dynamic> rawList = rawItems is List ? rawItems : (res is List ? (res as List) : const []);
-          var chunk = rawList.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
-          if (chunk.isEmpty) break;
-
-          if (useSelectedOnly) {
-            chunk = chunk.where((m) => selectedSet.contains(m['_id']?.toString())).toList();
-          }
-          for (final m in chunk) {
-            final mId = '${m['_id'] ?? m['id'] ?? ''}';
-            if (mId.isEmpty || seenIds.add(mId)) {
-              allMembers.add(m);
-            }
-          }
-
-          if (useSelectedOnly && allMembers.length >= selectedSet.length) {
-            break;
-          }
-
-          final totalPages = res['pages'] is num ? (res['pages'] as num).toInt() : 1;
-          final totalCount = res['total'] is num ? (res['total'] as num).toInt() : 0;
-          if (page >= totalPages || (totalCount > 0 && allMembers.length >= totalCount)) {
-            break;
-          }
-          if (chunk.length < 3000 && totalPages <= 1) break;
-          page++;
+      if (useCurrentPageOnly) {
+        allMembers.addAll(pageItems);
+      } else {
+        final baseQuery = <String, String?>{
+          ...filterQuery,
+          'limit': '3000',
+          'paged': 'true',
+        };
+        if (useSelectedOnly) {
+          baseQuery['ids'] = selectedIds.join(',');
         }
-      } catch (_) {
-        // Fallback to OfflineVoterCache if offline
-        final cached = await OfflineVoterCache.load(query: filterQuery);
-        for (final item in cached) {
-          if (item is Map) {
-            final map = Map<String, dynamic>.from(item);
-            if (!useSelectedOnly || selectedSet.contains('${map['_id']}')) {
-              allMembers.add(map);
+
+        final seenIds = <String>{};
+        int page = 1;
+        final selectedSet = useSelectedOnly ? selectedIds.toSet() : <String>{};
+
+        try {
+          while (true) {
+            final q = Map<String, String?>.from(baseQuery);
+            q['page'] = '$page';
+            final res = await api.getQuery('/api/members', q);
+            final dynamic rawItems = res['items'] ?? res['data'];
+            final List<dynamic> rawList = rawItems is List ? rawItems : (res is List ? (res as List) : const []);
+            var chunk = rawList.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+            if (chunk.isEmpty) break;
+
+            if (useSelectedOnly) {
+              chunk = chunk.where((m) => selectedSet.contains(m['_id']?.toString())).toList();
+            }
+            for (final m in chunk) {
+              final mId = '${m['_id'] ?? m['id'] ?? ''}';
+              if (mId.isEmpty || seenIds.add(mId)) {
+                allMembers.add(m);
+              }
+            }
+
+            if (useSelectedOnly && allMembers.length >= selectedSet.length) {
+              break;
+            }
+
+            final totalPages = res['pages'] is num ? (res['pages'] as num).toInt() : 1;
+            final totalCount = res['total'] is num ? (res['total'] as num).toInt() : 0;
+            if (page >= totalPages || (totalCount > 0 && allMembers.length >= totalCount)) {
+              break;
+            }
+            if (chunk.length < 3000 && totalPages <= 1) break;
+            page++;
+          }
+        } catch (_) {
+          // Fallback to OfflineVoterCache if offline
+          final cached = await OfflineVoterCache.load(query: filterQuery);
+          for (final item in cached) {
+            if (item is Map) {
+              final map = Map<String, dynamic>.from(item);
+              if (!useSelectedOnly || selectedSet.contains('${map['_id']}')) {
+                allMembers.add(map);
+              }
             }
           }
         }
@@ -7425,11 +7441,13 @@ class _PrintOptionsDialogState extends State<_PrintOptionsDialog> {
 class _ExcelExportDialog extends StatefulWidget {
   const _ExcelExportDialog({
     required this.selectedCount,
+    this.currentPageCount = 0,
     this.totalMatching = 0,
     required this.filterSummary,
   });
 
   final int selectedCount;
+  final int currentPageCount;
   final int totalMatching;
   final String filterSummary;
 
@@ -7551,7 +7569,7 @@ class _ExcelExportDialogState extends State<_ExcelExportDialog> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (widget.selectedCount > 0) ...[
+              if (widget.selectedCount > 0 || widget.currentPageCount > 0) ...[
                 Container(
                   padding: const EdgeInsets.all(10),
                   margin: const EdgeInsets.only(bottom: 10),
@@ -7580,12 +7598,20 @@ class _ExcelExportDialogState extends State<_ExcelExportDialog> {
                             selectedColor: const Color(0xffdcfce7),
                             onSelected: (_) => setState(() => exportScope = 'all_filtered'),
                           ),
-                          ChoiceChip(
-                            label: Text('☑️ केवल चयनित (${widget.selectedCount} मतदाता)'),
-                            selected: exportScope == 'selected_only',
-                            selectedColor: softBlue,
-                            onSelected: (_) => setState(() => exportScope = 'selected_only'),
-                          ),
+                          if (widget.currentPageCount > 0)
+                            ChoiceChip(
+                              label: Text('📄 केवल यह पेज (${widget.currentPageCount} मतदाता)'),
+                              selected: exportScope == 'current_page',
+                              selectedColor: const Color(0xffe0f2fe),
+                              onSelected: (_) => setState(() => exportScope = 'current_page'),
+                            ),
+                          if (widget.selectedCount > 0)
+                            ChoiceChip(
+                              label: Text('☑️ केवल चयनित (${widget.selectedCount} मतदाता)'),
+                              selected: exportScope == 'selected_only',
+                              selectedColor: softBlue,
+                              onSelected: (_) => setState(() => exportScope = 'selected_only'),
+                            ),
                         ],
                       ),
                     ],

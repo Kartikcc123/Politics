@@ -759,14 +759,14 @@ class _ReviewBeforeSaveCard extends StatelessWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('कस्टम Excel अपलोड (कॉलम मैपिंग)',
+                    Text('कस्टम Excel अपलोड (कॉलम खुद चुनें)',
                         style: TextStyle(
                             color: navy,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800)),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900)),
                     SizedBox(height: 3),
                     Text(
-                        'अपनी किसी भी Excel/CSV फ़ाइल के कॉलम खुद चुनें — किसी तय फ़ॉर्मेट की ज़रूरत नहीं।',
+                        '1) फाइल चुनें → 2) अपने कॉलम मिलाएं (मोबाइल, जाति, क्रमांक आदि) → 3) Update Only से सिर्फ चुने गए कॉलम सेव करें।',
                         style: TextStyle(color: muted, fontSize: 12)),
                   ]),
             ),

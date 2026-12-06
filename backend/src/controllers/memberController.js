@@ -17,6 +17,7 @@ const { persistLocalImage } = require('../utils/persistentMedia');
 const { recheckCardOcr } = require('../utils/cardOcr');
 const { matchingLocationNames } = require('../utils/locationMerge');
 const { invalidateMemberData } = require('../utils/dataCache');
+const { SUBCASTE_GROUPS, normalizeSingleCasteToken, normalizeCastePair } = require('../utils/casteTaxonomy');
 const {
   buildMemberSearchData,
   buildSearchConditions,
@@ -157,43 +158,61 @@ const getCasteRegex = (caste) => {
   const c = String(caste || '').trim();
   const lower = c.toLowerCase();
   if (lower.includes('brahm') || lower.includes('ब्राह्') || lower.includes('ब्राहम')) {
-    return '^(brahman|brahamn|brahmin|ब्राह्मण|ब्राहमण|शर्मा|पारीक|दाधीच|जोशी|पालीवाल|पाठक|भट्ट|व्यास|तिवारी|गौड़|गौड़|गर्ग|आचार्य|लाड|मिश्रा|पांडे|पुष्करना|त्रिवेदी)$';
+    const subs = (SUBCASTE_GROUPS['ब्राह्मण'] || []).map(escapeRegex).join('|');
+    return `^(brahman|brahamn|brahmin|ब्राह्मण|ब्राहमण|${subs})$`;
   }
   if (lower.includes('लोहार') || lower.includes('लौहार') || lower.includes('lohar')) {
-    return '^(lohar|lauhar|luhar|लोहार|लौहार|गाडोलिया लौहार|गाडोलिया)$';
+    return '^(lohar|lauhar|luhar|लोहार|लौहार|लौहर|गाडोलिया लौहार|गाडोलिया|गाडिया लौहार|गाडिया लोहार|गाड़िया लुहार|पांचाल)$';
   }
   if (lower.includes('भांब') || lower.includes('भाम्भ') || lower.includes('bhambi')) {
-    return '^(bhambi|भांबी|भाम्भी)$';
+    return '^(bhambi|भांबी|भाम्भी|भाम्बी|बांबी)$';
   }
   if (lower.includes('प्रजाप') || lower.includes('कुम्हा') || lower.includes('prajapat')) {
-    return '^(prajapat|prajapati|kumhar|प्रजापत|कुम्हार|कुम्हार\\s*/\\s*प्रजापत)$';
+    return '^(prajapat|prajapati|kumhar|प्रजापत|प्रजापति|कुम्हार|कुम्हार\\s*/\\s*प्रजापत)$';
   }
   if (lower.includes('जैन') || lower.includes('महाजन') || lower.includes('वैश्य') || lower.includes('jain')) {
-    return '^(jain|mahajan|जैन|महाजन|वैश्य\\s*/\\s*महाजन|माहेश्वरी|अग्रवाल|खंडेलवाल|ओसवाल|बाबेल|संचेती|नोलखा|कोठारी|काबरा|गोखरू|बापना|मुन्दडा|मुंदड़ा|नुवाल|लाठी|डांगी|बुलिया)$';
+    const mahajanSubs = (SUBCASTE_GROUPS['महाजन'] || []).map(escapeRegex).join('|');
+    const jainSubs = (SUBCASTE_GROUPS['जैन'] || []).map(escapeRegex).join('|');
+    return `^(jain|mahajan|जैन|महाजन|वैश्य\\s*/\\s*महाजन|${mahajanSubs}|${jainSubs})$`;
   }
   if (lower.includes('तेली') || lower.includes('साहू') || lower.includes('teli')) {
-    return '^(teli|sahu|तेली|साहू|तेली\\s*/\\s*राठौर)$';
+    return '^(teli|sahu|तेली|साहू|मोदी|तेली\\s*/\\s*राठौर)$';
   }
   if (lower.includes('मेघवाल') || lower.includes('बलाई') || lower.includes('सालवी') || lower.includes('meghwal')) {
     return '^(meghwal|balai|salvi|मेघवाल|बलाई|सालवी|मेघवाल\\s*/\\s*बलाई|मेघवाल\\s*/\\s*SC)$';
   }
   if (lower.includes('सेन') || lower.includes('नाई') || lower.includes('sen')) {
-    return '^(sen|nai|सेन|नाई|सेन\\s*\\(नाई\\)|नाई\\s*/\\s*सेन)$';
+    return '^(sen|nai|सेन|नाई|सविता|सेन\\s*\\(नाई\\)|नाई\\s*/\\s*सेन)$';
   }
   if (lower.includes('रावणा राजपूत')) {
     return '^(रावणा राजपूत|दरोगा)$';
   }
   if (lower.includes('राजपूत') || lower.includes('rajput')) {
-    return '^(rajput|राजपूत)$';
+    const subs = (SUBCASTE_GROUPS['राजपूत'] || []).map(escapeRegex).join('|');
+    return `^(rajput|राजपूत|चोहान राजपूत|तंवर राजपूत|सोलंकी राजपूत|चुण्डावत राजपूत|${subs})$`;
   }
   if (lower.includes('जाट') || lower.includes('jat')) {
-    return '^(jat|jaat|जाट)$';
+    const subs = (SUBCASTE_GROUPS['जाट'] || []).map(escapeRegex).join('|');
+    return `^(jat|jaat|जाट|${subs})$`;
   }
   if (lower.includes('गुर्जर') || lower.includes('gurjar')) {
-    return '^(gurjar|gujjar|गुर्जर)$';
+    const subs = (SUBCASTE_GROUPS['गुर्जर'] || []).map(escapeRegex).join('|');
+    return `^(gurjar|gujjar|गुर्जर|${subs})$`;
+  }
+  if (lower.includes('अहीर') || lower.includes('यादव') || lower.includes('yadav')) {
+    return '^(अहीर|यादव|यदुवंशी|नंदवंशी|यादव\\s*/\\s*अहीर)$';
+  }
+  if (lower.includes('कलाल') || lower.includes('सुवालका')) {
+    return '^(कलाल|सुवालका|टांक|टाक|मेवाड़ा|जायसवाल)$';
   }
   if (lower.includes('मुस्लिम') || lower.includes('muslim')) {
-    return '^(muslim|मुस्लिम|पठान|कुरैशी|शेख|अंसारी|कायमखानी|मंसूरी|बिसायती)$';
+    const subs = (SUBCASTE_GROUPS['मुस्लिम'] || []).map(escapeRegex).join('|');
+    return `^(muslim|मुस्लिम|मुसलमान|${subs})$`;
+  }
+  const canonical = normalizeSingleCasteToken(c);
+  if (SUBCASTE_GROUPS[canonical]) {
+    const subs = SUBCASTE_GROUPS[canonical].map(escapeRegex).join('|');
+    return `^(${escapeRegex(canonical)}|${escapeRegex(c)}|${subs})$`;
   }
   return `^${escapeRegex(c)}$`;
 };
@@ -585,8 +604,42 @@ exports.list = async (req, res, next) => {
     if (req.query.gotra) {
       filter.$and = [...(filter.$and || []), { gotra: hindiFlexibleRegex(String(req.query.gotra).trim()) }];
     }
+    if (req.query.houseNumber) {
+      const hn = String(req.query.houseNumber).trim();
+      if (hn) {
+        filter.$and = [...(filter.$and || []), { houseNumber: new RegExp(`^${escapeRegex(hn)}$`, 'i') }];
+      }
+    }
+    if (req.query.minAge !== undefined || req.query.maxAge !== undefined) {
+      const minA = parseInt(req.query.minAge, 10);
+      const maxA = parseInt(req.query.maxAge, 10);
+      if (Number.isFinite(minA) || Number.isFinite(maxA)) {
+        const ageRange = {};
+        if (Number.isFinite(minA)) ageRange.$gte = minA;
+        if (Number.isFinite(maxA)) ageRange.$lte = maxA;
+        filter.age = ageRange;
+      }
+    }
     if (req.query.houseFilter === 'missing') {
       filter.$and = [...(filter.$and || []), { $or: [{ houseNumber: { $in: ['', null, '0', '00', '000', '-'] } }, { houseNumber: { $exists: false } }] }];
+    }
+    if (req.query.missingCaste === 'true') {
+      filter.$and = [...(filter.$and || []), { $or: [{ caste: { $in: ['', null, '0', '-'] } }, { caste: { $exists: false } }] }];
+    }
+    if (req.query.missingSubCaste === 'true') {
+      filter.$and = [...(filter.$and || []), { $or: [{ subCaste: { $in: ['', null, '0', '-'] } }, { subCaste: { $exists: false } }] }];
+    }
+    if (req.query.missingGotra === 'true') {
+      filter.$and = [...(filter.$and || []), { $or: [{ gotra: { $in: ['', null, '0', '-'] } }, { gotra: { $exists: false } }] }];
+    }
+    if (req.query.missingVillage === 'true') {
+      filter.$and = [...(filter.$and || []), { $or: [{ village: { $in: ['', null, '0', '-'] } }, { village: { $exists: false } }] }];
+    }
+    if (req.query.missingSection === 'true') {
+      filter.$and = [...(filter.$and || []), { $or: [{ sectionName: { $in: ['', null, '0', '-'] } }, { sectionName: { $exists: false } }] }];
+    }
+    if (req.query.missingAge === 'true') {
+      filter.$and = [...(filter.$and || []), { $or: [{ age: null }, { age: 0 }, { age: { $exists: false } }] }];
     }
     if (booth && req.currentUser.role === 'admin') filter.booth = booth;
     if (q) {
@@ -639,6 +692,8 @@ exports.list = async (req, res, next) => {
       }
     } else if (['house', 'housenumber', 'makan'].includes(sortParam)) {
       sortObj = { houseNumber: 1, voterSerial: 1 };
+    } else if (sortParam === 'family') {
+      sortObj = { partNumber: 1, village: 1, sectionName: 1, houseNumber: 1, voterSerial: 1, name: 1 };
     } else if (hasSpecificWard) {
       sortObj = { wardVoterSerial: 1, voterSerial: 1, name: 1 };
     } else if (gramPanchayat) {
@@ -1658,9 +1713,15 @@ exports.update = async (req, res, next) => {
       }
       delete updates.voterId;
     }
-    if (updates.caste !== undefined) updates.caste = normalizeCasteText(updates.caste);
-    if (updates.subCaste !== undefined) updates.subCaste = normalizeCasteText(updates.subCaste);
-    if (updates.gotra !== undefined) updates.gotra = normalizeCasteText(updates.gotra);
+    if (updates.caste !== undefined || updates.subCaste !== undefined) {
+      const normalized = normalizeCastePair(
+        updates.caste !== undefined ? updates.caste : member.caste,
+        updates.subCaste !== undefined ? updates.subCaste : member.subCaste,
+      );
+      if (updates.caste !== undefined) updates.caste = normalized.caste;
+      if (updates.subCaste !== undefined) updates.subCaste = normalized.subCaste;
+    }
+    if (updates.gotra !== undefined) updates.gotra = normalizeSingleCasteToken(updates.gotra);
     const manualRollFields = [
       'name', 'surname', 'guardianName', 'houseNumber', 'age', 'gender',
       'voterSerial', 'village', 'gramPanchayat', 'sectionNumber', 'sectionName', 'address',
@@ -2645,9 +2706,10 @@ exports.bulkCaste = async (req, res, next) => {
     if (!Array.isArray(memberIds) || !memberIds.length) {
       return res.status(400).json({ message: 'मतदाता चुनें।' });
     }
-    const cleanCaste = normalizeCasteText(caste);
-    const cleanSubCaste = normalizeCasteText(subCaste);
-    const cleanGotra = normalizeCasteText(gotra);
+    const pair = normalizeCastePair(caste || '', subCaste || '');
+    const cleanCaste = pair.caste;
+    const cleanSubCaste = pair.subCaste;
+    const cleanGotra = normalizeSingleCasteToken(gotra || '');
     if (!cleanCaste && !cleanSubCaste && !cleanGotra) {
       return res.status(400).json({ message: 'कृपया कम से कम जाति, उपजाति या गोत्र चुनें।' });
     }
@@ -2681,6 +2743,82 @@ exports.bulkCaste = async (req, res, next) => {
     invalidateMemberData();
     res.json({
       message: `${result.modifiedCount} मतदाताओं की जाति जानकारी सफलतापूर्वक अपडेट की गई।`,
+      matchedCount: docs.length,
+      modifiedCount: result.modifiedCount,
+    });
+  } catch (error) { next(error); }
+};
+
+exports.bulkFieldUpdate = async (req, res, next) => {
+  try {
+    const { memberIds, matchField, matchValue, scope = {}, updates = {} } = req.body || {};
+    const allowedFields = new Set([
+      'name', 'guardianName', 'houseNumber', 'village', 'gramPanchayat', 'tehsil',
+      'municipality', 'sectionName', 'sectionNumber', 'caste', 'subCaste', 'gotra',
+      'partyPreference', 'organizationPost', 'organizationLevel', 'occupation',
+      'education', 'notes', 'gender',
+    ]);
+    const cleanUpdates = {};
+    for (const [k, v] of Object.entries(updates || {})) {
+      if (!allowedFields.has(k) || v === undefined || v === null) continue;
+      cleanUpdates[k] = typeof v === 'string' ? v.trim() : v;
+    }
+    if (cleanUpdates.caste !== undefined || cleanUpdates.subCaste !== undefined) {
+      const pair = normalizeCastePair(cleanUpdates.caste ?? '', cleanUpdates.subCaste ?? '');
+      if (cleanUpdates.caste !== undefined) cleanUpdates.caste = pair.caste;
+      if (cleanUpdates.subCaste !== undefined) cleanUpdates.subCaste = pair.subCaste;
+    }
+    if (cleanUpdates.gotra !== undefined) {
+      cleanUpdates.gotra = normalizeSingleCasteToken(cleanUpdates.gotra);
+    }
+    if (!Object.keys(cleanUpdates).length) {
+      return res.status(400).json({ message: 'अपडेट करने के लिए कम से कम एक मान्य फ़ील्ड दें।' });
+    }
+
+    let query;
+    if (Array.isArray(memberIds) && memberIds.length) {
+      query = applyMemberScope(req.currentUser, { _id: { $in: memberIds } });
+    } else if (matchField && allowedFields.has(String(matchField)) && String(matchValue ?? '').trim()) {
+      const cleanMatch = String(matchValue).trim();
+      const base = { [matchField]: new RegExp(`^${escapeRegex(cleanMatch)}$`, 'i') };
+      if (scope.partNumber) base.partNumber = String(scope.partNumber).trim();
+      if (scope.village) base.village = hindiFlexibleRegex(String(scope.village).trim());
+      if (scope.gramPanchayat) base.gramPanchayat = hindiFlexibleRegex(String(scope.gramPanchayat).trim());
+      if (scope.samiti || scope.tehsil) base.tehsil = hindiFlexibleRegex(String(scope.samiti || scope.tehsil).trim());
+      query = applyMemberScope(req.currentUser, base);
+    } else {
+      return res.status(400).json({ message: 'कृपया चयनित मतदाता या matchField/matchValue चुनें।' });
+    }
+
+    const docs = await Member.find(query).limit(5000).lean();
+    if (!docs.length) {
+      return res.status(404).json({ message: 'अपडेट के लिए कोई मतदाता नहीं मिला।' });
+    }
+
+    const manualFields = ['name', 'guardianName', 'houseNumber', 'village', 'gramPanchayat', 'sectionName', 'sectionNumber', 'gender'];
+    const touchesManual = manualFields.some((f) => cleanUpdates[f] !== undefined);
+    const ops = docs.map((doc) => {
+      const merged = { ...doc, ...cleanUpdates };
+      const searchData = buildMemberSearchData(merged);
+      return {
+        updateOne: {
+          filter: { _id: doc._id },
+          update: {
+            $set: {
+              ...cleanUpdates,
+              ...searchData,
+              ...(touchesManual && !['verified', 'manual'].includes(doc.ocrValues?.status) ? { 'ocrValues.status': 'manual' } : {}),
+              updatedBy: req.currentUser._id,
+              updatedAt: new Date(),
+            },
+          },
+        },
+      };
+    });
+    const result = await Member.bulkWrite(ops, { ordered: false });
+    invalidateMemberData();
+    res.json({
+      message: `${result.modifiedCount} मतदाता रिकॉर्ड सफलतापूर्वक अपडेट हुए।`,
       matchedCount: docs.length,
       modifiedCount: result.modifiedCount,
     });

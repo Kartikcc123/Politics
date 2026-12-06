@@ -4,6 +4,7 @@ const ImportReview = require('../models/ImportReview');
 const Member = require('../models/Member');
 const Area = require('../models/Area');
 const { normalizeEpic, isValidEpic } = require('../utils/epic');
+const { normalizeCastePair, normalizeSingleCasteToken } = require('../utils/casteTaxonomy');
 
 const targets = [
   'name', 'surname', 'mobile', 'altMobile', 'voterId', 'voterSerial',
@@ -234,6 +235,14 @@ exports.commit = async (req, res, next) => {
             existing[k] = v;
           }
         }
+        if (item.caste || item.subCaste) {
+          const pair = normalizeCastePair(existing.caste, existing.subCaste);
+          existing.caste = pair.caste;
+          existing.subCaste = pair.subCaste;
+        }
+        if (item.gotra) {
+          existing.gotra = normalizeSingleCasteToken(existing.gotra);
+        }
         existing.updatedBy = req.currentUser._id;
         await existing.save();
         updated += 1;
@@ -244,6 +253,13 @@ exports.commit = async (req, res, next) => {
         notFoundSkipped += 1;
         continue;
       }
+
+      if (item.caste || item.subCaste) {
+        const pair = normalizeCastePair(item.caste, item.subCaste);
+        item.caste = pair.caste;
+        item.subCaste = pair.subCaste;
+      }
+      if (item.gotra) item.gotra = normalizeSingleCasteToken(item.gotra);
 
       if (!item.name || !hasEpic) {
         await ImportReview.create({
