@@ -142,12 +142,12 @@ class _DesktopFolderSyncCardState extends State<DesktopFolderSyncCard> {
       final prevStatus = (_activeJob?['status'] ?? '').toString();
       setState(() => _activeJob = latest);
 
-      if (status == 'pending' || status == 'running') {
+      if (status == 'queued' || status == 'pending' || status == 'running') {
         _ensurePolling();
       } else {
         _stopPolling();
         if (status == 'completed' &&
-            (prevStatus == 'pending' || prevStatus == 'running') &&
+            (prevStatus == 'queued' || prevStatus == 'pending' || prevStatus == 'running') &&
             jobId.isNotEmpty &&
             jobId != _lastCompletedJobId) {
           _lastCompletedJobId = jobId;
@@ -414,17 +414,20 @@ class _DesktopFolderSyncCardState extends State<DesktopFolderSyncCard> {
     if (job == null) return const SizedBox.shrink();
     final status = (job['status'] ?? '').toString();
     final totalFiles = (job['totalFiles'] as num?)?.toInt() ?? 0;
-    final fileIndex = (job['fileIndex'] as num?)?.toInt() ?? 0;
+    final fileIndex = ((job['currentFileIndex'] ?? job['fileIndex']) as num?)?.toInt() ?? 0;
     final totalPages = (job['totalPages'] as num?)?.toInt() ?? 0;
-    final pageIndex = (job['pageIndex'] as num?)?.toInt() ?? 0;
-    final syncedCount = (job['syncedCount'] as num?)?.toInt() ?? 0;
-    final statusMessage = (job['statusMessage'] ?? '').toString();
-    final errorMsg = (job['error'] ?? '').toString();
-    final isActive = status == 'pending' || status == 'running';
+    final pageIndex = ((job['currentPage'] ?? job['pageIndex']) as num?)?.toInt() ?? 0;
+    final syncedCount = ((job['totalSynced'] ?? job['syncedCount']) as num?)?.toInt() ?? 0;
+    final statusMessage = (job['message'] ?? job['statusMessage'] ?? '').toString();
+    final errorMsg = status == 'failed'
+        ? (job['error'] ?? job['message'] ?? '').toString()
+        : (job['error'] ?? '').toString();
+    final isQueued = status == 'queued' || status == 'pending';
+    final isActive = isQueued || status == 'running';
 
     Color badgeColor = blue;
     String badgeLabel = status;
-    if (status == 'pending') {
+    if (isQueued) {
       badgeColor = Colors.orange;
       badgeLabel = 'Desktop की प्रतीक्षा';
     } else if (status == 'running') {
@@ -503,14 +506,14 @@ class _DesktopFolderSyncCardState extends State<DesktopFolderSyncCard> {
             const SizedBox(height: 6),
             Text(
               statusMessage,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: navy,
+                color: status == 'failed' ? Colors.red : navy,
               ),
             ),
           ],
-          if (errorMsg.isNotEmpty) ...[
+          if (errorMsg.isNotEmpty && errorMsg != statusMessage) ...[
             const SizedBox(height: 4),
             Text(
               errorMsg,
@@ -538,7 +541,7 @@ class _DesktopFolderSyncCardState extends State<DesktopFolderSyncCard> {
               ),
             ),
           ],
-          if (status == 'pending') ...[
+          if (isQueued) ...[
             const SizedBox(height: 6),
             const Text(
               'टिप: अपने Laptop/Desktop पर ऐप में "Watch Worker" चालू रखें (या desktop_folder_sync.py --watch चलाएं), यह अपने आप उठकर सारा डेटा VPS पर अपलोड कर देगा।',
@@ -553,7 +556,8 @@ class _DesktopFolderSyncCardState extends State<DesktopFolderSyncCard> {
   @override
   Widget build(BuildContext context) {
     final remoteActive = _activeJob != null &&
-        ((_activeJob!['status'] == 'pending') ||
+        ((_activeJob!['status'] == 'queued') ||
+            (_activeJob!['status'] == 'pending') ||
             (_activeJob!['status'] == 'running'));
 
     return Container(

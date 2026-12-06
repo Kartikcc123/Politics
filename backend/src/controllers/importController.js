@@ -2285,7 +2285,7 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
         // PDF/OCR is authoritative for roll-specific fields, but it must not
         // erase structured Excel enrichment such as mobile and village data.
         assignNonEmptyFields(existing, item, [
-          'photo',
+          ...(!existing.photo ? ['photo'] : []),
           ...(!hasVerifiedOcr ? ['voterSerial', 'houseNumber'] : []),
           'assemblyNumber',
           'assemblyName',
@@ -2331,8 +2331,8 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
             || String(existing[field]).trim() === ''
           )));
         }
-        existing.booth = booth;
-        existing.ward = ward;
+        if (booth) existing.booth = booth;
+        if (ward) existing.ward = ward;
         existing.area = item.village ? itemArea : (existing.area || assemblyArea);
         assignNonEmptyFields(existing, item, ['tehsil', 'gramPanchayat', 'village', 'postOffice', 'policeStation', 'district', 'pinCode']);
         if (!existing.party && party?._id) existing.party = party._id;
@@ -2909,7 +2909,8 @@ exports.importMembersJson = async (req, res, next) => {
     } catch (_) {}
 
     const docSectionMap = header.sectionMap && typeof header.sectionMap === 'object' ? header.sectionMap : {};
-    const bulkOps = [];
+    const preparedMembers = [];
+    const lookupOrClauses = [];
 
     for (const m of members) {
       if (!m.voterId && !m.name) continue;
@@ -2997,8 +2998,6 @@ exports.importMembersJson = async (req, res, next) => {
       if (ward) memberDoc.ward = ward;
       if (area?._id) memberDoc.area = area._id;
 
-      const searchData = typeof buildMemberSearchData === 'function' ? buildMemberSearchData(memberDoc) : {};
-      
       // Electoral roll identity: within a given booth/part, (partNumber, voterSerial) uniquely identifies the card slot
       let query;
       if (memberDoc.partNumber && memberDoc.voterSerial) {
@@ -3013,17 +3012,109 @@ exports.importMembersJson = async (req, res, next) => {
           partNumber: memberDoc.partNumber,
         };
       }
+      lookupOrClauses.push(query);
+      if (cleanEpic && isValidEpic(cleanEpic)) {
+        lookupOrClauses.push({ voterId: cleanEpic });
+      }
+      preparedMembers.push({ memberDoc, query, cleanEpic });
+    }
 
-      bulkOps.push({
-        updateOne: {
-          filter: query,
-          update: {
-            $set: { ...memberDoc, ...searchData },
-            $setOnInsert: { createdBy: req.currentUser?._id, createdAt: new Date() },
+    // Preload existing records so PDF re-uploads NEVER wipe user-added mobile, caste,
+    // notes, partyPreference, custom photos, manual edits, or their searchMobileKeys.
+    const existingBySlot = new Map();
+    const existingByEpic = new Map();
+    if (lookupOrClauses.length > 0) {
+      const existingDocs = await Member.find({ $or: lookupOrClauses }).lean();
+      for (const doc of existingDocs) {
+        if (doc.partNumber && doc.voterSerial) {
+          existingBySlot.set(`${doc.partNumber}::${doc.voterSerial}`, doc);
+        }
+        if (doc.voterId) {
+          existingByEpic.set(String(doc.voterId).toUpperCase(), doc);
+        }
+      }
+    }
+
+    const bulkOps = [];
+    for (const { memberDoc, query, cleanEpic } of preparedMembers) {
+      const slotKey = memberDoc.partNumber && memberDoc.voterSerial
+        ? `${memberDoc.partNumber}::${memberDoc.voterSerial}`
+        : '';
+      const existing = (slotKey && existingBySlot.get(slotKey))
+        || (cleanEpic && existingByEpic.get(cleanEpic.toUpperCase()))
+        || null;
+
+      if (existing) {
+        const isProtectedEdit = ['verified', 'manual'].includes(existing.ocrValues?.status)
+          || existing.verificationStatus === 'verified';
+        const safeSet = {
+          hasAssemblyMembership: true,
+          contactType: existing.contactType || 'electoral',
+          updatedBy: req.currentUser?._id,
+        };
+
+        // Keep user's manually edited/verified demographic fields; fill blanks or unverified OCR fields
+        const rollFields = [
+          'name', 'guardianName', 'relationType', 'houseNumber', 'voterSerial',
+          'age', 'gender', 'sectionNumber', 'sectionName',
+          'assemblyNumber', 'assemblyName', 'partNumber', 'village', 'gramPanchayat',
+        ];
+        for (const field of rollFields) {
+          const incomingVal = memberDoc[field];
+          if (incomingVal === undefined || incomingVal === null || String(incomingVal).trim() === '') continue;
+          const existingEmpty = existing[field] === undefined
+            || existing[field] === null
+            || String(existing[field]).trim() === '';
+          if (!isProtectedEdit || existingEmpty) {
+            safeSet[field] = incomingVal;
+          }
+        }
+
+        // Only fill EPIC if missing/synthetic and valid
+        if (cleanEpic && isValidEpic(cleanEpic)) {
+          const curEpic = String(existing.voterId || '');
+          if (!curEpic || curEpic.startsWith('REV-') || curEpic.startsWith('TMP-') || curEpic.startsWith('WARD')) {
+            safeSet.voterId = cleanEpic;
+          }
+        }
+
+        // Preserve user's existing profile photo & card images if already set
+        if (memberDoc.photo && !String(existing.photo || '').trim()) {
+          safeSet.photo = memberDoc.photo;
+        }
+        if (memberDoc.cardImage && !String(existing.cardImage || '').trim()) {
+          safeSet.cardImage = memberDoc.cardImage;
+        }
+        if (memberDoc.ocrCardImage && !String(existing.ocrCardImage || '').trim()) {
+          safeSet.ocrCardImage = memberDoc.ocrCardImage;
+        }
+        if (memberDoc.booth && !existing.booth) safeSet.booth = memberDoc.booth;
+        if (memberDoc.ward && !existing.ward) safeSet.ward = memberDoc.ward;
+        if (memberDoc.area && !existing.area) safeSet.area = memberDoc.area;
+
+        // Recompute search index fields over the MERGED doc so existing mobile/caste/notes remain searchable
+        const mergedForSearch = { ...existing, ...safeSet };
+        const searchData = typeof buildMemberSearchData === 'function' ? buildMemberSearchData(mergedForSearch) : {};
+
+        bulkOps.push({
+          updateOne: {
+            filter: { _id: existing._id },
+            update: { $set: { ...safeSet, ...searchData } },
           },
-          upsert: true,
-        },
-      });
+        });
+      } else {
+        const searchData = typeof buildMemberSearchData === 'function' ? buildMemberSearchData(memberDoc) : {};
+        bulkOps.push({
+          updateOne: {
+            filter: query,
+            update: {
+              $set: { ...memberDoc, ...searchData },
+              $setOnInsert: { createdBy: req.currentUser?._id, createdAt: new Date() },
+            },
+            upsert: true,
+          },
+        });
+      }
     }
 
     let importedCount = 0;

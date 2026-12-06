@@ -157,28 +157,31 @@ const getCasteRegex = (caste) => {
   const c = String(caste || '').trim();
   const lower = c.toLowerCase();
   if (lower.includes('brahm') || lower.includes('ब्राह्') || lower.includes('ब्राहम')) {
-    return '^(brahman|brahamn|brahmin|ब्राह्मण|ब्राहमण|शर्मा|पारीक|दाधीच|जोशी|पालीवाल|पाठक|भट्ट|व्यास|तिवारी|गौड़|गौड़)$';
+    return '^(brahman|brahamn|brahmin|ब्राह्मण|ब्राहमण|शर्मा|पारीक|दाधीच|जोशी|पालीवाल|पाठक|भट्ट|व्यास|तिवारी|गौड़|गौड़|गर्ग|आचार्य|लाड|मिश्रा|पांडे|पुष्करना|त्रिवेदी)$';
   }
   if (lower.includes('लोहार') || lower.includes('लौहार') || lower.includes('lohar')) {
-    return '^(lohar|lauhar|luhar|लोहार|लौहार|गाडोलिया लौहार)$';
+    return '^(lohar|lauhar|luhar|लोहार|लौहार|गाडोलिया लौहार|गाडोलिया)$';
   }
   if (lower.includes('भांब') || lower.includes('भाम्भ') || lower.includes('bhambi')) {
     return '^(bhambi|भांबी|भाम्भी)$';
   }
   if (lower.includes('प्रजाप') || lower.includes('कुम्हा') || lower.includes('prajapat')) {
-    return '^(prajapat|prajapati|kumhar|प्रजापत|कुम्हार)$';
+    return '^(prajapat|prajapati|kumhar|प्रजापत|कुम्हार|कुम्हार\\s*/\\s*प्रजापत)$';
   }
-  if (lower.includes('जैन') || lower.includes('महाजन') || lower.includes('jain')) {
-    return '^(jain|mahajan|जैन|महाजन|बाबेल|संचेती|नोलखा|कोठारी|काबरा|गोखरू|बापना)$';
+  if (lower.includes('जैन') || lower.includes('महाजन') || lower.includes('वैश्य') || lower.includes('jain')) {
+    return '^(jain|mahajan|जैन|महाजन|वैश्य\\s*/\\s*महाजन|माहेश्वरी|अग्रवाल|खंडेलवाल|ओसवाल|बाबेल|संचेती|नोलखा|कोठारी|काबरा|गोखरू|बापना|मुन्दडा|मुंदड़ा|नुवाल|लाठी|डांगी|बुलिया)$';
   }
   if (lower.includes('तेली') || lower.includes('साहू') || lower.includes('teli')) {
-    return '^(teli|sahu|तेली|साहू)$';
+    return '^(teli|sahu|तेली|साहू|तेली\\s*/\\s*राठौर)$';
   }
   if (lower.includes('मेघवाल') || lower.includes('बलाई') || lower.includes('सालवी') || lower.includes('meghwal')) {
-    return '^(meghwal|balai|salvi|मेघवाल|बलाई|सालवी)$';
+    return '^(meghwal|balai|salvi|मेघवाल|बलाई|सालवी|मेघवाल\\s*/\\s*बलाई|मेघवाल\\s*/\\s*SC)$';
   }
   if (lower.includes('सेन') || lower.includes('नाई') || lower.includes('sen')) {
-    return '^(sen|nai|सेन|नाई)$';
+    return '^(sen|nai|सेन|नाई|सेन\\s*\\(नाई\\)|नाई\\s*/\\s*सेन)$';
+  }
+  if (lower.includes('रावणा राजपूत')) {
+    return '^(रावणा राजपूत|दरोगा)$';
   }
   if (lower.includes('राजपूत') || lower.includes('rajput')) {
     return '^(rajput|राजपूत)$';
@@ -190,7 +193,7 @@ const getCasteRegex = (caste) => {
     return '^(gurjar|gujjar|गुर्जर)$';
   }
   if (lower.includes('मुस्लिम') || lower.includes('muslim')) {
-    return '^(muslim|मुस्लिम)$';
+    return '^(muslim|मुस्लिम|पठान|कुरैशी|शेख|अंसारी|कायमखानी|मंसूरी|बिसायती)$';
   }
   return `^${escapeRegex(c)}$`;
 };
@@ -1658,7 +1661,23 @@ exports.update = async (req, res, next) => {
     if (updates.caste !== undefined) updates.caste = normalizeCasteText(updates.caste);
     if (updates.subCaste !== undefined) updates.subCaste = normalizeCasteText(updates.subCaste);
     if (updates.gotra !== undefined) updates.gotra = normalizeCasteText(updates.gotra);
+    const manualRollFields = [
+      'name', 'surname', 'guardianName', 'houseNumber', 'age', 'gender',
+      'voterSerial', 'village', 'gramPanchayat', 'sectionNumber', 'sectionName', 'address',
+    ];
+    const editedRollField = manualRollFields.some((f) => Object.prototype.hasOwnProperty.call(updates, f));
     Object.assign(member, updates);
+    if (editedRollField && !['verified', 'manual'].includes(member.ocrValues?.status)) {
+      const currentOcr = member.ocrValues?.toObject?.() || member.ocrValues || {};
+      member.ocrValues = {
+        raw: currentOcr.raw || {},
+        suggested: currentOcr.suggested || {},
+        verified: currentOcr.verified || {},
+        status: 'manual',
+        verifiedBy: req.currentUser._id,
+        verifiedAt: new Date(),
+      };
+    }
     if (Object.prototype.hasOwnProperty.call(updates, 'profileCompletionStatus')) {
       if (updates.profileCompletionStatus === 'complete') {
         member.profileCompletedBy = req.currentUser._id;
@@ -2603,6 +2622,7 @@ exports.bulkHouse = async (req, res, next) => {
               houseNumber: cleanHouse,
               address: updatedAddr,
               ...searchData,
+              ...(!['verified', 'manual'].includes(doc.ocrValues?.status) ? { 'ocrValues.status': 'manual' } : {}),
               updatedBy: req.currentUser._id,
               updatedAt: new Date(),
             },
@@ -2625,9 +2645,9 @@ exports.bulkCaste = async (req, res, next) => {
     if (!Array.isArray(memberIds) || !memberIds.length) {
       return res.status(400).json({ message: 'मतदाता चुनें।' });
     }
-    const cleanCaste = typeof caste === 'string' ? caste.trim() : '';
-    const cleanSubCaste = typeof subCaste === 'string' ? subCaste.trim() : '';
-    const cleanGotra = typeof gotra === 'string' ? gotra.trim() : '';
+    const cleanCaste = normalizeCasteText(caste);
+    const cleanSubCaste = normalizeCasteText(subCaste);
+    const cleanGotra = normalizeCasteText(gotra);
     if (!cleanCaste && !cleanSubCaste && !cleanGotra) {
       return res.status(400).json({ message: 'कृपया कम से कम जाति, उपजाति या गोत्र चुनें।' });
     }
@@ -2915,7 +2935,11 @@ exports.fieldValues = async (req, res, next) => {
       }
     }
     if (casteVal && casteVal !== 'all') {
-      filter.$and = [...(filter.$and || []), { caste: hindiFlexibleRegex(casteVal) }];
+      const cReg = new RegExp(getCasteRegex(casteVal), 'i');
+      filter.$and = [
+        ...(filter.$and || []),
+        { $or: [{ caste: cReg }, { subCaste: cReg }] },
+      ];
     }
     const subCasteVal = (req.query.subCaste || '').trim();
     if (subCasteVal && subCasteVal !== 'all') {
@@ -2948,7 +2972,7 @@ exports.fieldValues = async (req, res, next) => {
         $match: {
           $and: [
             filter,
-            { [targetField]: { $nin: ['', null, undefined], $exists: true } },
+            { [targetField]: { $nin: ['', null, undefined, '0', '-', 'N/A'], $exists: true } },
           ],
         }
       },
