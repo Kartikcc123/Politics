@@ -6,16 +6,30 @@ const { getFromS3 } = require('../utils/s3');
 const { resolveUploadPublicPath } = require('../utils/uploadPath');
 
 function findLocalVoterImage(key) {
-  const cleanKey = path.basename(String(key || '').trim());
+  const raw = String(key || '').trim().replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!raw) return null;
+
+  // 1. Direct relative path under /uploads (e.g. voters/..., cards/..., ocr/...)
+  const directAbs = resolveUploadPublicPath(`/uploads/${raw.replace(/^uploads\//, '')}`);
+  if (directAbs && fs.existsSync(directAbs) && fs.statSync(directAbs).isFile()) {
+    return directAbs;
+  }
+
+  // 2. Basename lookup across known upload folders
+  const cleanKey = path.basename(raw);
   if (!cleanKey) return null;
   const candidates = [cleanKey];
   const stripped = cleanKey.replace(/^\d+-/, '');
   if (stripped && stripped !== cleanKey) candidates.push(stripped);
 
-  for (const name of candidates) {
-    const abs = resolveUploadPublicPath(`/uploads/voters/${name}`);
-    if (abs && fs.existsSync(abs) && fs.statSync(abs).isFile()) {
-      return abs;
+  const dirs = ['voters', 'cards', 'ocr', ''];
+  for (const dir of dirs) {
+    for (const name of candidates) {
+      const publicPath = dir ? `/uploads/${dir}/${name}` : `/uploads/${name}`;
+      const abs = resolveUploadPublicPath(publicPath);
+      if (abs && fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+        return abs;
+      }
     }
   }
   return null;

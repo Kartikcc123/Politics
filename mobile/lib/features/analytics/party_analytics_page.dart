@@ -15,8 +15,13 @@ class PartyAnalyticsPage extends StatefulWidget {
 }
 
 class _PartyAnalyticsPageState extends State<PartyAnalyticsPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   late final TabController _tabController;
+  Timer? _analyticsSyncDebounce;
+  bool _ignoreNextDataEvent = false;
 
   // Tab 1: Analytics & Projection state
   String groupBy = 'gramPanchayat';
@@ -44,12 +49,32 @@ class _PartyAnalyticsPageState extends State<PartyAnalyticsPage>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    api.dataVersion.addListener(_onExternalDataChanged);
     _fetchAnalytics();
     _fetchParts();
   }
 
+  void _onExternalDataChanged() {
+    if (_ignoreNextDataEvent) {
+      _ignoreNextDataEvent = false;
+      return;
+    }
+    _scheduleSilentAnalyticsSync();
+  }
+
+  void _scheduleSilentAnalyticsSync() {
+    _analyticsSyncDebounce?.cancel();
+    _analyticsSyncDebounce = Timer(const Duration(milliseconds: 350), () {
+      if (mounted) {
+        _fetchAnalytics(silent: true);
+      }
+    });
+  }
+
   @override
   void dispose() {
+    api.dataVersion.removeListener(_onExternalDataChanged);
+    _analyticsSyncDebounce?.cancel();
     _checkDebounce?.cancel();
     _tabController.dispose();
     searchController.dispose();
@@ -63,11 +88,13 @@ class _PartyAnalyticsPageState extends State<PartyAnalyticsPage>
     return int.tryParse('${v ?? 0}') ?? 0;
   }
 
-  Future<void> _fetchAnalytics() async {
-    setState(() {
-      loading = true;
-      errorMsg = null;
-    });
+  Future<void> _fetchAnalytics({bool silent = false}) async {
+    if (!silent) {
+      setState(() {
+        loading = true;
+        errorMsg = null;
+      });
+    }
     try {
       final res = await api.get('/api/members/party-analytics?groupBy=$groupBy');
       if (!mounted) return;
@@ -77,13 +104,16 @@ class _PartyAnalyticsPageState extends State<PartyAnalyticsPage>
           (res['breakdown'] as List? ?? []).map((e) => Map<String, dynamic>.from(e)),
         );
         loading = false;
+        errorMsg = null;
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() {
-        errorMsg = e.toString().replaceFirst('Exception: ', '');
-        loading = false;
-      });
+      if (!silent) {
+        setState(() {
+          errorMsg = e.toString().replaceFirst('Exception: ', '');
+          loading = false;
+        });
+      }
     }
   }
 
@@ -192,8 +222,9 @@ class _PartyAnalyticsPageState extends State<PartyAnalyticsPage>
         if (partyPreference != null && partyPreference.isNotEmpty)
           'partyPreference': partyPreference,
       });
+      _ignoreNextDataEvent = true;
       api.notifyDataChanged();
-      unawaited(_fetchAnalytics());
+      _scheduleSilentAnalyticsSync();
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -403,6 +434,7 @@ class _PartyAnalyticsPageState extends State<PartyAnalyticsPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       backgroundColor: const Color(0xffF8FAFC),
       body: Column(

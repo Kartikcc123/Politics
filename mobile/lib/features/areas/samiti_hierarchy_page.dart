@@ -41,12 +41,20 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
   @override
   void initState() {
     super.initState();
+    api.dataVersion.addListener(_onExternalDataChanged);
+    _fetchLiveHierarchy();
+    _fetchAssemblyTree();
+  }
+
+  void _onExternalDataChanged() {
+    if (!mounted) return;
     _fetchLiveHierarchy();
     _fetchAssemblyTree();
   }
 
   @override
   void dispose() {
+    api.dataVersion.removeListener(_onExternalDataChanged);
     assemblySearchController.dispose();
     gpSearchController.dispose();
     wardSearchController.dispose();

@@ -8564,10 +8564,14 @@ class _VoterCardImageSectionState extends State<VoterCardImageSection> {
   void initState() {
     super.initState();
     final voter = widget.voter;
-    final hasWard = '${voter['wardCardImage'] ?? ''}'.trim().isNotEmpty ||
+    final source = voter['sourceDocument'];
+    final sourceMap = source is Map ? source : const {};
+    final hasWardImg = '${voter['wardCardImage'] ?? sourceMap['wardCardImage'] ?? ''}'.trim().isNotEmpty;
+    final hasAsmImg = '${voter['ocrCardImage'] ?? sourceMap['ocrCardImage'] ?? voter['cardImage'] ?? sourceMap['cardImage'] ?? ''}'.trim().isNotEmpty;
+    final hasWard = hasWardImg ||
         '${voter['wardNumber'] ?? ''}'.trim().isNotEmpty ||
         '${voter['wardVoterSerial'] ?? ''}'.trim().isNotEmpty;
-    _selectedTab = hasWard ? 0 : 1;
+    _selectedTab = hasWardImg ? 0 : (hasAsmImg ? 1 : (hasWard ? 0 : 1));
   }
 
   void _openZoomDialog(BuildContext context, String imageUrl, String title) {
@@ -8856,12 +8860,26 @@ class _VoterCardImageSectionState extends State<VoterCardImageSection> {
   @override
   Widget build(BuildContext context) {
     final voter = widget.voter;
-    final wardCard = '${voter['wardCardImage'] ?? ''}'.trim();
+    String firstNonEmpty(List<dynamic> values) {
+      for (final v in values) {
+        final s = '${v ?? ''}'.trim();
+        if (s.isNotEmpty) return s;
+      }
+      return '';
+    }
+
     final source = voter['sourceDocument'];
-    final asmCard = (source is Map
-            ? '${source['ocrCardImage'] ?? source['cardImage'] ?? ''}'
-            : '${voter['ocrCardImage'] ?? voter['cardImage'] ?? ''}')
-        .trim();
+    final sourceMap = source is Map ? source : const {};
+    final wardCard = firstNonEmpty([
+      voter['wardCardImage'],
+      sourceMap['wardCardImage'],
+    ]);
+    final asmCard = firstNonEmpty([
+      voter['ocrCardImage'],
+      sourceMap['ocrCardImage'],
+      voter['cardImage'],
+      sourceMap['cardImage'],
+    ]);
 
     final wardSerial = '${voter['wardVoterSerial'] ?? ''}'.trim();
     final asmSerial = '${voter['voterSerial'] ?? ''}'.trim();
@@ -8872,10 +8890,17 @@ class _VoterCardImageSectionState extends State<VoterCardImageSection> {
     // Effective ward image path
     final effectiveWardCard = wardCard.isNotEmpty
         ? wardCard
-        : ((rawWard.isNotEmpty || wardSerial.isNotEmpty) ? '${voter['cardImage'] ?? ''}'.trim() : '');
+        : ((rawWard.isNotEmpty || wardSerial.isNotEmpty)
+            ? firstNonEmpty([
+                voter['cardImage'],
+                voter['ocrCardImage'],
+                sourceMap['cardImage'],
+                sourceMap['ocrCardImage'],
+              ])
+            : '');
 
     // Effective assembly image path
-    final effectiveAsmCard = asmCard.isNotEmpty ? asmCard : '${voter['cardImage'] ?? ''}'.trim();
+    final effectiveAsmCard = asmCard.isNotEmpty ? asmCard : wardCard;
 
     final hasAnyCard = effectiveWardCard.isNotEmpty || effectiveAsmCard.isNotEmpty || rawWard.isNotEmpty || partNo.isNotEmpty;
     if (!hasAnyCard) return const SizedBox.shrink();

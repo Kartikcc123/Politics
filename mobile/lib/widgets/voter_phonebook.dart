@@ -24,6 +24,24 @@ String voterPhotoUrl(dynamic value, [dynamic fallback]) {
   photo = photo.replaceAll('\\', '/');
   if (photo.isEmpty) return '';
   if (photo.startsWith('http://') || photo.startsWith('https://')) {
+    final uri = Uri.tryParse(photo);
+    if (uri != null) {
+      // Rewrite direct S3 URLs through our backend /media/s3 proxy so local VPS fallback works
+      if (uri.host.toLowerCase().contains('.s3.') &&
+          uri.host.toLowerCase().endsWith('.amazonaws.com')) {
+        final key = uri.path.replaceFirst(RegExp(r'^/+'), '');
+        if (key.isNotEmpty) {
+          return Uri.encodeFull('${api.baseUrl}/media/s3/$key');
+        }
+      }
+      // Upgrade cleartext http:// to https:// for our own API host
+      final baseHost = Uri.tryParse(api.baseUrl)?.host.toLowerCase() ?? '';
+      if (uri.scheme == 'http' &&
+          baseHost.isNotEmpty &&
+          uri.host.toLowerCase() == baseHost) {
+        return Uri.encodeFull(uri.replace(scheme: 'https').toString());
+      }
+    }
     return Uri.encodeFull(photo);
   }
   final path = photo.startsWith('/') ? photo : '/$photo';

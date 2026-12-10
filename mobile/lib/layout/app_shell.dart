@@ -33,7 +33,6 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int selected = 0;
   int desktopSelected = 0;
-  int refreshVersion = 0;
   final pageController = PageController();
 
   void select(int index) {
@@ -62,20 +61,9 @@ class _AppShellState extends State<AppShell> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    api.dataVersion.addListener(_onDataChanged);
-  }
-
-  @override
   void dispose() {
-    api.dataVersion.removeListener(_onDataChanged);
     pageController.dispose();
     super.dispose();
-  }
-
-  void _onDataChanged() {
-    if (mounted) setState(() => refreshVersion = api.dataVersion.value);
   }
 
   List<NavItem> get mobileItems {
@@ -95,20 +83,20 @@ class _AppShellState extends State<AppShell> {
           Icons.groups_rounded,
           VoterManagementPage(key: ValueKey('admin-voters')),
         ),
-        NavItem(
+        const NavItem(
           'क्षेत्र व गाँव',
           Icons.holiday_village_rounded,
-          SamitiHierarchyPage(key: ValueKey('admin-samiti-$refreshVersion')),
+          SamitiHierarchyPage(key: ValueKey('admin-samiti')),
         ),
-        NavItem(
+        const NavItem(
           'पार्टी गणना',
           Icons.analytics_rounded,
-          PartyAnalyticsPage(key: ValueKey('admin-analytics-$refreshVersion')),
+          PartyAnalyticsPage(key: ValueKey('admin-analytics')),
         ),
         NavItem(
           'अधिक',
           Icons.grid_view_rounded,
-          MorePage(key: ValueKey('admin-more-$refreshVersion'), role: widget.role),
+          MorePage(key: const ValueKey('admin-more'), role: widget.role),
         ),
       ];
     }
@@ -135,15 +123,15 @@ class _AppShellState extends State<AppShell> {
           initialFavoriteFilter: true,
         ),
       ),
-      NavItem(
+      const NavItem(
         'पार्टी गणना',
         Icons.analytics_rounded,
-        PartyAnalyticsPage(key: ValueKey('user-analytics-$refreshVersion')),
+        PartyAnalyticsPage(key: ValueKey('user-analytics')),
       ),
       NavItem(
         'अधिक',
         Icons.grid_view_rounded,
-        MorePage(key: ValueKey('user-more-$refreshVersion'), role: widget.role),
+        MorePage(key: const ValueKey('user-more'), role: widget.role),
       ),
     ];
   }
@@ -166,20 +154,20 @@ class _AppShellState extends State<AppShell> {
         Icons.contacts_rounded,
         DevicePhonebookPage(key: ValueKey('desktop-contacts-hub')),
       ),
-      NavItem(
+      const NavItem(
         'क्षेत्र व गाँव',
         Icons.holiday_village_rounded,
-        SamitiHierarchyPage(key: ValueKey('desktop-samiti-$refreshVersion')),
+        SamitiHierarchyPage(key: ValueKey('desktop-samiti')),
       ),
       NavItem(
         isAdmin ? 'सभी मतदाता' : 'मतदाता सूची',
         Icons.groups_rounded,
         const VoterManagementPage(key: ValueKey('desktop-voters')),
       ),
-      NavItem(
+      const NavItem(
         'पार्टी गणना',
         Icons.analytics_rounded,
-        PartyAnalyticsPage(key: ValueKey('desktop-party-$refreshVersion')),
+        PartyAnalyticsPage(key: ValueKey('desktop-party')),
       ),
     ];
     if (coreItems.isNotEmpty) {
@@ -189,28 +177,28 @@ class _AppShellState extends State<AppShell> {
     // 2. अभियान व संपर्क (Campaigns & Outreach)
     final campaignItems = <NavItem>[
       if (canExport)
-        NavItem(
+        const NavItem(
           'WhatsApp बल्क अभियान',
           Icons.qr_code_scanner_rounded,
-          BulkMessagePage(key: ValueKey('desktop-bulk-msg-$refreshVersion')),
+          BulkMessagePage(key: ValueKey('desktop-bulk-msg')),
         ),
       if (canExport)
-        NavItem(
+        const NavItem(
           'WhatsApp संदेश व पोस्टर',
           Icons.campaign_rounded,
-          WhatsAppPage(key: ValueKey('desktop-whatsapp-$refreshVersion')),
+          WhatsAppPage(key: ValueKey('desktop-whatsapp')),
         ),
       if (canPrint)
-        NavItem(
+        const NavItem(
           'विस्तृत प्रिंट',
           Icons.print_rounded,
-          ConfigurablePrintPage(key: ValueKey('desktop-print-$refreshVersion')),
+          ConfigurablePrintPage(key: ValueKey('desktop-print')),
         ),
       if (isAdmin || canReport)
-        NavItem(
+        const NavItem(
           'संपर्क अनुस्मारक',
           Icons.notifications_active_rounded,
-          ReminderDashboardPage(key: ValueKey('desktop-reminders-$refreshVersion')),
+          ReminderDashboardPage(key: ValueKey('desktop-reminders')),
         ),
     ];
     if (campaignItems.isNotEmpty) {
@@ -220,28 +208,28 @@ class _AppShellState extends State<AppShell> {
     // 3. डेटा व आयात (Data Management)
     final dataItems = <NavItem>[
       if (isAdmin)
-        NavItem(
+        const NavItem(
           'PDF / Excel अपलोड',
           Icons.cloud_upload_rounded,
-          UploadPage(key: ValueKey('desktop-upload-$refreshVersion')),
+          UploadPage(key: ValueKey('desktop-upload')),
         ),
       if (isAdmin)
-        NavItem(
+        const NavItem(
           'स्मार्ट Excel आयात',
           Icons.rule_folder_rounded,
-          SmartExcelImportPage(key: ValueKey('desktop-smart-excel-$refreshVersion')),
+          SmartExcelImportPage(key: ValueKey('desktop-smart-excel')),
         ),
       if (isAdmin)
-        NavItem(
+        const NavItem(
           'स्थान व अनुभाग सुधार',
           Icons.edit_location_alt_rounded,
-          BulkLocationEditPage(key: ValueKey('desktop-bulk-loc-$refreshVersion')),
+          BulkLocationEditPage(key: ValueKey('desktop-bulk-loc')),
         ),
       if (isAdmin)
-        NavItem(
+        const NavItem(
           'Admin Review Hub',
           Icons.fact_check_rounded,
-          AdminReviewHubPage(key: ValueKey('desktop-admin-review-$refreshVersion')),
+          AdminReviewHubPage(key: ValueKey('desktop-admin-review')),
         ),
     ];
     if (dataItems.isNotEmpty) {
@@ -251,27 +239,27 @@ class _AppShellState extends State<AppShell> {
     // 4. प्रशासन व सेटिंग्स (Admin & Settings)
     final adminItems = <NavItem>[
       if (isAdmin)
-        NavItem(
+        const NavItem(
           'बूथ उपयोगकर्ता',
           Icons.supervisor_account_rounded,
-          BoothUserPage(key: ValueKey('desktop-booth-user-$refreshVersion')),
+          BoothUserPage(key: ValueKey('desktop-booth-user')),
         ),
       if (canReport)
-        NavItem(
+        const NavItem(
           'रिपोर्ट और डाउनलोड',
           Icons.bar_chart_rounded,
-          ReportsPage(key: ValueKey('desktop-reports-$refreshVersion')),
+          ReportsPage(key: ValueKey('desktop-reports')),
         ),
       if (isAdmin)
-        NavItem(
+        const NavItem(
           'गतिविधि ऑडिट लॉग',
           Icons.history_rounded,
-          ActivityPage(key: ValueKey('desktop-activity-$refreshVersion')),
+          ActivityPage(key: ValueKey('desktop-activity')),
         ),
-      NavItem(
+      const NavItem(
         'सिस्टम सेटिंग्स',
         Icons.settings_rounded,
-        SettingsPage(key: ValueKey('desktop-settings-$refreshVersion')),
+        SettingsPage(key: ValueKey('desktop-settings')),
       ),
     ];
     if (adminItems.isNotEmpty) {
@@ -316,7 +304,7 @@ class _AppShellState extends State<AppShell> {
                   DesktopHeader(
                     title: currentItem.label,
                     icon: currentItem.icon,
-                    onRefresh: () => setState(() => refreshVersion++),
+                    onRefresh: () => api.notifyDataChanged(),
                     onLogout: logout,
                     showNotifications: widget.role != 'booth',
                   ),
