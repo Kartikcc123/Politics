@@ -77,6 +77,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
   String _genderFilter = '';
   String _partyFilter = '';
   String _mobileFilter = ''; // '', 'has_mobile', 'no_mobile'
+  String _duplicateFilter = ''; // '', 'epic', 'mobile', 'name'
   String _missingFieldFilter = ''; // '', 'mobile', 'caste', 'subCaste', 'gotra', 'house', 'village', 'section', 'age'
   String _verificationFilter = '';
   bool _favoriteOnly = false;
@@ -158,6 +159,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     if (_genderFilter.isNotEmpty) count++;
     if (_partyFilter.isNotEmpty) count++;
     if (_mobileFilter.isNotEmpty) count++;
+    if (_duplicateFilter.isNotEmpty) count++;
     if (_missingFieldFilter.isNotEmpty) count++;
     if (_houseCtrl.text.trim().isNotEmpty) count++;
     if (_verificationFilter.isNotEmpty) count++;
@@ -189,6 +191,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       _genderFilter = '';
       _partyFilter = '';
       _mobileFilter = '';
+      _duplicateFilter = '';
       _missingFieldFilter = '';
       _verificationFilter = '';
       _favoriteOnly = false;
@@ -233,6 +236,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     setOrDrop('verificationStatus', _verificationFilter);
     setOrDrop('minAge', _minAgeCtrl.text);
     setOrDrop('maxAge', _maxAgeCtrl.text);
+    setOrDrop('duplicateFilter', _duplicateFilter);
 
     for (final k in const [
       'hasMobile',
@@ -2117,6 +2121,31 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                           setState(() => _gotraFilter = picked);
                           _loadPage(resetPage: true);
                         },
+                      ),
+                      const SizedBox(width: 8),
+                      FilterChip(
+                        avatar: const Icon(Icons.copy_all_rounded, size: 16),
+                        label: Text(switch (_duplicateFilter) {
+                          'epic' => 'डुप्लीकेट: समान EPIC',
+                          'mobile' => 'डुप्लीकेट: समान मोबाइल',
+                          'name' => 'डुप्लीकेट: समान नाम',
+                          _ => 'डुप्लीकेट (EPIC/मोबाइल/नाम)',
+                        }),
+                        selected: _duplicateFilter.isNotEmpty,
+                        selectedColor: const Color(0xffFEE2E2),
+                        onSelected: (_) => _pickSimpleChoice(
+                          title: 'डुप्लीकेट मतदाता खोजें',
+                          options: const {
+                            'epic': '⚠️ समान EPIC नंबर वाले',
+                            'mobile': '📞 समान मोबाइल नंबर वाले',
+                            'name': '👥 समान नाम वाले',
+                          },
+                          current: _duplicateFilter,
+                          onSelected: (v) {
+                            setState(() => _duplicateFilter = v);
+                            _loadPage(resetPage: true);
+                          },
+                        ),
                       ),
                       const SizedBox(width: 8),
                       FilterChip(

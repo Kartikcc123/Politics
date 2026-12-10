@@ -118,6 +118,9 @@ class _VoterManagementPageState extends State<VoterManagementPage>
   String isDeletedFilter = '';
   String houseFilter = '';
   String mobileFilter = ''; // '' = all, 'has_mobile' = with mobile, 'no_mobile' = without mobile
+  String duplicateFilter = ''; // '' | 'epic' | 'mobile' | 'name'
+  int _duplicateEpicVoters = 0;
+  int _duplicateMobileVoters = 0;
   String? samitiWardFilter;
   String? samitiFilter;
   int currentPage = 1;
@@ -316,7 +319,19 @@ class _VoterManagementPageState extends State<VoterManagementPage>
       _triggerAutoSync();
     });
     _triggerAutoSync();
+    _loadDuplicateSummary();
     refreshVoters();
+  }
+
+  Future<void> _loadDuplicateSummary() async {
+    try {
+      final res = await api.get('/api/members/duplicate-summary');
+      if (!mounted) return;
+      setState(() {
+        _duplicateEpicVoters = (res['duplicateEpicVoters'] as num?)?.toInt() ?? 0;
+        _duplicateMobileVoters = (res['duplicateMobileVoters'] as num?)?.toInt() ?? 0;
+      });
+    } catch (_) {}
   }
 
   @override
@@ -394,6 +409,7 @@ class _VoterManagementPageState extends State<VoterManagementPage>
       if (isDeletedFilter.isNotEmpty) 'isDeleted': isDeletedFilter,
       if (mobileFilter == 'has_mobile') 'hasMobile': 'true',
       if (mobileFilter == 'no_mobile') 'missingMobile': 'true',
+      if (duplicateFilter.isNotEmpty) 'duplicateFilter': duplicateFilter,
       if (queryMode.isNotEmpty) 'qMode': queryMode,
       if (queryMode.isEmpty && nameLetter.isNotEmpty) 'qMode': 'name',
     };
@@ -484,6 +500,7 @@ class _VoterManagementPageState extends State<VoterManagementPage>
       supplementTypeFilter = '';
       supplementDateFilter = '';
       isDeletedFilter = '';
+      duplicateFilter = '';
       houseFilter = '';
       mobileFilter = '';
       currentPage = 1;
@@ -713,6 +730,20 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     add('जाति', _filterValue('caste', caste), _clearCasteFilter);
     add('उपजाति', _filterValue('subCaste', subCaste),
         () => _clearSmartOrText('subCaste', subCaste));
+    add(
+        'डुप्लीकेट',
+        switch (duplicateFilter) {
+          'epic' => 'समान EPIC',
+          'mobile' => 'समान मोबाइल',
+          'name' => 'समान नाम',
+          _ => '',
+        },
+        () => setState(() {
+              duplicateFilter = '';
+              currentPage = 1;
+              selectedIds.clear();
+              refreshVoters();
+            }));
     add('पद', _filterValue('organizationPost', organizationPost),
         () => _clearSmartOrText('organizationPost', organizationPost));
     add('Vyavsay', _filterValue('occupation', occupation),
@@ -2975,6 +3006,68 @@ class _VoterManagementPageState extends State<VoterManagementPage>
               }),
             ),
             const SizedBox(height: 10),
+            if (_duplicateEpicVoters > 0) ...[
+              InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => setState(() {
+                  duplicateFilter = duplicateFilter == 'epic' ? '' : 'epic';
+                  currentPage = 1;
+                  selectedIds.clear();
+                  refreshVoters();
+                }),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: duplicateFilter == 'epic'
+                        ? const Color(0xffB91C1C)
+                        : const Color(0xffFEF2F2),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: duplicateFilter == 'epic'
+                          ? const Color(0xff991B1B)
+                          : const Color(0xffFECACA),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.warning_amber_rounded,
+                        size: 20,
+                        color: duplicateFilter == 'epic'
+                            ? Colors.white
+                            : const Color(0xffDC2626),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          duplicateFilter == 'epic'
+                              ? 'समान EPIC वाले $_duplicateEpicVoters मतदाता दिख रहे हैं (हटाने हेतु टैप करें)'
+                              : '$_duplicateEpicVoters मतदाताओं का EPIC नंबर समान है — सुधारने के लिए टैप करें',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                            color: duplicateFilter == 'epic'
+                                ? Colors.white
+                                : const Color(0xff991B1B),
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        duplicateFilter == 'epic'
+                            ? Icons.close_rounded
+                            : Icons.arrow_forward_ios_rounded,
+                        size: 15,
+                        color: duplicateFilter == 'epic'
+                            ? Colors.white
+                            : const Color(0xffDC2626),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -3014,6 +3107,49 @@ class _VoterManagementPageState extends State<VoterManagementPage>
                     value: _filterValue('sectionName', sectionName),
                     onTap: () => openSmartFilter('sectionName', 'अनुभाग'),
                     onClear: () => _clearSmartOrText('sectionName', sectionName),
+                  ),
+                  const SizedBox(width: 8),
+                  ChoiceChip(
+                    avatar: const Icon(Icons.copy_all_rounded, size: 16),
+                    label: Text(_duplicateEpicVoters > 0
+                        ? 'समान EPIC ($_duplicateEpicVoters)'
+                        : 'समान EPIC'),
+                    selected: duplicateFilter == 'epic',
+                    selectedColor: const Color(0xffFEE2E2),
+                    onSelected: (_) => setState(() {
+                      duplicateFilter = duplicateFilter == 'epic' ? '' : 'epic';
+                      currentPage = 1;
+                      selectedIds.clear();
+                      refreshVoters();
+                    }),
+                  ),
+                  const SizedBox(width: 6),
+                  ChoiceChip(
+                    avatar: const Icon(Icons.phone_in_talk_rounded, size: 16),
+                    label: Text(_duplicateMobileVoters > 0
+                        ? 'समान मोबाइल ($_duplicateMobileVoters)'
+                        : 'समान मोबाइल'),
+                    selected: duplicateFilter == 'mobile',
+                    selectedColor: const Color(0xffFEF3C7),
+                    onSelected: (_) => setState(() {
+                      duplicateFilter = duplicateFilter == 'mobile' ? '' : 'mobile';
+                      currentPage = 1;
+                      selectedIds.clear();
+                      refreshVoters();
+                    }),
+                  ),
+                  const SizedBox(width: 6),
+                  ChoiceChip(
+                    avatar: const Icon(Icons.people_outline_rounded, size: 16),
+                    label: const Text('समान नाम'),
+                    selected: duplicateFilter == 'name',
+                    selectedColor: const Color(0xffDBEAFE),
+                    onSelected: (_) => setState(() {
+                      duplicateFilter = duplicateFilter == 'name' ? '' : 'name';
+                      currentPage = 1;
+                      selectedIds.clear();
+                      refreshVoters();
+                    }),
                   ),
                 ],
               ),

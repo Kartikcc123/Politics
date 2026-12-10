@@ -21,7 +21,7 @@ const { normalizeEpic, isValidEpic } = require('../utils/epic');
 const { convertKrutiDevToUnicode } = require('../utils/legacyHindi');
 const { isValidHindiText, isValidAssemblyHeader } = require('./areaController');
 const { uploadFilePath, uploadPublicPath, uploadRoot } = require('../utils/uploadPath');
-const { persistLocalImage } = require('../utils/persistentMedia');
+const { persistLocalImage, localImageExists, deleteLocalImageIfSafe } = require('../utils/persistentMedia');
 const { findBestLocationMatch } = require('../utils/locationMerge');
 const { enqueuePdfImport } = require('../services/pdfImportQueue');
 const {
@@ -2369,8 +2369,28 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
         existing.ocrFieldConfidence = item.ocrFieldConfidence || {};
         if (item.ocrNeedsReview && !hasVerifiedOcr && existing.verificationStatus !== 'duplicate') existing.verificationStatus = 'needs_review';
         existing.updatedBy = currentUser._id;
-        existing.ocrCardImage = item.cardImage || existing.ocrCardImage || existing.sourceDocument?.ocrCardImage || '';
-        existing.cardImage = existing.ocrCardImage;
+        // Replace OCR card image & delete superseded local file to prevent disk bloat
+        const prevCardImg = String(existing.ocrCardImage || existing.cardImage || '').trim();
+        if (item.cardImage && item.cardImage !== prevCardImg) {
+          existing.ocrCardImage = item.cardImage;
+          existing.cardImage = item.cardImage;
+          if (prevCardImg) deleteLocalImageIfSafe(prevCardImg);
+        } else {
+          existing.ocrCardImage = prevCardImg || existing.sourceDocument?.ocrCardImage || '';
+          existing.cardImage = existing.ocrCardImage;
+        }
+        // Protect client-uploaded manual profile photos; replace old OCR photos and clean up old file
+        const prevPhoto = String(existing.photo || '').trim();
+        const isManualPhotoIntact = existing.photoSource === 'manual' && localImageExists(prevPhoto);
+        if (item.photo) {
+          if (isManualPhotoIntact) {
+            if (item.photo !== prevPhoto) deleteLocalImageIfSafe(item.photo);
+          } else if (item.photo !== prevPhoto) {
+            existing.photo = item.photo;
+            existing.photoSource = 'ocr';
+            if (prevPhoto) deleteLocalImageIfSafe(prevPhoto);
+          }
+        }
         existing.sourceDocument = {
           type: 'pdf',
           file: `/uploads/${file.filename}`,
@@ -2388,6 +2408,7 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
       try {
         const member = await Member.create({
           photo: item.photo || '',
+          photoSource: item.photo ? 'ocr' : '',
           ocrCardImage: item.cardImage || '',
           cardImage: item.cardImage || '',
           hasAssemblyMembership: true,
@@ -3078,15 +3099,24 @@ exports.importMembersJson = async (req, res, next) => {
           }
         }
 
-        // Preserve user's existing profile photo & card images if already set
-        if (memberDoc.photo && !String(existing.photo || '').trim()) {
-          safeSet.photo = memberDoc.photo;
-        }
-        if (memberDoc.cardImage && !String(existing.cardImage || '').trim()) {
+        // Update card images from fresh PDF and remove superseded old file to prevent duplicates on disk
+        const prevCard = String(existing.ocrCardImage || existing.cardImage || '').trim();
+        if (memberDoc.cardImage && memberDoc.cardImage !== prevCard) {
           safeSet.cardImage = memberDoc.cardImage;
+          safeSet.ocrCardImage = memberDoc.ocrCardImage || memberDoc.cardImage;
+          if (prevCard) deleteLocalImageIfSafe(prevCard);
         }
-        if (memberDoc.ocrCardImage && !String(existing.ocrCardImage || '').trim()) {
-          safeSet.ocrCardImage = memberDoc.ocrCardImage;
+        // Protect client-uploaded manual profile photos; replace old/missing OCR photos and remove old file
+        const prevPhoto = String(existing.photo || '').trim();
+        const isManualPhotoIntact = existing.photoSource === 'manual' && localImageExists(prevPhoto);
+        if (memberDoc.photo) {
+          if (isManualPhotoIntact) {
+            if (memberDoc.photo !== prevPhoto) deleteLocalImageIfSafe(memberDoc.photo);
+          } else if (memberDoc.photo !== prevPhoto) {
+            safeSet.photo = memberDoc.photo;
+            safeSet.photoSource = 'ocr';
+            if (prevPhoto) deleteLocalImageIfSafe(prevPhoto);
+          }
         }
         if (memberDoc.booth && !existing.booth) safeSet.booth = memberDoc.booth;
         if (memberDoc.ward && !existing.ward) safeSet.ward = memberDoc.ward;

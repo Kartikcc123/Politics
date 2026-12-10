@@ -112,4 +112,33 @@ const persistLocalImage = async (filePathOrBase64, userId, removeOriginal = fals
   return uploadPublicPath('voters', destFilename);
 };
 
-module.exports = { persistLocalImage, compressImageFile };
+function localImageExists(publicPath) {
+  const input = String(publicPath || '').trim();
+  if (!input) return false;
+  if (/^\/?media\//i.test(input) || /^https?:\/\//i.test(input)) return true;
+  if (!/^\/?uploads\//i.test(input)) return false;
+  try {
+    const abs = resolveUploadPublicPath(input);
+    return Boolean(abs && fs.existsSync(abs) && fs.statSync(abs).isFile());
+  } catch (_) {
+    return false;
+  }
+}
+
+function deleteLocalImageIfSafe(publicPath) {
+  const input = String(publicPath || '').trim();
+  if (!input || !/^\/?uploads\/voters\//i.test(input)) return false;
+  try {
+    const root = path.resolve(uploadRoot());
+    const votersDir = path.resolve(path.join(root, 'voters'));
+    const abs = path.resolve(resolveUploadPublicPath(input));
+    if (!abs.startsWith(votersDir + path.sep)) return false;
+    if (fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+      fs.unlinkSync(abs);
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
+module.exports = { persistLocalImage, compressImageFile, localImageExists, deleteLocalImageIfSafe };

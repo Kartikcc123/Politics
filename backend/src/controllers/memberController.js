@@ -13,7 +13,7 @@ const { applyMemberScope, assertBoothAccess, assertWardAccess, assertMemberAcces
 const { writeActivity } = require('../middleware/activityLogger');
 const { requireValidEpic, isValidEpic, normalizeEpic } = require('../utils/epic');
 const { syncMemberFamily, removeMemberFromFamilies } = require('../utils/familySync');
-const { persistLocalImage } = require('../utils/persistentMedia');
+const { persistLocalImage, deleteLocalImageIfSafe } = require('../utils/persistentMedia');
 const { recheckCardOcr } = require('../utils/cardOcr');
 const { matchingLocationNames } = require('../utils/locationMerge');
 const { invalidateMemberData } = require('../utils/dataCache');
@@ -278,7 +278,7 @@ const attachBoothWard = async (data, user) => {
         data.booth = foundBooth._id;
         if (foundBooth.ward) data.ward = foundBooth.ward;
       }
-    } catch (_) {}
+    } catch (_) { }
   }
   if (data.booth) {
     const booth = await Booth.findById(data.booth).select('ward');
@@ -318,8 +318,10 @@ exports.create = async (req, res, next) => {
 
     if (req.file) {
       data.photo = await persistLocalImage(req.file.path, req.currentUser._id, true);
+      if (data.photo) data.photoSource = 'manual';
     } else if (data.photo) {
       data.photo = await persistLocalImage(data.photo, req.currentUser._id, false);
+      if (data.photo) data.photoSource = 'manual';
     }
     await attachBoothWard(data, req.currentUser);
     if (data.booth) assertBoothAccess(req.currentUser, data.booth);
@@ -351,10 +353,12 @@ exports.list = async (req, res, next) => {
     const hasWardFilter = Boolean(ward || req.query.municipalWard || req.query.municipalWardNumber);
     if (contactType !== "personal") {
       if (selectedRoll === "assembly" && !hasWardFilter) {
-        filter.$and = [...(filter.$and || []), { $or: [
-          { hasAssemblyMembership: true },
-          { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
-        ] }];
+        filter.$and = [...(filter.$and || []), {
+          $or: [
+            { hasAssemblyMembership: true },
+            { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
+          ]
+        }];
       } else if (selectedRoll === "municipal" || selectedRoll === "ward") {
         filter.hasMunicipalMembership = true;
       }
@@ -362,10 +366,12 @@ exports.list = async (req, res, next) => {
         filter.hasAssemblyMembership = true;
         filter.hasMunicipalMembership = true;
       } else if (matchStatus === "assembly_only") {
-        filter.$and = [...(filter.$and || []), { $or: [
-          { hasAssemblyMembership: true },
-          { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
-        ] }, { hasMunicipalMembership: { $ne: true } }];
+        filter.$and = [...(filter.$and || []), {
+          $or: [
+            { hasAssemblyMembership: true },
+            { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
+          ]
+        }, { hasMunicipalMembership: { $ne: true } }];
       } else if (matchStatus === "municipal_only" || matchStatus === "ward_only") {
         filter.hasMunicipalMembership = true;
         filter.hasAssemblyMembership = { $ne: true };
@@ -498,9 +504,9 @@ exports.list = async (req, res, next) => {
         if (Array.isArray(values) && values.length) {
           filter.sectionName = { $in: values.map((value) => String(value).trim()).filter(Boolean) };
         }
-      } catch (_) {}
+      } catch (_) { }
     }
-    if (sectionName && !filter.sectionName) filter.sectionName = searchRegex(sectionName);    if (assemblyNumber) filter.assemblyNumber = assemblyNumber;
+    if (sectionName && !filter.sectionName) filter.sectionName = searchRegex(sectionName); if (assemblyNumber) filter.assemblyNumber = assemblyNumber;
     if (assemblyName) filter.assemblyName = searchRegex(assemblyName);
     const rawPartFilter = partNumber || req.query.boothNumber || req.query.part;
     if (rawPartFilter) {
@@ -651,6 +657,59 @@ exports.list = async (req, res, next) => {
     if (req.query.missingAge === 'true') {
       filter.$and = [...(filter.$and || []), { $or: [{ age: null }, { age: 0 }, { age: { $exists: false } }] }];
     }
+    const duplicateFilter = String(req.query.duplicateFilter || '').trim().toLowerCase();
+    let duplicateSortOverride = null;
+    if (['epic', 'mobile', 'name'].includes(duplicateFilter)) {
+      let dupMatch = { ...filter };
+      let groupExpr = '$voterId';
+      if (duplicateFilter === 'epic') {
+        dupMatch = {
+          $and: [
+            filter,
+            { voterId: { $exists: true, $nin: ['', null] } },
+            { voterId: { $not: /^(REV-|TMP-|WARD)/i } },
+          ],
+        };
+        groupExpr = '$voterId';
+      } else if (duplicateFilter === 'mobile') {
+        dupMatch = {
+          $and: [
+            filter,
+            { mobile: { $exists: true, $nin: ['', null, '0', '-'], $regex: /\d{8,}/ } },
+          ],
+        };
+        groupExpr = '$mobile';
+      } else if (duplicateFilter === 'name') {
+        dupMatch = {
+          $and: [
+            filter,
+            { name: { $exists: true, $nin: ['', null] } },
+          ],
+        };
+        groupExpr = '$name';
+      }
+      const dupGroups = await Member.aggregate([
+        { $match: dupMatch },
+        { $group: { _id: groupExpr, count: { $sum: 1 } } },
+        { $match: { count: { $gt: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 1500 },
+      ]);
+      const dupValues = dupGroups.map((g) => g._id).filter(Boolean);
+      if (!dupValues.length) {
+        return res.json(paged ? { items: [], total: 0, page, limit, totalPages: 1 } : []);
+      }
+      if (duplicateFilter === 'epic') {
+        filter.$and = [...(filter.$and || []), { voterId: { $in: dupValues } }];
+        duplicateSortOverride = { voterId: 1, partNumber: 1, voterSerial: 1 };
+      } else if (duplicateFilter === 'mobile') {
+        filter.$and = [...(filter.$and || []), { mobile: { $in: dupValues } }];
+        duplicateSortOverride = { mobile: 1, name: 1 };
+      } else if (duplicateFilter === 'name') {
+        filter.$and = [...(filter.$and || []), { name: { $in: dupValues } }];
+        duplicateSortOverride = { name: 1, guardianName: 1, partNumber: 1 };
+      }
+    }
     if (booth && req.currentUser.role === 'admin') filter.booth = booth;
     if (q) {
       const cleanMode = qMode ? String(qMode).trim().toLowerCase() : '';
@@ -713,6 +772,9 @@ exports.list = async (req, res, next) => {
     } else if (hasLocationScope) {
       sortObj = { voterSerial: 1, name: 1 };
     }
+    if (duplicateSortOverride) {
+      sortObj = duplicateSortOverride;
+    }
 
     const listQuery = (query) => {
       let qBuilder = Member.find(query)
@@ -743,9 +805,9 @@ exports.list = async (req, res, next) => {
       if (remaining) {
         const generalFilter = exactValues.length
           ? {
-              ...filter,
-              $and: [...(filter.$and || []), { searchExact: { $nin: exactValues } }],
-            }
+            ...filter,
+            $and: [...(filter.$and || []), { searchExact: { $nin: exactValues } }],
+          }
           : filter;
         generalMembers = await listQuery(generalFilter)
           .skip(Math.max(0, start - exactTotal))
@@ -1013,10 +1075,12 @@ exports.locationGroups = async (req, res, next) => {
     const selectedRoll = String(rollType || "").toLowerCase();
     if (contactType !== "personal") {
       if (selectedRoll === "assembly") {
-        filter.$and = [...(filter.$and || []), { $or: [
-          { hasAssemblyMembership: true },
-          { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
-        ] }];
+        filter.$and = [...(filter.$and || []), {
+          $or: [
+            { hasAssemblyMembership: true },
+            { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
+          ]
+        }];
       } else if (selectedRoll === "municipal") {
         filter.hasMunicipalMembership = true;
       }
@@ -1024,10 +1088,12 @@ exports.locationGroups = async (req, res, next) => {
         filter.hasAssemblyMembership = true;
         filter.hasMunicipalMembership = true;
       } else if (matchStatus === "assembly_only") {
-        filter.$and = [...(filter.$and || []), { $or: [
-          { hasAssemblyMembership: true },
-          { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
-        ] }, { hasMunicipalMembership: { $ne: true } }];
+        filter.$and = [...(filter.$and || []), {
+          $or: [
+            { hasAssemblyMembership: true },
+            { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
+          ]
+        }, { hasMunicipalMembership: { $ne: true } }];
       } else if (matchStatus === "municipal_only") {
         filter.hasMunicipalMembership = true;
         filter.hasAssemblyMembership = { $ne: true };
@@ -1222,10 +1288,12 @@ exports.filterOptions = async (req, res, next) => {
     }
     if (contactType !== "personal") {
       if (selectedRoll === "assembly") {
-        filter.$and = [...(filter.$and || []), { $or: [
-          { hasAssemblyMembership: true },
-          { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
-        ] }];
+        filter.$and = [...(filter.$and || []), {
+          $or: [
+            { hasAssemblyMembership: true },
+            { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
+          ]
+        }];
       } else if (selectedRoll === "municipal" || selectedRoll === "ward") {
         filter.hasMunicipalMembership = true;
       }
@@ -1233,10 +1301,12 @@ exports.filterOptions = async (req, res, next) => {
         filter.hasAssemblyMembership = true;
         filter.hasMunicipalMembership = true;
       } else if (matchStatus === "assembly_only") {
-        filter.$and = [...(filter.$and || []), { $or: [
-          { hasAssemblyMembership: true },
-          { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
-        ] }, { hasMunicipalMembership: { $ne: true } }];
+        filter.$and = [...(filter.$and || []), {
+          $or: [
+            { hasAssemblyMembership: true },
+            { hasAssemblyMembership: { $exists: false }, assemblyNumber: { $nin: ["", null] } },
+          ]
+        }, { hasMunicipalMembership: { $ne: true } }];
       } else if (matchStatus === "municipal_only" || matchStatus === "ward_only") {
         filter.hasMunicipalMembership = true;
         filter.hasAssemblyMembership = { $ne: true };
@@ -1798,9 +1868,19 @@ exports.update = async (req, res, next) => {
     }
     const submittedPhoto = updates.photo;
     if (req.file) {
-      member.photo = await persistLocalImage(req.file.path, req.currentUser._id, true);
+      const nextPhoto = await persistLocalImage(req.file.path, req.currentUser._id, true);
+      if (nextPhoto) {
+        if (before.photo && before.photo !== nextPhoto) deleteLocalImageIfSafe(before.photo);
+        member.photo = nextPhoto;
+        member.photoSource = 'manual';
+      }
     } else if (submittedPhoto && submittedPhoto !== before.photo) {
-      member.photo = await persistLocalImage(submittedPhoto, req.currentUser._id, false);
+      const nextPhoto = await persistLocalImage(submittedPhoto, req.currentUser._id, false);
+      if (nextPhoto) {
+        if (before.photo && before.photo !== nextPhoto) deleteLocalImageIfSafe(before.photo);
+        member.photo = nextPhoto;
+        member.photoSource = 'manual';
+      }
     }
     member.updatedBy = req.currentUser._id;
     member.duplicateWarnings = await duplicateWarnings(member, member._id);
@@ -2330,7 +2410,7 @@ const applyRecheckOcr = async (member, user, req) => {
       if (field === 'houseNumber') {
         const currentHouse = String(member.houseNumber || '').trim();
         let newHouse = String(value).trim();
-        
+
         // Automatic Hybrid Cross-Check:
         // If extracted house is short/truncated (e.g. 162 or 62) or missing,
         // cross-check with guardian in the same booth/section automatically!
@@ -2430,7 +2510,7 @@ const applyRecheckOcr = async (member, user, req) => {
   member.ocrFieldConfidence = result.fieldConfidence || {};
   const retained = (member.ocrReviewReasons || []).filter((reason) => !/(?:_ocr_disagreement$|^(?:serial|name|guardian_name|house_number|age|gender|voter_id)_(?:missing|ocr))/i.test(reason));
   member.ocrReviewReasons = [...new Set([...retained, ...(result.reviewReasons || [])])];
-  
+
   const rawEpic = String(result.voterId || '').toUpperCase().trim();
   const cleanEpic = normalizeEpic(rawEpic);
   const currentEpic = normalizeEpic(member.voterId || '');
@@ -3229,10 +3309,61 @@ exports.locationGroups = async (req, res, next) => {
         village: g._id.village,
         totalVoters: g.totalVoters,
         mobileCount: g.mobileCount,
-        partNumbers: (g.partNumbers || []).filter(Boolean).sort((a,b) => (Number(a)||0) - (Number(b)||0)),
-        wardNumbers: (g.wardNumbers || []).filter(Boolean).sort((a,b) => (Number(a)||0) - (Number(b)||0)),
+        partNumbers: (g.partNumbers || []).filter(Boolean).sort((a, b) => (Number(a) || 0) - (Number(b) || 0)),
+        wardNumbers: (g.wardNumbers || []).filter(Boolean).sort((a, b) => (Number(a) || 0) - (Number(b) || 0)),
       }))
     });
+  } catch (error) { next(error); }
+};
+
+const _dupSummaryCache = new Map();
+exports.duplicateSummary = async (req, res, next) => {
+  try {
+    const scope = applyMemberScope(req.currentUser, {});
+    const cacheKey = JSON.stringify(scope);
+    const cached = _dupSummaryCache.get(cacheKey);
+    if (cached && (Date.now() - cached.ts) < 60000) {
+      return res.json(cached.data);
+    }
+
+    const [epicAgg, mobileAgg] = await Promise.all([
+      Member.aggregate([
+        {
+          $match: {
+            $and: [
+              scope,
+              { voterId: { $exists: true, $nin: ['', null] } },
+              { voterId: { $not: /^(REV-|TMP-|WARD)/i } },
+            ],
+          },
+        },
+        { $group: { _id: '$voterId', count: { $sum: 1 } } },
+        { $match: { count: { $gt: 1 } } },
+        { $group: { _id: null, groups: { $sum: 1 }, voters: { $sum: '$count' } } },
+      ]),
+      Member.aggregate([
+        {
+          $match: {
+            $and: [
+              scope,
+              { mobile: { $exists: true, $nin: ['', null, '0', '-'], $regex: /\d{8,}/ } },
+            ],
+          },
+        },
+        { $group: { _id: '$mobile', count: { $sum: 1 } } },
+        { $match: { count: { $gt: 1 } } },
+        { $group: { _id: null, groups: { $sum: 1 }, voters: { $sum: '$count' } } },
+      ]),
+    ]);
+
+    const data = {
+      duplicateEpicGroups: epicAgg[0]?.groups || 0,
+      duplicateEpicVoters: epicAgg[0]?.voters || 0,
+      duplicateMobileGroups: mobileAgg[0]?.groups || 0,
+      duplicateMobileVoters: mobileAgg[0]?.voters || 0,
+    };
+    _dupSummaryCache.set(cacheKey, { ts: Date.now(), data });
+    res.json(data);
   } catch (error) { next(error); }
 };
 

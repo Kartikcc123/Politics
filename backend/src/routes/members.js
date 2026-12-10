@@ -8,6 +8,7 @@ router.use(auth);
 router.get('/', controller.list);
 router.get('/birthdays', controller.birthdays);
 router.get('/duplicates', controller.duplicates);
+router.get('/duplicate-summary', controller.duplicateSummary);
 router.get('/suggestions', controller.suggestions);
 router.get('/filter-options', controller.filterOptions);
 router.get('/field-values', controller.fieldValues);

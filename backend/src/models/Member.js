@@ -38,6 +38,7 @@ const FollowUpSchema = new mongoose.Schema({
 const MemberSchema = new mongoose.Schema({
   contactType: { type: String, enum: ['voter', 'personal', 'electoral'], default: 'voter', index: true },
   photo: String,
+  photoSource: { type: String, enum: ['', 'ocr', 'manual'], default: '' },
   photoUrl: String,
   cardImage: String,
   ocrCardImage: String,
