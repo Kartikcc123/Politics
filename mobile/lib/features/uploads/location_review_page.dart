@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/api_client.dart';
 import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
+import '../../widgets/voice_search_field.dart';
 
 class LocationReviewPage extends StatefulWidget {
   const LocationReviewPage({super.key});
@@ -100,7 +101,18 @@ class _LocationReviewPageState extends State<LocationReviewPage> {
       TextField(
         controller: search,
         onChanged: (_) { debounce?.cancel(); debounce = Timer(const Duration(milliseconds: 400), _refresh); },
-        decoration: InputDecoration(prefixIcon: const Icon(Icons.search_rounded), hintText: 'नाम, EPIC, गाँव या PIN खोजें...', suffixIcon: search.text.isEmpty ? null : IconButton(onPressed: () { search.clear(); _refresh(); }, icon: const Icon(Icons.close_rounded))),
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search_rounded),
+          hintText: 'नाम, EPIC, गाँव या PIN खोजें...',
+          suffixIcon: VoiceMicSuffix(
+            controller: search,
+            onChanged: (_) {
+              debounce?.cancel();
+              debounce = Timer(const Duration(milliseconds: 400), _refresh);
+            },
+            onClear: _refresh,
+          ),
+        ),
       ),
       const SizedBox(height: 10),
       SegmentedButton<String>(

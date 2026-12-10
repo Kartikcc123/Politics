@@ -4,11 +4,8 @@ import '../core/api_client.dart';
 import '../core/theme.dart';
 import '../features/activity/activity_page.dart';
 import '../features/analytics/party_analytics_page.dart';
-import '../features/areas/area_directory_page.dart';
-import '../features/areas/master_data_import_page.dart';
 import '../features/areas/samiti_hierarchy_page.dart';
 import '../features/auth/login_page.dart';
-import '../features/booths/booth_page.dart';
 import '../features/contacts/device_phonebook_page.dart';
 import '../features/members/bulk_location_edit_page.dart';
 import '../features/messages/bulk_message_page.dart';
@@ -16,13 +13,11 @@ import '../features/messages/whatsapp_page.dart';
 import '../features/more/more_page.dart';
 import '../features/reminders/reminder_dashboard_page.dart';
 import '../features/reports/configurable_print_page.dart';
-import '../features/reports/political_dashboard_page.dart';
 import '../features/reports/reports_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/uploads/admin_review_hub_page.dart';
 import '../features/uploads/smart_excel_import_page.dart';
 import '../features/uploads/upload_page.dart';
-import '../features/dashboard/dashboard_page.dart';
 import '../features/users/booth_user_page.dart';
 import '../features/voters/voter_management_page.dart';
 import 'app_layout.dart';
@@ -186,20 +181,6 @@ class _AppShellState extends State<AppShell> {
         Icons.analytics_rounded,
         PartyAnalyticsPage(key: ValueKey('desktop-party-$refreshVersion')),
       ),
-      NavItem(
-        isAdmin ? 'डैशबोर्ड सारांश' : 'होम सारांश',
-        Icons.dashboard_rounded,
-        DashboardPage(
-          key: ValueKey('desktop-dash-$refreshVersion'),
-          onNavigate: (idx) => selectDesktop(idx <= 1 ? 2 : idx),
-        ),
-      ),
-      if (canReport)
-        NavItem(
-          'राजनीतिक विश्लेषण',
-          Icons.insights_rounded,
-          PoliticalDashboardPage(key: ValueKey('desktop-pol-dash-$refreshVersion')),
-        ),
     ];
     if (coreItems.isNotEmpty) {
       sections.add(DesktopNavSection(title: 'मुख्य कार्यक्षेत्र', items: coreItems));
@@ -240,12 +221,6 @@ class _AppShellState extends State<AppShell> {
     final dataItems = <NavItem>[
       if (isAdmin)
         NavItem(
-          'गाँव एवं पंचायत मास्टर',
-          Icons.holiday_village_outlined,
-          AreaDirectoryPage(key: ValueKey('desktop-area-dir-$refreshVersion')),
-        ),
-      if (isAdmin)
-        NavItem(
           'PDF / Excel अपलोड',
           Icons.cloud_upload_rounded,
           UploadPage(key: ValueKey('desktop-upload-$refreshVersion')),
@@ -264,29 +239,17 @@ class _AppShellState extends State<AppShell> {
         ),
       if (isAdmin)
         NavItem(
-          'लोकेशन मास्टर आयात',
-          Icons.storage_rounded,
-          MasterDataImportPage(key: ValueKey('desktop-master-import-$refreshVersion')),
-        ),
-      if (isAdmin)
-        NavItem(
           'Admin Review Hub',
           Icons.fact_check_rounded,
           AdminReviewHubPage(key: ValueKey('desktop-admin-review-$refreshVersion')),
         ),
     ];
     if (dataItems.isNotEmpty) {
-      sections.add(DesktopNavSection(title: 'डेटा व मास्टर आयात', items: dataItems));
+      sections.add(DesktopNavSection(title: 'डेटा व आयात', items: dataItems));
     }
 
     // 4. प्रशासन व सेटिंग्स (Admin & Settings)
     final adminItems = <NavItem>[
-      if (isAdmin)
-        NavItem(
-          'बूथ प्रबंधन',
-          Icons.how_to_vote_rounded,
-          BoothPage(key: ValueKey('desktop-booth-$refreshVersion')),
-        ),
       if (isAdmin)
         NavItem(
           'बूथ उपयोगकर्ता',

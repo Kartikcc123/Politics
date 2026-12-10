@@ -11,9 +11,9 @@ const { safeSectionMap } = require('../src/controllers/importController');
 process.env.OCR_DPI = process.env.OCR_DPI || '200';
 process.env.OCR_CELL_CONCURRENCY = process.env.OCR_CELL_CONCURRENCY || '8';
 
-const DEFAULT_FOLDER = 'D:\\Randeep Trivedi Voter list\\Final Publication 21.02.2026';
-const TARGET_HOST = process.env.TARGET_HOST || '187.127.173.42';
-const TARGET_PORT = process.env.TARGET_PORT ? parseInt(process.env.TARGET_PORT, 10) : 5003;
+const DEFAULT_FOLDER = process.env.PDF_FOLDER || 'D:\\Final Publication 21.02.2026';
+const TARGET_HOST = process.env.TARGET_HOST || 'politics.mathxmedia.tech';
+const TARGET_PORT = process.env.TARGET_PORT ? parseInt(process.env.TARGET_PORT, 10) : 443;
 const IS_HTTPS = TARGET_PORT === 443;
 
 const httpsAgent = new https.Agent({ keepAlive: true, maxSockets: 30 });

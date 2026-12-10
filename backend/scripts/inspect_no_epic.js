@@ -1,5 +1,5 @@
 const { MongoClient } = require('mongodb');
-const uri = 'mongodb+srv://Politic:Shree123@cluster0.lsrvqwd.mongodb.net/?appName=Cluster0';
+const uri = (process.env.MONGO_URI || process.env.ATLAS_URI || '');
 
 async function test() {
   const client = new MongoClient(uri);

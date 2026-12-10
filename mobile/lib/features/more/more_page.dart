@@ -5,18 +5,11 @@ import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
 import '../../widgets/mobile_components.dart';
 import '../activity/activity_page.dart';
-import '../areas/area_directory_page.dart';
-import '../areas/master_data_import_page.dart';
-import '../areas/samiti_hierarchy_page.dart';
-import '../booths/booth_page.dart';
-import '../contacts/device_phonebook_page.dart';
-import '../dashboard/dashboard_page.dart';
 import '../messages/bulk_message_page.dart';
 import '../messages/whatsapp_page.dart';
 import '../reminders/reminder_dashboard_page.dart';
 import '../uploads/admin_review_hub_page.dart';
 import '../reports/reports_page.dart';
-import '../reports/political_dashboard_page.dart';
 import '../reports/configurable_print_page.dart';
 import '../members/bulk_location_edit_page.dart';
 import '../uploads/smart_excel_import_page.dart';
@@ -40,27 +33,6 @@ class MorePage extends StatelessWidget {
     final canReport = isAdmin || perms['canViewReports'] == true;
 
     final importOptions = <_Option>[
-      if (isAdmin)
-        _Option(
-            'क्षेत्र व गाँव (29 पंचायतें व 15 समिति वार्ड)',
-            'रायपुर की सभी 29 पंचायतें एवं 15 पंचायत समिति वार्ड अनुसार डेटा देखें',
-            Icons.account_balance_rounded,
-            const Color(0xff2563eb),
-            const SamitiHierarchyPage()),
-      if (isAdmin)
-        _Option(
-            'गाँव एवं पंचायत मास्टर',
-            'गाँव, पंचायत, PIN, जनसंख्या, वार्ड और मतदाता देखें',
-            Icons.holiday_village_outlined,
-            green,
-            const AreaDirectoryPage()),
-      if (isAdmin)
-        _Option(
-            'लोकेशन मास्टर आयात',
-            'पंचायत, गाँव, जनसंख्या, वार्ड और पिन कोड master में जोड़ें',
-            Icons.storage_rounded,
-            blue,
-            const MasterDataImportPage()),
       if (isAdmin)
         _Option(
             'स्थान व अनुभाग बल्क सुधार',
@@ -90,8 +62,6 @@ class MorePage extends StatelessWidget {
           Icons.table_chart_rounded,
           green,
           const VoterSpreadsheetPage()),
-      _Option('फ़ोनबुक संपर्क (लोकल फ़ोन डायरेक्टरी)', 'फ़ोन के सभी नंबर, लोकेशन, पते, नोट्स देखें, एडिट करें और WhatsApp भेजें',
-          Icons.contact_phone_rounded, const Color(0xff0284c7), const DevicePhonebookPage()),
       if (canPrint)
         _Option('विस्तृत प्रिंट', 'चुने हुए मतदाता और जानकारी प्रिंट करें',
             Icons.print_rounded, blue, const ConfigurablePrintPage()),
@@ -110,11 +80,6 @@ class MorePage extends StatelessWidget {
             const ReminderDashboardPage()),
     ];
     final reportOptions = <_Option>[
-      _Option('डैशबोर्ड सारांश', 'बूथ, मतदाता, सर्वे और संपर्क का संक्षिप्त सारांश देखें',
-          Icons.dashboard_rounded, const Color(0xff2563eb), DashboardPage(onNavigate: (_) {})),
-      if (canReport)
-        _Option('राजनीतिक विश्लेषण', 'मजबूत, कमजोर बूथ और अनिर्णीत मतदाता देखें',
-            Icons.insights_rounded, blue, const PoliticalDashboardPage()),
       if (canReport)
         _Option('रिपोर्ट', 'सभी रिपोर्ट देखें और डाउनलोड करें',
             Icons.bar_chart_rounded, orange, const ReportsPage()),
@@ -123,9 +88,6 @@ class MorePage extends StatelessWidget {
             Icons.history_rounded, const Color(0xff10a9a0), const ActivityPage()),
     ];
     final adminOptions = <_Option>[
-      if (isAdmin)
-        _Option('बूथ प्रबंधन', 'बूथ की जानकारी जोड़ें और बदलें',
-            Icons.how_to_vote_rounded, blue, const BoothPage()),
       if (isAdmin)
         _Option('बूथ उपयोगकर्ता', 'उपयोगकर्ता जोड़ें और बूथ निर्धारित करें',
             Icons.supervisor_account_rounded, green, const BoothUserPage()),
@@ -361,9 +323,6 @@ class _StandalonePage extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) {
-    if (child is AreaDirectoryPage || child is MasterDataImportPage) {
-      return child;
-    }
     return Scaffold(
         appBar: AppBar(
           toolbarHeight: 64,

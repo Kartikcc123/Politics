@@ -598,6 +598,16 @@ exports.list = async (req, res, next) => {
     } else if (req.query.isDeleted === 'false') {
       filter.isDeleted = { $ne: true };
     }
+    if (req.query.voteStatus) {
+      const vs = String(req.query.voteStatus).trim().toLowerCase();
+      if (vs === 'voted') {
+        filter.voteStatus = 'voted';
+      } else if (vs === 'absent') {
+        filter.voteStatus = 'absent';
+      } else if (vs === 'pending') {
+        filter.$and = [...(filter.$and || []), { $or: [{ voteStatus: 'pending' }, { voteStatus: '' }, { voteStatus: null }, { voteStatus: { $exists: false } }] }];
+      }
+    }
     if (req.query.subCaste) {
       filter.$and = [...(filter.$and || []), { subCaste: hindiFlexibleRegex(String(req.query.subCaste).trim()) }];
     }
@@ -1381,29 +1391,17 @@ exports.filterOptions = async (req, res, next) => {
 
     if (field === 'caste') {
       const casteRows = await Member.aggregate([
-        { $match: { $and: [filter, { caste: { $nin: ['', null] } }] } },
-        {
-          $group: {
-            _id: {
-              caste: '$caste',
-              subCaste: { $ifNull: ['$subCaste', ''] }
-            },
-            count: { $sum: 1 }
-          }
-        },
+        { $match: { $and: [filter, { caste: { $nin: ['', null, '0', '-'] } }] } },
+        { $group: { _id: '$caste', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 5000 }
       ]);
 
       const mainCasteMap = new Map();
-      const subCasteItems = [];
-
       for (const row of casteRows) {
-        const rawCaste = String(row._id?.caste || '').trim();
-        const rawSubCaste = String(row._id?.subCaste || '').trim();
+        const rawCaste = String(row._id || '').trim();
         const normCaste = normalizeCasteName(rawCaste);
-        if (!normCaste) continue;
-
+        if (!normCaste || normCaste === '0' || normCaste === '-') continue;
         if (mainCasteMap.has(normCaste)) {
           mainCasteMap.get(normCaste).count += row.count;
         } else {
@@ -1414,21 +1412,10 @@ exports.filterOptions = async (req, res, next) => {
             filters: { caste: normCaste }
           });
         }
-
-        if (rawSubCaste && rawSubCaste !== normCaste && rawSubCaste !== 'सामान्य') {
-          subCasteItems.push({
-            value: rawSubCaste,
-            label: `${normCaste} (${rawSubCaste})`,
-            count: row.count,
-            filters: { caste: normCaste, subCaste: rawSubCaste }
-          });
-        }
       }
 
-      const allCasteOptions = [
-        ...Array.from(mainCasteMap.values()),
-        ...subCasteItems
-      ].filter((item) => !normalizedSearch || item.label.toLocaleLowerCase('hi-IN').includes(normalizedSearch));
+      const allCasteOptions = Array.from(mainCasteMap.values())
+        .filter((item) => !normalizedSearch || item.label.toLocaleLowerCase('hi-IN').includes(normalizedSearch));
 
       const items = allCasteOptions
         .sort((a, b) => {
@@ -1441,6 +1428,32 @@ exports.filterOptions = async (req, res, next) => {
         .slice(0, Math.min(Math.max(Number(req.query.limit) || 100, 1), 500));
 
       return res.json({ items, caste: items });
+    }
+
+    if (field === 'subCaste' || field === 'upjati') {
+      const casteParam = String(req.query.caste || '').trim();
+      const subMatch = { $and: [filter, { subCaste: { $nin: ['', null, '0', '-'] } }] };
+      if (casteParam && casteParam !== 'all') {
+        subMatch.$and.push({ caste: new RegExp(getCasteRegex(casteParam), 'i') });
+      }
+      const subRows = await Member.aggregate([
+        { $match: subMatch },
+        { $group: { _id: '$subCaste', count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 1000 }
+      ]);
+      const items = subRows
+        .map((r) => String(r._id || '').trim())
+        .filter((val, idx, arr) => val && val !== '0' && val !== '-' && val !== 'सामान्य' && arr.indexOf(val) === idx)
+        .map((val, idx) => ({
+          value: val,
+          label: val,
+          count: subRows.find((r) => String(r._id || '').trim() === val)?.count || 0,
+          filters: casteParam ? { caste: casteParam, subCaste: val } : { subCaste: val },
+        }))
+        .filter((item) => !normalizedSearch || item.label.toLocaleLowerCase('hi-IN').includes(normalizedSearch))
+        .slice(0, Math.min(Math.max(Number(req.query.limit) || 160, 1), 500));
+      return res.json({ items, subCaste: items });
     }
 
     const definition = optionDefinitions[field];
@@ -2886,14 +2899,21 @@ exports.enrichBatch = async (req, res, next) => {
 
 exports.partyAnalytics = async (req, res, next) => {
   try {
-    const { groupBy, gramPanchayat, village } = req.query;
+    const { groupBy, gramPanchayat, village, partNumber } = req.query;
     const filter = applyMemberScope(req.currentUser, {});
-    if (gramPanchayat) filter.gramPanchayat = new RegExp(`^${gramPanchayat.trim()}$`, 'i');
-    if (village) filter.village = new RegExp(`^${village.trim()}$`, 'i');
+    if (gramPanchayat) filter.gramPanchayat = new RegExp(`^${escapeRegex(gramPanchayat.trim())}$`, 'i');
+    if (village) filter.village = new RegExp(`^${escapeRegex(village.trim())}$`, 'i');
+    if (partNumber) filter.partNumber = String(partNumber).trim();
 
     let groupField = '$gramPanchayat';
     if (groupBy === 'village') groupField = '$village';
     else if (groupBy === 'ward') groupField = '$wardNumber';
+    else if (groupBy === 'partNumber' || groupBy === 'part') groupField = '$partNumber';
+
+    const congCond = { $in: ['$partyPreference', ['congress', 'Congress', 'CONGRESS', 'inc', 'INC', 'कांग्रेस', 'हाथ']] };
+    const bjpCond = { $in: ['$partyPreference', ['bjp', 'BJP', 'बीजेपी', 'भाजपा', 'कमल']] };
+    const otherCond = { $in: ['$partyPreference', ['other', 'Other', 'अन्य', 'rld', 'bsp', 'aap']] };
+    const votedCond = { $in: ['$voteStatus', ['voted', 'VOTED', 'वोट दिया', 'done']] };
 
     const pipeline = [
       { $match: filter },
@@ -2901,33 +2921,9 @@ exports.partyAnalytics = async (req, res, next) => {
         $group: {
           _id: groupField,
           totalVoters: { $sum: 1 },
-          congress: {
-            $sum: {
-              $cond: [
-                { $in: ['$partyPreference', ['congress', 'Congress', 'CONGRESS', 'inc', 'INC', 'कांग्रेस', 'हाथ']] },
-                1,
-                0
-              ]
-            }
-          },
-          bjp: {
-            $sum: {
-              $cond: [
-                { $in: ['$partyPreference', ['bjp', 'BJP', 'बीजेपी', 'भाजपा', 'कमल']] },
-                1,
-                0
-              ]
-            }
-          },
-          other: {
-            $sum: {
-              $cond: [
-                { $in: ['$partyPreference', ['other', 'Other', 'अन्य', 'rld', 'bsp', 'aap']] },
-                1,
-                0
-              ]
-            }
-          },
+          congress: { $sum: { $cond: [congCond, 1, 0] } },
+          bjp: { $sum: { $cond: [bjpCond, 1, 0] } },
+          other: { $sum: { $cond: [otherCond, 1, 0] } },
           undecided: {
             $sum: {
               $cond: [
@@ -2944,15 +2940,12 @@ exports.partyAnalytics = async (req, res, next) => {
               ]
             }
           },
-          voted: {
-            $sum: {
-              $cond: [
-                { $in: ['$voteStatus', ['voted', 'VOTED', 'वोट दिया', 'done']] },
-                1,
-                0
-              ]
-            }
-          }
+          voted: { $sum: { $cond: [votedCond, 1, 0] } },
+          votedCongress: { $sum: { $cond: [{ $and: [votedCond, congCond] }, 1, 0] } },
+          votedBjp: { $sum: { $cond: [{ $and: [votedCond, bjpCond] }, 1, 0] } },
+          votedOther: { $sum: { $cond: [{ $and: [votedCond, otherCond] }, 1, 0] } },
+          pendingCongress: { $sum: { $cond: [{ $and: [{ $not: [votedCond] }, congCond] }, 1, 0] } },
+          pendingBjp: { $sum: { $cond: [{ $and: [{ $not: [votedCond] }, bjpCond] }, 1, 0] } },
         }
       },
       { $sort: { totalVoters: -1 } }
@@ -2966,34 +2959,64 @@ exports.partyAnalytics = async (req, res, next) => {
       bjp: 0,
       other: 0,
       undecided: 0,
-      voted: 0
+      voted: 0,
+      votedCongress: 0,
+      votedBjp: 0,
+      votedOther: 0,
+      votedUndecided: 0,
+      pendingCongress: 0,
+      pendingBjp: 0,
     };
 
-    results.forEach(r => {
+    const breakdown = results.map(r => {
+      const vCong = r.votedCongress || 0;
+      const vBjp = r.votedBjp || 0;
+      const vOther = r.votedOther || 0;
+      const vTot = r.voted || 0;
+      const vUnd = Math.max(0, vTot - vCong - vBjp - vOther);
+      const pCong = r.pendingCongress || 0;
+      const pBjp = r.pendingBjp || 0;
+
       totals.totalVoters += r.totalVoters || 0;
       totals.congress += r.congress || 0;
       totals.bjp += r.bjp || 0;
       totals.other += r.other || 0;
       totals.undecided += r.undecided || 0;
-      totals.voted += r.voted || 0;
-    });
+      totals.voted += vTot;
+      totals.votedCongress += vCong;
+      totals.votedBjp += vBjp;
+      totals.votedOther += vOther;
+      totals.votedUndecided += vUnd;
+      totals.pendingCongress += pCong;
+      totals.pendingBjp += pBjp;
 
-    res.json({
-      breakdown: results.map(r => ({
+      return {
         name: r._id || 'अन्य / अनिर्दिष्ट',
         totalVoters: r.totalVoters,
         congress: r.congress,
         bjp: r.bjp,
         other: r.other,
         undecided: r.undecided,
-        voted: r.voted,
-        pendingVotes: Math.max(0, r.totalVoters - (r.voted || 0)),
+        voted: vTot,
+        votedCongress: vCong,
+        votedBjp: vBjp,
+        votedOther: vOther,
+        votedUndecided: vUnd,
+        pendingCongress: pCong,
+        pendingBjp: pBjp,
+        projectedLead: vCong - vBjp,
+        pendingVotes: Math.max(0, r.totalVoters - vTot),
         congressPercent: r.totalVoters > 0 ? Number(((r.congress / r.totalVoters) * 100).toFixed(1)) : 0,
         bjpPercent: r.totalVoters > 0 ? Number(((r.bjp / r.totalVoters) * 100).toFixed(1)) : 0,
-        votedPercent: r.totalVoters > 0 ? Number((( (r.voted || 0) / r.totalVoters) * 100).toFixed(1)) : 0,
-      })),
+        votedPercent: r.totalVoters > 0 ? Number(((vTot / r.totalVoters) * 100).toFixed(1)) : 0,
+      };
+    });
+
+    res.json({
+      breakdown,
       totals: {
         ...totals,
+        projectedLead: totals.votedCongress - totals.votedBjp,
         pendingVotes: Math.max(0, totals.totalVoters - totals.voted),
         congressPercent: totals.totalVoters > 0 ? Number(((totals.congress / totals.totalVoters) * 100).toFixed(1)) : 0,
         bjpPercent: totals.totalVoters > 0 ? Number(((totals.bjp / totals.totalVoters) * 100).toFixed(1)) : 0,
@@ -3005,23 +3028,28 @@ exports.partyAnalytics = async (req, res, next) => {
 
 exports.bulkVoteStatus = async (req, res, next) => {
   try {
-    const { memberIds, status } = req.body;
+    const { memberIds, status, partyPreference } = req.body;
     if (!Array.isArray(memberIds) || !memberIds.length) {
       return res.status(400).json({ message: 'मतदाता चुनें।' });
     }
-    const val = String(status || 'voted').trim();
+    const rawStatus = String(status || 'voted').trim().toLowerCase();
+    const val = ['voted', 'pending', 'absent'].includes(rawStatus) ? rawStatus : 'voted';
+    const setObj = {
+      voteStatus: val,
+      votedAt: val === 'voted' ? new Date() : null,
+      votedBy: val === 'voted' ? req.currentUser._id : null,
+      updatedBy: req.currentUser._id,
+    };
+    if (partyPreference && ['congress', 'bjp', 'nota', 'other', 'undecided'].includes(String(partyPreference).trim())) {
+      setObj.partyPreference = String(partyPreference).trim();
+    }
     const filter = applyMemberScope(req.currentUser, { _id: { $in: memberIds } });
-    const result = await Member.updateMany(filter, {
-      $set: {
-        voteStatus: val,
-        votedAt: val === 'voted' ? new Date() : null,
-        updatedBy: req.currentUser._id
-      }
-    });
+    const result = await Member.updateMany(filter, { $set: setObj });
     invalidateMemberData();
     res.json({
       message: `${result.modifiedCount} मतदाताओं का वोट स्टेटस '${val}' अपडेट किया गया।`,
-      modifiedCount: result.modifiedCount
+      modifiedCount: result.modifiedCount,
+      voteStatus: val,
     });
   } catch (error) { next(error); }
 };

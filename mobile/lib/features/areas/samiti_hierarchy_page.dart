@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/voice_search_field.dart';
+
 import '../../core/api_client.dart';
 import '../../core/theme.dart';
 import '../voters/voter_management_page.dart';
@@ -649,48 +651,76 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
 
   @override
   Widget build(BuildContext context) {
+    final canPop = Navigator.of(context).canPop();
+    const tabBar = TabBar(
+      isScrollable: true,
+      tabAlignment: TabAlignment.start,
+      labelColor: Color(0xff1E40AF),
+      unselectedLabelColor: Color(0xff64748B),
+      indicatorColor: Color(0xff1E40AF),
+      indicatorWeight: 3,
+      labelStyle: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
+      unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5),
+      tabs: [
+        Tab(text: 'विधानसभा (भाग व गाँव)'),
+        Tab(text: 'ग्राम पंचायत व गाँव'),
+        Tab(text: 'पंचायत समिति वार्ड'),
+      ],
+    );
+
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         backgroundColor: const Color(0xffF8FAFC),
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
-          elevation: 0,
-          title: const Text(
-            'क्षेत्र व गाँव प्रबंधन',
-            style: TextStyle(color: Color(0xff0F172A), fontWeight: FontWeight.w800, fontSize: 18),
-          ),
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(50),
-            child: Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                border: Border(bottom: BorderSide(color: Color(0xffE2E8F0))),
+        appBar: canPop
+            ? AppBar(
+                backgroundColor: Colors.white,
+                surfaceTintColor: Colors.white,
+                elevation: 0,
+                title: const Text(
+                  'क्षेत्र व गाँव प्रबंधन',
+                  style: TextStyle(
+                    color: Color(0xff0F172A),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 18,
+                  ),
+                ),
+                bottom: PreferredSize(
+                  preferredSize: const Size.fromHeight(48),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      border: Border(
+                        bottom: BorderSide(color: Color(0xffE2E8F0)),
+                      ),
+                    ),
+                    child: tabBar,
+                  ),
+                ),
+              )
+            : null,
+        body: Column(
+          children: [
+            if (!canPop)
+              Container(
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  border: Border(
+                    bottom: BorderSide(color: Color(0xffE2E8F0)),
+                  ),
+                ),
+                child: tabBar,
               ),
-              child: const TabBar(
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                labelColor: Color(0xff0F172A),
-                unselectedLabelColor: Color(0xff64748B),
-                indicatorColor: Color(0xff0F172A),
-                indicatorWeight: 2.5,
-                labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
-                unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: 13.5),
-                tabs: [
-                  Tab(text: 'विधानसभा (भाग व गाँव)'),
-                  Tab(text: 'ग्राम पंचायत व गाँव'),
-                  Tab(text: 'पंचायत समिति वार्ड'),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _buildAssemblyTab(),
+                  _buildGramPanchayatsTab(),
+                  _buildSamitiWardsTab(),
                 ],
               ),
             ),
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            _buildAssemblyTab(),
-            _buildGramPanchayatsTab(),
-            _buildSamitiWardsTab(),
           ],
         ),
       ),
@@ -779,15 +809,11 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                   decoration: InputDecoration(
                     hintText: 'गाँव या भाग संख्या खोजें (जैसे: भीटा, 186)...',
                     prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff64748B), size: 20),
-                    suffixIcon: assemblyQuery.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.close_rounded, size: 18),
-                            onPressed: () {
-                              assemblySearchController.clear();
-                              setState(() => assemblyQuery = '');
-                            },
-                          )
-                        : null,
+                    suffixIcon: VoiceMicSuffix(
+                      controller: assemblySearchController,
+                      onChanged: (val) => setState(() => assemblyQuery = val),
+                      onClear: () => setState(() => assemblyQuery = ''),
+                    ),
                     filled: true,
                     fillColor: Colors.white,
                     isDense: true,
@@ -1081,15 +1107,11 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                   decoration: InputDecoration(
                     hintText: 'ग्राम पंचायत या गाँव खोजें (जैसे: भींटा, चारोट)...',
                     prefixIcon: const Icon(Icons.search_rounded, color: muted),
-                    suffixIcon: gpQuery.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18),
-                            onPressed: () {
-                              gpSearchController.clear();
-                              setState(() => gpQuery = '');
-                            },
-                          )
-                        : null,
+                    suffixIcon: VoiceMicSuffix(
+                      controller: gpSearchController,
+                      onChanged: (val) => setState(() => gpQuery = val),
+                      onClear: () => setState(() => gpQuery = ''),
+                    ),
                     filled: true,
                     fillColor: Colors.white,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -1522,15 +1544,11 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                   decoration: InputDecoration(
                     hintText: 'वार्ड संख्या, पंचायत या गाँव खोजें (जैसे: वार्ड 1, भींटा)...',
                     prefixIcon: const Icon(Icons.search_rounded, color: muted),
-                    suffixIcon: wardQuery.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18),
-                            onPressed: () {
-                              wardSearchController.clear();
-                              setState(() => wardQuery = '');
-                            },
-                          )
-                        : null,
+                    suffixIcon: VoiceMicSuffix(
+                      controller: wardSearchController,
+                      onChanged: (val) => setState(() => wardQuery = val),
+                      onClear: () => setState(() => wardQuery = ''),
+                    ),
                     filled: true,
                     fillColor: Colors.white,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 async function migrate() {
-  const atlasUri = process.env.ATLAS_URI || process.argv[2] || 'mongodb+srv://Politic:Shree123@cluster0.lsrvqwd.mongodb.net/test?retryWrites=true&w=majority';
+  const atlasUri = process.env.ATLAS_URI || process.argv[2] || (process.env.MONGO_URI || process.env.ATLAS_URI || '');
   const localUri = 'mongodb://politics_mongo:27017/political_crm';
 
   console.log('========================================================================');

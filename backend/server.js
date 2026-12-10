@@ -1,10 +1,12 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const path = require('path');
 const connectDB = require('./src/config/db');
 const { requestLogger } = require('./src/middleware/activityLogger');
 const errorHandler = require('./src/middleware/errorHandler');
+const { nosqlSanitize, apiRateLimiter } = require('./src/middleware/security');
 const { startMessageWorker } = require('./src/services/messageQueue');
 const { restoreWebSessions } = require('./src/services/whatsappWeb');
 const { uploadRoot } = require('./src/utils/uploadPath');
@@ -69,6 +71,15 @@ async function ensureElectoralMembershipIndexes() {
   }
 }
 const app = express();
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: false,
+}));
+if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'change-this-secret')) {
+  console.warn('[SECURITY WARNING] JWT_SECRET is not set or uses the insecure default!');
+}
 const configuredOrigins = (process.env.CORS_ORIGIN || '*')
   .split(',')
   .map((origin) => origin.trim())
@@ -92,6 +103,8 @@ app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
+app.use(nosqlSanitize);
+app.use('/api', apiRateLimiter);
 app.use('/uploads', express.static(uploadRoot()));
 app.use('/party-logos', express.static(path.join(__dirname, 'src/public/party-logos')));
 app.get('/media/s3/*', require('./src/controllers/mediaController').getS3);

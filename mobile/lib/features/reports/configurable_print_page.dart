@@ -16,6 +16,7 @@ import '../../core/print_helper.dart';
 import '../../core/theme.dart';
 import '../../utils/excel_generator.dart';
 import '../../widgets/image_crop_dialog.dart';
+import '../../widgets/voice_search_field.dart';
 
 class ConfigurablePrintPage extends StatefulWidget {
   const ConfigurablePrintPage({super.key});
@@ -1267,15 +1268,11 @@ class _ConfigurablePrintPageState extends State<ConfigurablePrintPage> {
             decoration: InputDecoration(
               hintText: 'ग्राम पंचायत खोजें...',
               prefixIcon: const Icon(Icons.search_rounded, size: 20, color: muted),
-              suffixIcon: gpSearchQuery.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear, size: 18),
-                      onPressed: () {
-                        searchController.clear();
-                        setState(() => gpSearchQuery = '');
-                      },
-                    )
-                  : null,
+              suffixIcon: VoiceMicSuffix(
+                controller: searchController,
+                onChanged: (v) => setState(() => gpSearchQuery = v),
+                onClear: () => setState(() => gpSearchQuery = ''),
+              ),
               filled: true,
               fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

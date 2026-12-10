@@ -3,9 +3,10 @@ const { body } = require('express-validator');
 const auth = require('../middleware/auth');
 const role = require('../middleware/role');
 const controller = require('../controllers/authController');
+const { loginRateLimiter } = require('../middleware/security');
 
-router.post('/login', controller.login);
-router.post('/register', (req, res, next) => {
+router.post('/login', loginRateLimiter, controller.login);
+router.post('/register', loginRateLimiter, (req, res, next) => {
   if (process.env.ALLOW_PUBLIC_REGISTER !== 'true') {
     return res.status(403).json({ message: 'Public registration is disabled. Use admin user management.' });
   }

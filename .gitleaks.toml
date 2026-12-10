@@ -1,0 +1,13 @@
+title = "Politics CRM Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore build outputs, Flutter caches, and node_modules"
+paths = [
+  '''mobile/build/''',
+  '''mobile/.dart_tool/''',
+  '''backend/node_modules/''',
+  '''backend/uploads/''',
+]

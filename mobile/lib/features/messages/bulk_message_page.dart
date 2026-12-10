@@ -16,6 +16,7 @@ import '../../core/phone_contacts_bridge.dart';
 import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
 import '../../widgets/mobile_components.dart';
+import '../../widgets/voice_search_field.dart';
 
 class BulkMessagePage extends StatefulWidget {
   const BulkMessagePage({super.key, this.initialEventType = 'general'});
@@ -915,6 +916,10 @@ class _BulkMessagePageState extends State<BulkMessagePage> {
                           hintText: 'इस सूची में नाम, मोबाइल या गाँव से खोजें...',
                           hintStyle: const TextStyle(fontSize: 12),
                           prefixIcon: const Icon(Icons.search, size: 18),
+                          suffixIcon: VoiceMicSuffix(
+                            controller: voterSearch,
+                            onChanged: (_) => setState(() {}),
+                          ),
                           isDense: true,
                           contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -1749,9 +1754,13 @@ class _MessageFilterDialogState extends State<_MessageFilterDialog> {
             TextField(
               controller: search,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'सर्च करें...',
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: VoiceMicSuffix(
+                  controller: search,
+                  onChanged: (_) => setState(() {}),
+                ),
                 isDense: true,
               ),
             ),

@@ -21,6 +21,7 @@ import '../../core/theme.dart';
 import '../../utils/excel_generator.dart';
 import '../../widgets/image_crop_dialog.dart';
 import '../../widgets/mobile_components.dart';
+import '../../widgets/voice_search_field.dart';
 import '../../widgets/voter_phonebook.dart'
     show voterPhotoHeaders, voterPhotoUrl;
 import '../families/family_members.dart';
@@ -709,8 +710,9 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     add('स्थान', location.text, () => _clearFilterText(location));
     add('PIN', pinCode.text, () => _clearFilterText(pinCode));
     add('क्रम संख्या', voterSerial.text, () => _clearFilterText(voterSerial));
-    add('जाति', _filterValue('caste', caste),
-        () => _clearSmartOrText('caste', caste));
+    add('जाति', _filterValue('caste', caste), _clearCasteFilter);
+    add('उपजाति', _filterValue('subCaste', subCaste),
+        () => _clearSmartOrText('subCaste', subCaste));
     add('पद', _filterValue('organizationPost', organizationPost),
         () => _clearSmartOrText('organizationPost', organizationPost));
     add('Vyavsay', _filterValue('occupation', occupation),
@@ -817,9 +819,24 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     'partNumber': ['partNumber'],
     'section': ['sectionNumber', 'sectionName'],
     'caste': ['caste', 'subCaste'],
+    'subCaste': ['subCaste'],
     'occupation': ['occupation'],
     'organizationPost': ['organizationPost'],
   };
+
+  void _clearCasteFilter() {
+    setState(() {
+      caste.clear();
+      subCaste.clear();
+      for (final key in ['caste', 'subCaste']) {
+        selectedOptionFilters.remove(key);
+        selectedOptionLabels.remove(key);
+      }
+      currentPage = 1;
+      selectedIds.clear();
+      refreshVoters();
+    });
+  }
 
   Future<void> openSmartFilter(String field, String title) async {
     if (field == 'section' &&
@@ -827,6 +844,12 @@ class _VoterManagementPageState extends State<VoterManagementPage>
         partVillageValue.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('पहले भाग / गाँव चुनें।')),
+      );
+      return;
+    }
+    if (field == 'subCaste' && _filterValue('caste', caste).trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('पहले जाति चुनें, फिर उसकी उपजातियाँ दिखेंगी।')),
       );
       return;
     }
@@ -859,6 +882,14 @@ class _VoterManagementPageState extends State<VoterManagementPage>
       } else if (field == 'section') {
         sectionNumber.text = option.filters['sectionNumber'] ?? '';
         sectionName.text = option.filters['sectionName'] ?? option.label;
+      } else if (field == 'caste') {
+        final chosenCaste = option.filters['caste'] ?? option.label;
+        caste.text = chosenCaste;
+        subCaste.clear();
+        selectedOptionFilters.remove('subCaste');
+        selectedOptionLabels.remove('subCaste');
+      } else if (field == 'subCaste') {
+        subCaste.text = option.filters['subCaste'] ?? option.label;
       }
       selectedOptionFilters[field] = option.filters;
       selectedOptionLabels[field] = option.label;
@@ -921,6 +952,14 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     }
     if (field == 'section') {
       _clearSectionFilter();
+      return;
+    }
+    if (field == 'caste') {
+      _clearCasteFilter();
+      return;
+    }
+    if (field == 'subCaste') {
+      _clearSmartOrText('subCaste', subCaste);
       return;
     }
     setState(() {
@@ -2945,8 +2984,21 @@ class _VoterManagementPageState extends State<VoterManagementPage>
                     icon: Icons.diversity_3_rounded,
                     value: _filterValue('caste', caste),
                     onTap: () => openSmartFilter('caste', 'जाति'),
-                    onClear: () => _clearSmartOrText('caste', caste),
+                    onClear: _clearCasteFilter,
                   ),
+                  if (_filterValue('caste', caste).trim().isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    _DatabaseFilterPicker(
+                      label: 'उपजाति फ़िल्टर',
+                      icon: Icons.account_tree_outlined,
+                      value: _filterValue('subCaste', subCaste),
+                      onTap: () => openSmartFilter(
+                        'subCaste',
+                        '${_filterValue('caste', caste)} - उपजाति',
+                      ),
+                      onClear: () => _clearSmartOrText('subCaste', subCaste),
+                    ),
+                  ],
                   const SizedBox(width: 8),
                   _DatabaseFilterPicker(
                     label: 'गाँव / भाग',
@@ -4205,6 +4257,7 @@ class _SmartSearchPanel extends StatelessWidget {
 
   static const fields = <_SmartFilterDef>[
     _SmartFilterDef('caste', 'जाति फ़िल्टर', Icons.groups_2_rounded),
+    _SmartFilterDef('subCaste', 'उपजाति फ़िल्टर', Icons.account_tree_outlined),
     _SmartFilterDef('assembly', 'विधानसभा', Icons.account_balance_rounded),
     _SmartFilterDef('partVillage', 'भाग / गाँव', Icons.holiday_village_rounded),
     _SmartFilterDef(
@@ -6140,17 +6193,12 @@ class _FilterOptionDialogState extends State<_FilterOptionDialog> {
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search_rounded),
                 hintText: '${widget.title} search करें...',
-                suffixIcon: search.text.isEmpty
-                    ? null
-                    : IconButton(
-                        onPressed: () {
-                          search.clear();
-                          setState(() {
-                            _optionsFuture = _fetchOptions('');
-                          });
-                        },
-                        icon: const Icon(Icons.close_rounded),
-                      ),
+                suffixIcon: VoiceMicSuffix(
+                  controller: search,
+                  onClear: () => setState(() {
+                    _optionsFuture = _fetchOptions('');
+                  }),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -7112,11 +7160,17 @@ class _LocationGroupPicker extends StatefulWidget {
 }
 
 class _LocationGroupPickerState extends State<_LocationGroupPicker> {
-  String q = '';
+  final TextEditingController _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final query = q.toLowerCase();
+    final query = _searchCtrl.text.trim().toLowerCase();
     final items = widget.items.where((item) {
       final label = "${item['label'] ?? ''}".toLowerCase();
       return query.isEmpty || label.contains(query);
@@ -7128,10 +7182,16 @@ class _LocationGroupPickerState extends State<_LocationGroupPicker> {
         height: 560,
         child: Column(children: [
           TextField(
-            onChanged: (value) => setState(() => q = value),
-            decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search_rounded),
-                hintText: 'Search village, panchayat, assembly or part...'),
+            controller: _searchCtrl,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search_rounded),
+              hintText: 'Search village, panchayat, assembly or part...',
+              suffixIcon: VoiceMicSuffix(
+                controller: _searchCtrl,
+                onChanged: (_) => setState(() {}),
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           Expanded(

@@ -83,8 +83,13 @@ async function main() {
     const d = master[p] || master[String(p)];
     if (!d) continue;
 
+    // Protect Raipur municipal ward voters: only update regular assembly voters
     const res = await db.collection('members').updateMany(
-      { partNumber: String(p) },
+      { 
+        partNumber: String(p),
+        hasMunicipalMembership: { $ne: true },
+        village: { $not: /^वार्ड\s*\d+/ }
+      },
       {
         $set: {
           village: d.village,

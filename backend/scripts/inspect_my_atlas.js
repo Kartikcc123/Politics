@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const uri = 'mongodb+srv://Politic:Shree123@cluster0.lsrvqwd.mongodb.net/test?retryWrites=true&w=majority';
+const uri = (process.env.MONGO_URI || process.env.ATLAS_URI || '');
 
 async function inspectAtlas() {
   console.log('========================================================================');

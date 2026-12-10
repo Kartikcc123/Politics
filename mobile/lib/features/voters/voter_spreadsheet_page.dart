@@ -9,6 +9,7 @@ import '../../core/file_saver.dart';
 import '../../core/offline_voter_cache.dart';
 import '../../core/theme.dart';
 import '../../utils/excel_generator.dart';
+import '../../widgets/voice_search_field.dart';
 
 class VoterSpreadsheetPage extends StatefulWidget {
   const VoterSpreadsheetPage({
@@ -1854,16 +1855,11 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                           hintText:
                               'नाम, जाति, उपजाति, गोत्र, EPIC, मोबाइल, मकान खोजें…',
                           prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                          suffixIcon: _searchCtrl.text.isNotEmpty
-                              ? IconButton(
-                                  icon:
-                                      const Icon(Icons.clear_rounded, size: 18),
-                                  onPressed: () {
-                                    _searchCtrl.clear();
-                                    _loadPage(resetPage: true);
-                                  },
-                                )
-                              : null,
+                          suffixIcon: VoiceMicSuffix(
+                            controller: _searchCtrl,
+                            onChanged: _onSearchChanged,
+                            onClear: () => _loadPage(resetPage: true),
+                          ),
                           isDense: true,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),

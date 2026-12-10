@@ -6,6 +6,7 @@ import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
 import '../../widgets/common.dart';
 import '../../widgets/mobile_components.dart';
+import '../../widgets/voice_search_field.dart';
 
 class FamilyPage extends StatefulWidget {
   const FamilyPage({super.key});
@@ -38,9 +39,13 @@ class _FamilyPageState extends State<FamilyPage> {
             child: TextField(
               controller: search,
               onChanged: (_) => refresh(),
-              decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
                 labelText: 'परिवार प्रमुख, घर संख्या या पता खोजें',
+                suffixIcon: VoiceMicSuffix(
+                  controller: search,
+                  onChanged: (_) => refresh(),
+                ),
               ),
             ),
           ),

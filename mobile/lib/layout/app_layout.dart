@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/theme.dart';
 import '../features/notifications/celebrations_page.dart';
+import '../widgets/voice_search_field.dart';
 
 class NavItem {
   const NavItem(this.label, this.icon, this.page);
@@ -751,19 +752,12 @@ class _DesktopSidebarState extends State<DesktopSidebar> {
                         color: Color(0xff64748b),
                         size: 16,
                       ),
-                      suffixIcon: query.isNotEmpty
-                          ? IconButton(
-                              icon: const Icon(
-                                Icons.clear_rounded,
-                                color: Color(0xff94a3b8),
-                                size: 14,
-                              ),
-                              onPressed: () {
-                                searchController.clear();
-                                setState(() => query = '');
-                              },
-                            )
-                          : null,
+                      suffixIcon: VoiceMicSuffix(
+                        controller: searchController,
+                        accentColor: const Color(0xff94a3b8),
+                        onChanged: (val) => setState(() => query = val.trim()),
+                        onClear: () => setState(() => query = ''),
+                      ),
                       filled: true,
                       fillColor: Colors.white.withValues(alpha: 0.06),
                       contentPadding: EdgeInsets.zero,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
+import '../widgets/voice_search_field.dart';
 
 /// Comprehensive Indian & Rajasthan Caste -> Sub-caste catalog aligned with backend casteTaxonomy.
 const Map<String, List<String>> defaultCasteSubCastes = {
@@ -311,15 +312,10 @@ Future<String?> _showSearchablePickerDialog(
                         ? 'खोजें या नया लिखकर जोड़ें…'
                         : 'खोजें…',
                     prefixIcon: const Icon(Icons.search_rounded),
-                    suffixIcon: rawQ.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18),
-                            onPressed: () {
-                              searchCtrl.clear();
-                              setDlgState(() {});
-                            },
-                          )
-                        : null,
+                    suffixIcon: VoiceMicSuffix(
+                      controller: searchCtrl,
+                      onChanged: (_) => setDlgState(() {}),
+                    ),
                     isDense: true,
                   ),
                   onChanged: (_) => setDlgState(() {}),

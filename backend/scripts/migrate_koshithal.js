@@ -1,5 +1,5 @@
 const { MongoClient, ObjectId } = require('mongodb');
-const uri = 'mongodb+srv://Politic:Shree123@cluster0.lsrvqwd.mongodb.net/test?appName=Cluster0';
+const uri = (process.env.MONGO_URI || process.env.ATLAS_URI || '');
 
 function cleanHindiText(str) {
   if (!str) return '';

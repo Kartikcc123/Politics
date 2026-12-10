@@ -5,6 +5,7 @@ import '../../core/api_client.dart';
 import '../../core/contact_actions.dart';
 import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
+import '../../widgets/voice_search_field.dart';
 import '../areas/official_samiti_wards_data.dart';
 import '../voters/voter_management_page.dart';
 
@@ -336,12 +337,10 @@ class _BoothUserPageState extends State<BoothUserPage> with SingleTickerProvider
         onChanged: (_) => setState(() {}),
         decoration: InputDecoration(
           prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff2563eb)),
-          suffixIcon: searchController.text.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(Icons.close_rounded, size: 18),
-                  onPressed: () => setState(() => searchController.clear()),
-                )
-              : null,
+          suffixIcon: VoiceMicSuffix(
+            controller: searchController,
+            onChanged: (_) => setState(() {}),
+          ),
           hintText: 'प्रभारी का नाम, फोन, पंचायत या वार्ड खोजें...',
           filled: true,
           fillColor: Colors.white,
@@ -2153,6 +2152,10 @@ class _AddEditManagerDialogState extends State<_AddEditManagerDialog> {
                 onChanged: (_) => _searchVoters(),
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search, size: 18),
+                  suffixIcon: VoiceMicSuffix(
+                    controller: voterSearchController,
+                    onChanged: (_) => _searchVoters(),
+                  ),
                   hintText: 'इस क्षेत्र में मतदाता खोजें (नाम / EPIC)...',
                   isDense: true,
                   filled: true,

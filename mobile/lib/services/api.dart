@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,15 +37,55 @@ class Api {
 
   static const _tokenKey = 'auth_token_v1';
   static const _userKey = 'auth_user_v1';
+  static const _secureStorage = FlutterSecureStorage(
+    aOptions: AndroidOptions(),
+  );
 
   void notifyDataChanged() {
     dataVersion.value++;
   }
 
+  Future<String?> _readSecure(String key) async {
+    try {
+      return await _secureStorage.read(key: key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _writeSecure(String key, String value) async {
+    try {
+      await _secureStorage.write(key: key, value: value);
+    } catch (_) {}
+  }
+
+  Future<void> _deleteSecure(String key) async {
+    try {
+      await _secureStorage.delete(key: key);
+    } catch (_) {}
+  }
+
   Future<void> restoreSession() async {
+    String? savedToken = await _readSecure(_tokenKey);
+    String? savedUser = await _readSecure(_userKey);
+
+    // One-time migration from legacy SharedPreferences to encrypted KeyStore storage.
     final prefs = await SharedPreferences.getInstance();
-    final savedToken = prefs.getString(_tokenKey);
-    final savedUser = prefs.getString(_userKey);
+    if (savedToken == null || savedToken.isEmpty) {
+      final legacyToken = prefs.getString(_tokenKey);
+      final legacyUser = prefs.getString(_userKey);
+      if (legacyToken != null && legacyToken.isNotEmpty) {
+        savedToken = legacyToken;
+        savedUser = legacyUser;
+        await _writeSecure(_tokenKey, legacyToken);
+        if (legacyUser != null && legacyUser.isNotEmpty) {
+          await _writeSecure(_userKey, legacyUser);
+        }
+        await prefs.remove(_tokenKey);
+        await prefs.remove(_userKey);
+      }
+    }
+
     if (savedToken == null || savedToken.isEmpty) return;
     token = savedToken;
     if (savedUser != null && savedUser.isNotEmpty) {
@@ -58,18 +99,24 @@ class Api {
 
   Future<void> _persistSession() async {
     final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_tokenKey);
+    await prefs.remove(_userKey);
     if (token == null || token!.isEmpty) {
-      await prefs.remove(_tokenKey);
-      await prefs.remove(_userKey);
+      await _deleteSecure(_tokenKey);
+      await _deleteSecure(_userKey);
       return;
     }
-    await prefs.setString(_tokenKey, token!);
-    if (user != null) await prefs.setString(_userKey, json.encode(user));
+    await _writeSecure(_tokenKey, token!);
+    if (user != null) {
+      await _writeSecure(_userKey, json.encode(user));
+    }
   }
 
   Future<void> _clearSession() async {
     token = null;
     user = null;
+    await _deleteSecure(_tokenKey);
+    await _deleteSecure(_userKey);
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
     await prefs.remove(_userKey);

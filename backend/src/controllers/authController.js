@@ -22,7 +22,7 @@ const publicUser = (user) => {
 const sign = (user) => jwt.sign(
   { user: { id: user._id, role: user.role } },
   process.env.JWT_SECRET || 'change-this-secret',
-  { expiresIn: process.env.JWT_EXPIRES_IN || '7d' },
+  { algorithm: 'HS256', expiresIn: process.env.JWT_EXPIRES_IN || '7d' },
 );
 
 const throwBadRequest = (message) => {

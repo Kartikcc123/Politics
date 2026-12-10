@@ -16,6 +16,7 @@ import '../../core/file_saver.dart';
 import '../../core/offline_voter_cache.dart';
 import '../../core/phone_contacts_bridge.dart';
 import '../../core/theme.dart';
+import '../../widgets/voice_search_field.dart';
 import '../../utils/excel_generator.dart';
 import '../contacts/device_phonebook_page.dart';
 import 'bulk_message_page.dart';
@@ -2279,15 +2280,10 @@ class _WhatsAppPageState extends State<WhatsAppPage> with SingleTickerProviderSt
                             hintText: 'नाम, मोबाइल खोजें...',
                             hintStyle: const TextStyle(fontSize: 12),
                             prefixIcon: const Icon(Icons.search_rounded, size: 18),
-                            suffixIcon: _searchController.text.isNotEmpty
-                                ? IconButton(
-                                    icon: const Icon(Icons.clear, size: 16),
-                                    onPressed: () {
-                                      _searchController.clear();
-                                      _fetchVoters();
-                                    },
-                                  )
-                                : null,
+                            suffixIcon: VoiceMicSuffix(
+                              controller: _searchController,
+                              onClear: _fetchVoters,
+                            ),
                             contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                             isDense: true,
@@ -4613,6 +4609,10 @@ class _AssistedDispatchSheetState extends State<_AssistedDispatchSheet>
                   decoration: InputDecoration(
                     hintText: 'नाम या नंबर से खोजें...',
                     prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                    suffixIcon: VoiceMicSuffix(
+                      controller: _trackerSearch,
+                      onChanged: (_) => setState(() {}),
+                    ),
                     contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
                     filled: true,
                     fillColor: const Color(0xfff8fafc),
@@ -4886,15 +4886,10 @@ class _SearchableCasteBottomSheetState extends State<_SearchableCasteBottomSheet
               decoration: InputDecoration(
                 hintText: 'जाति का नाम लिखें (Type caste name)...',
                 prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff1d4ed8)),
-                suffixIcon: _query.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear, size: 18),
-                        onPressed: () {
-                          _searchController.clear();
-                          setState(() => _query = '');
-                        },
-                      )
-                    : null,
+                suffixIcon: VoiceMicSuffix(
+                  controller: _searchController,
+                  onChanged: (val) => setState(() => _query = val),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 filled: true,
                 fillColor: const Color(0xfff8fafc),

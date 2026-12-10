@@ -5,6 +5,7 @@ import '../../core/offline_voter_cache.dart';
 import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
 import '../../widgets/mobile_components.dart';
+import '../../widgets/voice_search_field.dart';
 
 class BulkLocationEditPage extends StatefulWidget {
   const BulkLocationEditPage({super.key});
@@ -341,6 +342,10 @@ class _BulkLocationEditPageState extends State<BulkLocationEditPage> {
                   labelText: 'पुराना नाम / नंबर (उदा: गलत अनुभाग या गाँव)',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: VoiceMicSuffix(
+                    controller: sourceTextController,
+                    onChanged: (_) => setState(() {}),
+                  ),
                 ),
               ),
               if (locationGroups.isNotEmpty) ...[
