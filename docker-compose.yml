@@ -2,7 +2,7 @@ services:
   mongo:
     image: mongo:7
     container_name: politics_mongo
-    restart: unless-stopped
+    restart: always
     ports:
       - "27017:27017"
     volumes:
@@ -13,7 +13,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     container_name: politics_backend
-    restart: unless-stopped
+    restart: always
     depends_on:
       - mongo
     ports:
@@ -33,6 +33,7 @@ services:
       - PYTHONUNBUFFERED=1
       - OMP_THREAD_LIMIT=1
       - DISABLE_S3=true
+      - NODE_OPTIONS=--max-old-space-size=1024 --no-warnings
 
 volumes:
   mongo_data:

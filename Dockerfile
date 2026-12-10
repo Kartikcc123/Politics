@@ -53,6 +53,6 @@ ENV OMP_THREAD_LIMIT=1
 ENV OCR_THREAD_WORKERS=1
 ENV OCR_NATIVE_THREADS=1
 ENV PDF_TEXT_LAYER_MAX_MB=12
-ENV NODE_OPTIONS="--max-old-space-size=384 --no-warnings"
+ENV NODE_OPTIONS="--max-old-space-size=1024 --no-warnings"
 
 CMD ["npm", "start"]
