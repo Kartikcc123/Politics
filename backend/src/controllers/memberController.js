@@ -1807,7 +1807,7 @@ exports.update = async (req, res, next) => {
     if (updates.gotra !== undefined) updates.gotra = normalizeSingleCasteToken(updates.gotra);
     const manualRollFields = [
       'name', 'surname', 'guardianName', 'houseNumber', 'age', 'gender',
-      'voterSerial', 'village', 'gramPanchayat', 'sectionNumber', 'sectionName', 'address',
+      'voterSerial', 'tehsil', 'village', 'gramPanchayat', 'sectionNumber', 'sectionName', 'address',
     ];
     const editedRollField = manualRollFields.some((f) => Object.prototype.hasOwnProperty.call(updates, f));
     Object.assign(member, updates);
@@ -2844,7 +2844,7 @@ exports.bulkCaste = async (req, res, next) => {
 
 exports.bulkFieldUpdate = async (req, res, next) => {
   try {
-    const { memberIds, matchField, matchValue, scope = {}, updates = {} } = req.body || {};
+    const { memberIds, matchField, matchValue, matchMode = 'exact', scope = {}, updates = {} } = req.body || {};
     const allowedFields = new Set([
       'name', 'guardianName', 'houseNumber', 'village', 'gramPanchayat', 'tehsil',
       'municipality', 'sectionName', 'sectionNumber', 'caste', 'subCaste', 'gotra',
@@ -2868,52 +2868,87 @@ exports.bulkFieldUpdate = async (req, res, next) => {
       return res.status(400).json({ message: 'अपडेट करने के लिए कम से कम एक मान्य फ़ील्ड दें।' });
     }
 
+    const isWordReplace = String(matchMode || '').toLowerCase() === 'contains';
     let query;
+    let fallbackQuery = null;
+    const cleanMatch = String(matchValue ?? '').trim();
+
     if (Array.isArray(memberIds) && memberIds.length) {
       query = applyMemberScope(req.currentUser, { _id: { $in: memberIds } });
-    } else if (matchField && allowedFields.has(String(matchField)) && String(matchValue ?? '').trim()) {
-      const cleanMatch = String(matchValue).trim();
-      const base = { [matchField]: new RegExp(`^${escapeRegex(cleanMatch)}$`, 'i') };
-      if (scope.partNumber) base.partNumber = String(scope.partNumber).trim();
-      if (scope.village) base.village = hindiFlexibleRegex(String(scope.village).trim());
-      if (scope.gramPanchayat) base.gramPanchayat = hindiFlexibleRegex(String(scope.gramPanchayat).trim());
-      if (scope.samiti || scope.tehsil) base.tehsil = hindiFlexibleRegex(String(scope.samiti || scope.tehsil).trim());
-      query = applyMemberScope(req.currentUser, base);
+    } else if (matchField && allowedFields.has(String(matchField)) && cleanMatch) {
+      const buildScopedBase = (fieldRegex) => {
+        const base = { [matchField]: fieldRegex };
+        if (scope.partNumber) base.partNumber = String(scope.partNumber).trim();
+        if (scope.village && matchField !== 'village') {
+          base.village = hindiFlexibleRegex(String(scope.village).trim());
+        }
+        if (scope.gramPanchayat && matchField !== 'gramPanchayat') {
+          base.gramPanchayat = hindiFlexibleRegex(String(scope.gramPanchayat).trim());
+        }
+        if ((scope.samiti || scope.tehsil) && matchField !== 'tehsil') {
+          base.tehsil = hindiFlexibleRegex(String(scope.samiti || scope.tehsil).trim());
+        }
+        return applyMemberScope(req.currentUser, base);
+      };
+
+      const primaryRegex = isWordReplace
+        ? new RegExp(escapeRegex(cleanMatch), 'i')
+        : new RegExp(`^\\s*${escapeRegex(cleanMatch)}\\s*$`, 'i');
+      query = buildScopedBase(primaryRegex);
+      if (!isWordReplace) {
+        fallbackQuery = buildScopedBase(hindiFlexibleRegex(cleanMatch));
+      }
     } else {
       return res.status(400).json({ message: 'कृपया चयनित मतदाता या matchField/matchValue चुनें।' });
     }
 
-    const docs = await Member.find(query).limit(5000).lean();
+    let docs = await Member.find(query).limit(50000).lean();
+    if (!docs.length && fallbackQuery) {
+      docs = await Member.find(fallbackQuery).limit(50000).lean();
+    }
     if (!docs.length) {
       return res.status(404).json({ message: 'अपडेट के लिए कोई मतदाता नहीं मिला।' });
     }
 
-    const manualFields = ['name', 'guardianName', 'houseNumber', 'village', 'gramPanchayat', 'sectionName', 'sectionNumber', 'gender'];
+    const manualFields = ['name', 'guardianName', 'houseNumber', 'tehsil', 'village', 'gramPanchayat', 'sectionName', 'sectionNumber', 'gender'];
     const touchesManual = manualFields.some((f) => cleanUpdates[f] !== undefined);
-    const ops = docs.map((doc) => {
-      const merged = { ...doc, ...cleanUpdates };
-      const searchData = buildMemberSearchData(merged);
-      return {
-        updateOne: {
-          filter: { _id: doc._id },
-          update: {
-            $set: {
-              ...cleanUpdates,
-              ...searchData,
-              ...(touchesManual && !['verified', 'manual'].includes(doc.ocrValues?.status) ? { 'ocrValues.status': 'manual' } : {}),
-              updatedBy: req.currentUser._id,
-              updatedAt: new Date(),
+    const wordReplaceRegex = isWordReplace && cleanMatch ? new RegExp(escapeRegex(cleanMatch), 'gi') : null;
+
+    let totalModified = 0;
+    const BATCH_SIZE = 1000;
+    for (let i = 0; i < docs.length; i += BATCH_SIZE) {
+      const slice = docs.slice(i, i + BATCH_SIZE);
+      const ops = slice.map((doc) => {
+        const docUpdates = { ...cleanUpdates };
+        if (wordReplaceRegex && matchField && typeof docUpdates[matchField] === 'string') {
+          const existingStr = String(doc[matchField] || '');
+          docUpdates[matchField] = existingStr.replace(wordReplaceRegex, docUpdates[matchField]).replace(/\s+/g, ' ').trim();
+        }
+        const merged = { ...doc, ...docUpdates };
+        const searchData = buildMemberSearchData(merged);
+        return {
+          updateOne: {
+            filter: { _id: doc._id },
+            update: {
+              $set: {
+                ...docUpdates,
+                ...searchData,
+                ...(touchesManual && !['verified', 'manual'].includes(doc.ocrValues?.status) ? { 'ocrValues.status': 'manual' } : {}),
+                updatedBy: req.currentUser._id,
+                updatedAt: new Date(),
+              },
             },
           },
-        },
-      };
-    });
-    const result = await Member.bulkWrite(ops, { ordered: false });
+        };
+      });
+      const result = await Member.bulkWrite(ops, { ordered: false });
+      totalModified += result.modifiedCount || 0;
+    }
     invalidateMemberData();
     res.json({
-      message: `${result.modifiedCount} मतदाता रिकॉर्ड सफलतापूर्वक अपडेट हुए।`,
+      message: `${totalModified} मतदाता रिकॉर्ड सफलतापूर्वक अपडेट हुए।`,
       matchedCount: docs.length,
-      modifiedCount: result.modifiedCount,
+      modifiedCount: totalModified,
     });
   } catch (error) { next(error); }
 };
