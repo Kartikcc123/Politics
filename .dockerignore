@@ -5,6 +5,8 @@ sample-data
 scratch
 *.jpg
 *.png
+!backend/public/web/**/*.png
+!backend/src/public/**/*.png
 *.pdf
 backend/node_modules
 backend/uploads
