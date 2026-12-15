@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
@@ -58,9 +59,11 @@ class OfflineVoterCache {
       final items = List<dynamic>.from(online['items'] as List? ?? []);
       final total = ((online['total'] ?? items.length) as num).toInt();
 
-      // Always save all loaded voter items into offline device cache
-      if (items.isNotEmpty) {
-        await merge(items);
+      // Save loaded voter items into offline device cache (never fail online fetch on quota error)
+      if (!kIsWeb && items.isNotEmpty) {
+        try {
+          await merge(items);
+        } catch (_) {}
       }
 
       // Automatically sync any offline pending edits in the background when connected
@@ -97,9 +100,12 @@ class OfflineVoterCache {
   }
 
   static Future<void> save(List<dynamic> voters) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, jsonEncode(voters));
-    await prefs.setString(_updatedKey, DateTime.now().toIso8601String());
+    if (kIsWeb) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_key, jsonEncode(voters));
+      await prefs.setString(_updatedKey, DateTime.now().toIso8601String());
+    } catch (_) {}
   }
 
   static Future<List<dynamic>> _readRaw() async {
