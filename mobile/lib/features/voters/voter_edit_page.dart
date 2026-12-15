@@ -826,12 +826,12 @@ class _VoterEditPageState extends State<VoterEditPage> {
 
   Widget _ocrCardReview() {
     final source = currentVoter['sourceDocument'];
-    final rawPath =
-        source is Map ? '${source['ocrCardImage'] ?? ''}'.trim() : '';
-    final path = rawPath.isNotEmpty
-        ? rawPath
-        : '${currentVoter['ocrCardImage'] ?? currentVoter['cardImage'] ?? ''}'
+    final primaryPath =
+        '${currentVoter['ocrCardImage'] ?? currentVoter['cardImage'] ?? ''}'
             .trim();
+    final sourcePath =
+        source is Map ? '${source['ocrCardImage'] ?? ''}'.trim() : '';
+    final path = primaryPath.isNotEmpty ? primaryPath : sourcePath;
     if (path.isEmpty) return const SizedBox.shrink();
     final url = voterPhotoUrl(path);
     final reasons = (currentVoter['ocrReviewReasons'] as List?)

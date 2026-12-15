@@ -3129,10 +3129,18 @@ exports.importMembersJson = async (req, res, next) => {
 
         // Update card images from fresh PDF and remove superseded old file to prevent duplicates on disk
         const prevCard = String(existing.ocrCardImage || existing.cardImage || '').trim();
+        const prevSourceCard = String(existing.sourceDocument?.ocrCardImage || '').trim();
         if (memberDoc.cardImage && memberDoc.cardImage !== prevCard) {
+          const nextCard = memberDoc.ocrCardImage || memberDoc.cardImage;
           safeSet.cardImage = memberDoc.cardImage;
-          safeSet.ocrCardImage = memberDoc.ocrCardImage || memberDoc.cardImage;
+          safeSet.ocrCardImage = nextCard;
+          safeSet['sourceDocument.ocrCardImage'] = nextCard;
           if (prevCard) deleteLocalImageIfSafe(prevCard);
+          if (prevSourceCard && prevSourceCard !== prevCard && prevSourceCard !== nextCard) {
+            deleteLocalImageIfSafe(prevSourceCard);
+          }
+        } else if (prevCard && prevSourceCard !== prevCard) {
+          safeSet['sourceDocument.ocrCardImage'] = prevCard;
         }
         // Protect client-uploaded manual profile photos; replace old/missing OCR photos and remove old file
         const prevPhoto = String(existing.photo || '').trim();
