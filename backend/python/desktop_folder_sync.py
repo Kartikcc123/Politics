@@ -1,5 +1,6 @@
 import argparse
 import base64
+import getpass
 import json
 import os
 import re
@@ -7,6 +8,7 @@ import socket
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -217,8 +219,37 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
     return synced_count
 
 
+def clean_user_path(raw: str) -> Path:
+    s = str(raw or "").strip().strip('"').strip("'")
+    if s.lower().startswith("file:///"):
+        s = s[8:]
+    elif s.lower().startswith("file://"):
+        s = s[7:]
+    s = urllib.parse.unquote(s)
+    if os.name == "nt" and re.match(r"^/[A-Za-z]:", s):
+        s = s[1:]
+    return Path(s)
+
+
+def login_for_token(base_url: str, identifier: str, password: str) -> str:
+    login_url = base_url.rstrip("/") + "/api/auth/login"
+    data = json.dumps({"email": identifier, "identifier": identifier, "password": password}).encode("utf-8")
+    req = urllib.request.Request(
+        login_url,
+        data=data,
+        method="POST",
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        res = json.loads(resp.read().decode("utf-8", errors="replace") or "{}")
+    token = res.get("token") or ""
+    if not token:
+        raise RuntimeError(res.get("message") or "Login failed: token not returned")
+    return token
+
+
 def run_folder_sync(path_str: str, parts_str: str, base_url: str, token: str, on_event=None):
-    target = Path(str(path_str or "").strip().strip('"'))
+    target = clean_user_path(path_str)
     if not target.exists():
         raise FileNotFoundError(f"Path not found: {target}")
 
@@ -331,14 +362,35 @@ def watch_jobs(base_url: str, token: str):
 def main():
     parser = argparse.ArgumentParser(description="Desktop Fast Folder PDF Sync (Laptop CPU -> VPS JSON API)")
     parser.add_argument("--path", required=False, default="", help="Folder path containing PDFs or a single PDF file path")
-    parser.add_argument("--base-url", required=True, help="Backend API base URL")
-    parser.add_argument("--token", required=True, help="Admin JWT token")
+    parser.add_argument("--base-url", default="https://politics.mathxmedia.tech", help="Backend API base URL")
+    parser.add_argument("--token", default="", help="Admin JWT token (optional if --email/--password or --interactive-login used)")
+    parser.add_argument("--email", default="", help="Admin email or mobile number")
+    parser.add_argument("--password", default="", help="Admin password")
+    parser.add_argument("--interactive-login", action="store_true", help="Prompt for Admin email/mobile & password")
     parser.add_argument("--parts", default="all", help="Optional part numbers e.g. '185,186' or '1-10' or 'all'")
     parser.add_argument("--watch", action="store_true", help="Poll backend queue for mobile-submitted folder jobs")
     args = parser.parse_args()
 
+    token = str(args.token or "").strip()
+    if not token:
+        email = str(args.email or "").strip()
+        password = str(args.password or "").strip()
+        if not email and args.interactive_login:
+            email = input("Admin Email / Mobile: ").strip()
+        if not password and args.interactive_login:
+            password = getpass.getpass("Admin Password: ").strip()
+        if not email or not password:
+            emit({"type": "error", "message": "Please provide --token or --email and --password (or --interactive-login)."})
+            sys.exit(1)
+        try:
+            token = login_for_token(args.base_url, email, password)
+            print("Login successful! Starting Desktop Fast Folder Sync Worker...", flush=True)
+        except Exception as err:
+            emit({"type": "error", "message": f"Login failed: {err}"})
+            sys.exit(1)
+
     if args.watch:
-        watch_jobs(args.base_url, args.token)
+        watch_jobs(args.base_url, token)
         return
 
     if not args.path:
@@ -346,7 +398,7 @@ def main():
         sys.exit(1)
 
     try:
-        run_folder_sync(args.path, args.parts, args.base_url, args.token)
+        run_folder_sync(args.path, args.parts, args.base_url, token)
     except Exception as err:
         emit({"type": "error", "message": str(err)})
         sys.exit(1)
