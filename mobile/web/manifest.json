@@ -1,12 +1,13 @@
 {
-    "name": "political_booth_crm",
-    "short_name": "political_booth_crm",
-    "start_url": ".",
+    "name": "Voter Phone Book - Politics CRM",
+    "short_name": "Voter Phone Book",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0F172A",
+    "theme_color": "#1E40AF",
+    "description": "Voter Phone Book & Political Booth Management CRM Desktop & Mobile App",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

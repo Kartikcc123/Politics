@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1E40AF">
+  <meta name="description" content="Voter Phone Book & Political Booth Management CRM">
+
+  <!-- iOS & Desktop PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Voter Phone Book">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Voter Phone Book — Politics CRM</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body {
+      margin: 0;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #loading-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+    }
+    #loading-splash .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid rgba(255,255,255,0.22);
+      border-top-color: #60A5FA;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loading-splash">
+    <div class="spinner"></div>
+    <div style="font-size:18px;font-weight:800;">Voter Phone Book</div>
+    <div style="font-size:13px;opacity:0.8;">डेस्कटॉप ऐप लोड हो रहा है...</div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

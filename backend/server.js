@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const fs = require('fs');
 const path = require('path');
 const connectDB = require('./src/config/db');
 const { requestLogger } = require('./src/middleware/activityLogger');
@@ -140,6 +141,38 @@ app.use('/api/political-analytics', require('./src/routes/politicalAnalytics'));
 app.use('/api/messages', requestLogger, require('./src/routes/messages'));
 app.use('/api/notifications', require('./src/routes/notifications'));
 app.use('/api/follow-ups', requestLogger, require('./src/routes/followUps'));
+
+// Serve installable Flutter Web Desktop/Mobile PWA at root (https://politics.mathxmedia.tech)
+const webAppDir = path.join(__dirname, 'public', 'web');
+if (fs.existsSync(path.join(webAppDir, 'index.html'))) {
+  app.use(express.static(webAppDir, {
+    setHeaders(res, filePath) {
+      if (
+        filePath.endsWith('index.html') ||
+        filePath.endsWith('manifest.json') ||
+        filePath.endsWith('flutter_bootstrap.js') ||
+        filePath.endsWith('flutter_service_worker.js')
+      ) {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+      }
+    },
+  }));
+  app.get('*', (req, res, next) => {
+    if (
+      req.path.startsWith('/api') ||
+      req.path.startsWith('/uploads') ||
+      req.path.startsWith('/media') ||
+      req.path.startsWith('/party-logos')
+    ) {
+      return next();
+    }
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.sendFile(path.join(webAppDir, 'index.html'));
+  });
+}
+
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
