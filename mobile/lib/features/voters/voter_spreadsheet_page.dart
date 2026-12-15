@@ -1109,21 +1109,32 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     required Map<String, dynamic> updates,
     required bool scopePartOnly,
     required String partNumber,
+    String matchMode = 'exact',
+    bool allDatabase = false,
   }) async {
     try {
       final scope = <String, dynamic>{};
-      if (scopePartOnly && partNumber.trim().isNotEmpty) {
-        scope['partNumber'] = partNumber.trim();
-      } else if (_partCtrl.text.trim().isNotEmpty) {
-        scope['partNumber'] = _partCtrl.text.trim();
+      if (!allDatabase) {
+        if (scopePartOnly && partNumber.trim().isNotEmpty) {
+          scope['partNumber'] = partNumber.trim();
+        } else if (_partCtrl.text.trim().isNotEmpty) {
+          scope['partNumber'] = _partCtrl.text.trim();
+        }
+        if (_villageFilter.isNotEmpty && matchField != 'village') {
+          scope['village'] = _villageFilter;
+        }
+        if (_gpFilter.isNotEmpty && matchField != 'gramPanchayat') {
+          scope['gramPanchayat'] = _gpFilter;
+        }
+        if (_samitiFilter.isNotEmpty && matchField != 'tehsil') {
+          scope['samiti'] = _samitiFilter;
+        }
       }
-      if (_villageFilter.isNotEmpty) scope['village'] = _villageFilter;
-      if (_gpFilter.isNotEmpty) scope['gramPanchayat'] = _gpFilter;
-      if (_samitiFilter.isNotEmpty) scope['samiti'] = _samitiFilter;
 
       final res = await api.post('/api/members/bulk-field-update', {
         'matchField': matchField,
         'matchValue': oldVal,
+        'matchMode': matchMode,
         'scope': scope,
         'updates': updates,
       });
@@ -1135,7 +1146,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '✅ इस जैसे ${res['modifiedCount'] ?? 0} रिकॉर्ड एक साथ अपडेट हुए'),
+                '✅ ${res['modifiedCount'] ?? 0} रिकॉर्ड एक साथ अपडेट हुए'),
           ),
         );
       }
@@ -1144,6 +1155,149 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('त्रुटि: $e')));
     }
+  }
+
+  Future<void> _openFindReplaceDialog() async {
+    const fieldOptions = <String, String>{
+      'village': 'गाँव (Village)',
+      'sectionName': 'अनुभाग / मोहल्ला',
+      'gramPanchayat': 'ग्राम पंचायत',
+      'tehsil': 'तहसील / पंचायत समिति',
+      'caste': 'जाति (Caste)',
+      'subCaste': 'उपजाति (Sub-Caste)',
+      'gotra': 'गोत्र (Gotra)',
+      'name': 'मतदाता का नाम',
+      'guardianName': 'पिता / पति का नाम',
+    };
+    var selectedField = 'village';
+    final oldCtrl = TextEditingController();
+    final newCtrl = TextEditingController();
+    var containsWord = false;
+    var allDatabase = true;
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlg) => AlertDialog(
+          title: const Row(
+            children: [
+              Icon(Icons.find_replace_rounded, color: blue),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'एक साथ नाम / शब्द बदलें',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DropdownButtonFormField<String>(
+                  value: selectedField,
+                  decoration: const InputDecoration(
+                    labelText: 'कौन-सा फ़ील्ड बदलना है?',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  items: fieldOptions.entries
+                      .map((e) => DropdownMenuItem(
+                            value: e.key,
+                            child: Text(e.value),
+                          ))
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) setDlg(() => selectedField = v);
+                  },
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: oldCtrl,
+                  decoration: InputDecoration(
+                    labelText: 'पुराना गलत नाम / शब्द (बोलें या लिखें)',
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                    suffixIcon: VoiceMicSuffix(
+                      controller: oldCtrl,
+                      onChanged: (_) => setDlg(() {}),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: newCtrl,
+                  decoration: InputDecoration(
+                    labelText: 'नया सही नाम / शब्द (बोलें या लिखें)',
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                    suffixIcon: VoiceMicSuffix(
+                      controller: newCtrl,
+                      onChanged: (_) => setDlg(() {}),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  value: containsWord,
+                  onChanged: (v) => setDlg(() => containsWord = v),
+                  title: const Text(
+                    'जहाँ भी यह शब्द आए वहाँ बदलें',
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: const Text(
+                    'चालू करने पर किसी बड़े नाम के अंदर का शब्द भी बदल जाएगा',
+                    style: TextStyle(fontSize: 11),
+                  ),
+                ),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  value: allDatabase,
+                  onChanged: (v) => setDlg(() => allDatabase = v),
+                  title: const Text(
+                    'पूरे डेटाबेस (सभी भागों) में बदलें',
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('रद्द करें'),
+            ),
+            FilledButton.icon(
+              onPressed: () => Navigator.pop(ctx, true),
+              icon: const Icon(Icons.done_all_rounded, size: 18),
+              label: const Text('सब बदलें'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final oldVal = oldCtrl.text.trim();
+    final newVal = newCtrl.text.trim();
+    oldCtrl.dispose();
+    newCtrl.dispose();
+
+    if (ok != true || oldVal.isEmpty || newVal.isEmpty || oldVal == newVal) {
+      return;
+    }
+    await _applyBulkFindReplace(
+      matchField: selectedField,
+      oldVal: oldVal,
+      updates: {selectedField: newVal},
+      scopePartOnly: !allDatabase,
+      partNumber: _partCtrl.text.trim(),
+      matchMode: containsWord ? 'contains' : 'exact',
+      allDatabase: allDatabase,
+    );
   }
 
   Future<void> _editTextCell(
@@ -1190,6 +1344,12 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 decoration: InputDecoration(
                   labelText: label,
                   border: const OutlineInputBorder(),
+                  suffixIcon: number
+                      ? null
+                      : VoiceMicSuffix(
+                          controller: ctrl,
+                          onChanged: (_) => setDlgState(() {}),
+                        ),
                 ),
               ),
               if (allowBulkSimilar && oldVal.isNotEmpty && !number) ...[
@@ -1261,7 +1421,8 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     final picked = await showFieldDropdownPicker(
       context,
       field: field,
-      title: '$label चुनें (या नया जोड़ें)',
+      title: '$label चुनें (या बोलकर/लिखकर सुधारें)',
+      initialValue: oldVal,
       currentSamiti: '${row['tehsil'] ?? ''}'.trim(),
       currentGp: '${row['gramPanchayat'] ?? ''}'.trim(),
       currentVillage: '${row['village'] ?? ''}'.trim(),
@@ -1274,27 +1435,32 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
         builder: (ctx) => AlertDialog(
           title: Text('$label बदलें'),
           content: Text(
-            'क्या "$oldVal" → "$picked" सिर्फ इसी मतदाता पर लागू करें या इस जैसे सभी मतदाताओं पर?',
+            '"$oldVal" → "$picked" कहाँ-कहाँ लागू करना है?',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, 'single'),
               child: const Text('केवल यह 1'),
             ),
-            FilledButton(
+            OutlinedButton(
               onPressed: () => Navigator.pop(ctx, 'all_part'),
-              child: const Text('इस जैसे सभी बदलें'),
+              child: const Text('इस भाग में सभी'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, 'all_db'),
+              child: const Text('पूरे डेटाबेस में सभी'),
             ),
           ],
         ),
       );
-      if (scopeChoice == 'all_part') {
+      if (scopeChoice == 'all_part' || scopeChoice == 'all_db') {
         await _applyBulkFindReplace(
           matchField: field,
           oldVal: oldVal,
           updates: {field: picked},
-          scopePartOnly: true,
+          scopePartOnly: scopeChoice == 'all_part',
           partNumber: '${row['partNumber'] ?? ''}',
+          allDatabase: scopeChoice == 'all_db',
         );
         return;
       }
@@ -1342,20 +1508,25 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
               onPressed: () => Navigator.pop(ctx, 'single'),
               child: const Text('केवल यह 1'),
             ),
-            FilledButton(
+            OutlinedButton(
               onPressed: () => Navigator.pop(ctx, 'all_part'),
-              child: const Text('इस जैसे सभी बदलें'),
+              child: const Text('इस भाग में सभी'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, 'all_db'),
+              child: const Text('पूरे डेटाबेस में सभी'),
             ),
           ],
         ),
       );
-      if (scopeChoice == 'all_part') {
+      if (scopeChoice == 'all_part' || scopeChoice == 'all_db') {
         await _applyBulkFindReplace(
           matchField: field,
           oldVal: oldVal,
           updates: updates,
-          scopePartOnly: true,
+          scopePartOnly: scopeChoice == 'all_part',
           partNumber: '${row['partNumber'] ?? ''}',
+          allDatabase: scopeChoice == 'all_db',
         );
         return;
       }
@@ -1817,6 +1988,11 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       appBar: AppBar(
         title: const Text('एक्सेल शीट व्यू (तेज़ सर्च व एडिट)'),
         actions: [
+          IconButton(
+            tooltip: 'एक साथ नाम / शब्द बदलें (Find & Replace)',
+            onPressed: _openFindReplaceDialog,
+            icon: const Icon(Icons.find_replace_rounded),
+          ),
           IconButton(
             tooltip: 'Refresh',
             onPressed: _loading ? null : () => _loadPage(resetPage: false),
@@ -2371,7 +2547,15 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                             style: TextStyle(
                                                 fontWeight: FontWeight.w900))),
                                     const DataColumn(
-                                        label: Text('गाँव / पंचायत',
+                                        label: Text('गाँव',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('ग्राम पंचायत',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w900))),
+                                    const DataColumn(
+                                        label: Text('तहसील / समिति',
                                             style: TextStyle(
                                                 fontWeight: FontWeight.w900))),
                                     const DataColumn(
@@ -2563,15 +2747,39 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         ),
                                         _editableCell(
                                           '${r['village'] ?? ''}',
-                                          subtitle:
-                                              '${r['gramPanchayat'] ?? ''}',
-                                          maxWidth: 150,
+                                          maxWidth: 140,
                                           onLongPress: () => _copyToClipboard(
                                               'village', 'गाँव', r['village']),
                                           onTap: () => _editDropdownFieldCell(
                                             r,
                                             field: 'village',
                                             label: 'गाँव',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          '${r['gramPanchayat'] ?? ''}',
+                                          maxWidth: 145,
+                                          onLongPress: () => _copyToClipboard(
+                                              'gramPanchayat',
+                                              'ग्राम पंचायत',
+                                              r['gramPanchayat']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'gramPanchayat',
+                                            label: 'ग्राम पंचायत',
+                                          ),
+                                        ),
+                                        _editableCell(
+                                          '${r['tehsil'] ?? ''}',
+                                          maxWidth: 135,
+                                          onLongPress: () => _copyToClipboard(
+                                              'tehsil',
+                                              'तहसील / समिति',
+                                              r['tehsil']),
+                                          onTap: () => _editDropdownFieldCell(
+                                            r,
+                                            field: 'tehsil',
+                                            label: 'तहसील / समिति',
                                           ),
                                         ),
                                         _editableCell(

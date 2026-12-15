@@ -255,6 +255,7 @@ Future<String?> _showSearchablePickerDialog(
   required List<String> sortedItems,
   required Map<String, int> counts,
   String? contextBanner,
+  String initialValue = '',
   bool allowClear = true,
   bool allowCustomAdd = true,
   String clearLabel = 'साफ़ करें / खाली छोड़ें',
@@ -303,6 +304,49 @@ Future<String?> _showSearchablePickerDialog(
                         fontWeight: FontWeight.w700,
                         color: Color(0xff1e40af),
                       ),
+                    ),
+                  ),
+                if (initialValue.trim().isNotEmpty && allowCustomAdd)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xfffefce8),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xfffde68a)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'मौजूदा: ${initialValue.trim()}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xff92400e),
+                            ),
+                          ),
+                        ),
+                        TextButton.icon(
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          ),
+                          onPressed: () {
+                            final v = initialValue.trim();
+                            searchCtrl.text = v;
+                            searchCtrl.selection = TextSelection.fromPosition(
+                              TextPosition(offset: v.length),
+                            );
+                            setDlgState(() {});
+                          },
+                          icon: const Icon(Icons.edit_rounded, size: 14),
+                          label: const Text('सुधारें', style: TextStyle(fontSize: 11.5)),
+                        ),
+                      ],
                     ),
                   ),
                 TextField(
@@ -561,6 +605,7 @@ Future<String?> showFieldDropdownPicker(
   BuildContext context, {
   required String field,
   required String title,
+  String initialValue = '',
   String currentSamiti = '',
   String currentGp = '',
   String currentVillage = '',
@@ -625,6 +670,7 @@ Future<String?> showFieldDropdownPicker(
     title: title,
     sortedItems: sorted,
     counts: counts,
+    initialValue: initialValue,
     allowClear: allowClear,
     allowCustomAdd: allowCustomAdd,
     clearLabel: 'खाली छोड़ें / साफ़ करें',

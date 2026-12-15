@@ -404,9 +404,13 @@ class _BulkLocationEditPageState extends State<BulkLocationEditPage> {
               TextField(
                 controller: targetTextController,
                 decoration: InputDecoration(
-                  labelText: 'नया सही नाम / नंबर',
+                  labelText: 'नया सही नाम / नंबर (बोलकर या टाइप करें)',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   prefixIcon: const Icon(Icons.check_circle_outline_rounded, color: green),
+                  suffixIcon: VoiceMicSuffix(
+                    controller: targetTextController,
+                    onChanged: (_) => setState(() {}),
+                  ),
                 ),
               ),
               if (selectedTarget == 'sectionName') ...[
