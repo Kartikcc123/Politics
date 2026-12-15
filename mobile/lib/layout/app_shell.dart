@@ -20,6 +20,7 @@ import '../features/uploads/smart_excel_import_page.dart';
 import '../features/uploads/upload_page.dart';
 import '../features/users/booth_user_page.dart';
 import '../features/voters/voter_management_page.dart';
+import '../features/voters/voter_spreadsheet_page.dart';
 import 'app_layout.dart';
 
 class AppShell extends StatefulWidget {
@@ -165,7 +166,12 @@ class _AppShellState extends State<AppShell> {
         const VoterManagementPage(key: ValueKey('desktop-voters')),
       ),
       const NavItem(
-        'पार्टी गणना',
+        'एक्सेल शीट व्यू (तेज़ एडिट)',
+        Icons.table_chart_rounded,
+        VoterSpreadsheetPage(key: ValueKey('desktop-spreadsheet')),
+      ),
+      const NavItem(
+        'पार्टी गणना व मतदान टिक',
         Icons.analytics_rounded,
         PartyAnalyticsPage(key: ValueKey('desktop-party')),
       ),

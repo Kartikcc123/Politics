@@ -2369,6 +2369,17 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
         existing.ocrFieldConfidence = item.ocrFieldConfidence || {};
         if (item.ocrNeedsReview && !hasVerifiedOcr && existing.verificationStatus !== 'duplicate') existing.verificationStatus = 'needs_review';
         existing.updatedBy = currentUser._id;
+        if (item.supplementType) existing.supplementType = String(item.supplementType).trim();
+        if (item.supplementDate) existing.supplementDate = String(item.supplementDate).trim();
+        if (item.isDeleted || item.sourceAction === 'delete') {
+          existing.isDeleted = true;
+          if (item.deletionDate || item.supplementDate) {
+            existing.deletionDate = String(item.deletionDate || item.supplementDate).trim();
+          }
+          if (item.deletionReason) {
+            existing.deletionReason = String(item.deletionReason).trim();
+          }
+        }
         // Replace OCR card image & delete superseded local file to prevent disk bloat
         const prevCardImg = String(existing.ocrCardImage || existing.cardImage || '').trim();
         if (item.cardImage && item.cardImage !== prevCardImg) {
@@ -2411,6 +2422,11 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
           photoSource: item.photo ? 'ocr' : '',
           ocrCardImage: item.cardImage || '',
           cardImage: item.cardImage || '',
+          supplementType: String(item.supplementType || '').trim(),
+          supplementDate: String(item.supplementDate || '').trim(),
+          isDeleted: Boolean(item.isDeleted || item.sourceAction === 'delete'),
+          deletionDate: String(item.deletionDate || ((item.isDeleted || item.sourceAction === 'delete') ? (item.supplementDate || '') : '')).trim(),
+          deletionReason: String(item.deletionReason || '').trim(),
           hasAssemblyMembership: true,
           name: item.name,
           surname: item.surname,
@@ -2960,6 +2976,11 @@ exports.importMembersJson = async (req, res, next) => {
         partNumber: effectivePart,
         village: finalVillage,
         gramPanchayat: finalGP,
+        supplementType: cleanValue(m.supplementType),
+        supplementDate: cleanValue(m.supplementDate),
+        isDeleted: Boolean(m.isDeleted),
+        deletionDate: cleanValue(m.deletionDate || (m.isDeleted ? m.supplementDate : '')),
+        deletionReason: cleanValue(m.deletionReason || (m.isDeleted ? 'विलोपन सूची' : '')),
         contactType: 'electoral',
         hasAssemblyMembership: true,
         verificationStatus: 'verified',
@@ -3073,6 +3094,13 @@ exports.importMembersJson = async (req, res, next) => {
           contactType: existing.contactType || 'electoral',
           updatedBy: req.currentUser?._id,
         };
+        if (memberDoc.supplementType) safeSet.supplementType = memberDoc.supplementType;
+        if (memberDoc.supplementDate) safeSet.supplementDate = memberDoc.supplementDate;
+        if (memberDoc.isDeleted) {
+          safeSet.isDeleted = true;
+          if (memberDoc.deletionDate) safeSet.deletionDate = memberDoc.deletionDate;
+          if (memberDoc.deletionReason) safeSet.deletionReason = memberDoc.deletionReason;
+        }
 
         // Keep user's manually edited/verified demographic fields; fill blanks or unverified OCR fields
         const rollFields = [

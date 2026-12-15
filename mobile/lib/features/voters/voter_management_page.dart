@@ -3140,6 +3140,44 @@ class _VoterManagementPageState extends State<VoterManagementPage>
                   ),
                   const SizedBox(width: 6),
                   ChoiceChip(
+                    avatar: const Icon(Icons.person_add_alt_1_rounded, size: 16),
+                    label: const Text('परिवर्धन सूची'),
+                    selected: supplementTypeFilter == 'addition',
+                    selectedColor: const Color(0xffDCFCE7),
+                    onSelected: (_) => setState(() {
+                      if (supplementTypeFilter == 'addition') {
+                        supplementTypeFilter = '';
+                        isDeletedFilter = '';
+                      } else {
+                        supplementTypeFilter = 'addition';
+                        isDeletedFilter = 'false';
+                      }
+                      currentPage = 1;
+                      selectedIds.clear();
+                      refreshVoters();
+                    }),
+                  ),
+                  const SizedBox(width: 6),
+                  ChoiceChip(
+                    avatar: const Icon(Icons.person_remove_alt_1_rounded, size: 16),
+                    label: const Text('विलोपन सूची'),
+                    selected: isDeletedFilter == 'true',
+                    selectedColor: const Color(0xffFEE2E2),
+                    onSelected: (_) => setState(() {
+                      if (isDeletedFilter == 'true') {
+                        isDeletedFilter = '';
+                        supplementTypeFilter = '';
+                      } else {
+                        isDeletedFilter = 'true';
+                        supplementTypeFilter = '';
+                      }
+                      currentPage = 1;
+                      selectedIds.clear();
+                      refreshVoters();
+                    }),
+                  ),
+                  const SizedBox(width: 6),
+                  ChoiceChip(
                     avatar: const Icon(Icons.people_outline_rounded, size: 16),
                     label: const Text('समान नाम'),
                     selected: duplicateFilter == 'name',
