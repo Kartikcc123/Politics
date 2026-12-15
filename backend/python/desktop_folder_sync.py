@@ -172,7 +172,7 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
         for page_idx in range(2, total_pages):
             page_no = page_idx + 1
             page_img = str(tmp_path / f"page-{page_no}.png")
-            doc[page_idx].get_pixmap(dpi=200).save(page_img)
+            doc[page_idx].get_pixmap(dpi=260).save(page_img)
 
             if not ocr_worker.is_voter_page(ocr_worker.cv2.imread(page_img), page_no):
                 ev = {"type": "page_done", "file": pdf_path.name, "page": page_no, "totalPages": total_pages, "synced": synced_count}
