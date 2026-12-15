@@ -8,6 +8,7 @@ import socket
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -97,8 +98,16 @@ def file_to_data_uri(file_path: str) -> str:
 
 
 def upload_batch(base_url: str, token: str, header: dict, members: list):
+    if not members:
+        return {"imported": 0}
     url = base_url.rstrip("/") + "/api/import/members/json"
     payload = json.dumps({"header": header, "members": members}, ensure_ascii=False).encode("utf-8")
+    # Keep every HTTP POST comfortably under Nginx's 1MB default body limit
+    if len(payload) > 650_000 and len(members) > 1:
+        mid = len(members) // 2
+        upload_batch(base_url, token, header, members[:mid])
+        return upload_batch(base_url, token, header, members[mid:])
+
     req = urllib.request.Request(url, data=payload, method="POST")
     req.add_header("Content-Type", "application/json")
     req.add_header("Authorization", f"Bearer {token}")
@@ -107,6 +116,14 @@ def upload_batch(base_url: str, token: str, header: dict, members: list):
             with urllib.request.urlopen(req, timeout=120) as resp:
                 if 200 <= resp.status < 300:
                     return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            if err.code == 413 and len(members) > 1:
+                mid = len(members) // 2
+                upload_batch(base_url, token, header, members[:mid])
+                return upload_batch(base_url, token, header, members[mid:])
+            if attempt == 2:
+                raise err
+            time.sleep(2)
         except Exception as err:
             if attempt == 2:
                 raise err
@@ -197,7 +214,7 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
                     "cardImage": file_to_data_uri(rec.get("cardImage", "")),
                 }
                 batch.append(member_obj)
-                if len(batch) >= 25:
+                if len(batch) >= 5:
                     upload_batch(base_url, token, cover_header, batch)
                     synced_count += len(batch)
                     batch = []
