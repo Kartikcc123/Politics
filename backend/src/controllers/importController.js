@@ -2274,6 +2274,7 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
         }
       }
       if (existing) {
+        const prevVoterId = existing.voterId;
         existing.hasAssemblyMembership = true;
         if (item.voterId && isValidEpic(item.voterId)) {
           if (!isValidEpic(existing.voterId) || existing.voterId.startsWith('REV-') || existing.voterId.startsWith('TMP-') || (item.ocrConfidence || 0) > (existing.ocrConfidence || 0)) {
@@ -2409,7 +2410,17 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
           imageExtractionStatus: extractedImages.status,
           ocrCardImage: existing.ocrCardImage,
         };
-        await existing.save();
+        try {
+          await existing.save();
+        } catch (saveErr) {
+          if (saveErr?.code === 11000) {
+            existing.voterId = prevVoterId;
+            if (!hasVerifiedOcr) existing.verificationStatus = 'duplicate';
+            await existing.save();
+          } else {
+            throw saveErr;
+          }
+        }
         created.push(existing);
         processed += 1;
         setProgress(uploadId, { processed, imported: created.length, skipped: skipped.length });
