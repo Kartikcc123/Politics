@@ -659,55 +659,81 @@ exports.list = async (req, res, next) => {
     }
     const duplicateFilter = String(req.query.duplicateFilter || '').trim().toLowerCase();
     let duplicateSortOverride = null;
-    if (['epic', 'mobile', 'name'].includes(duplicateFilter)) {
-      let dupMatch = { ...filter };
-      let groupExpr = '$voterId';
-      if (duplicateFilter === 'epic') {
-        dupMatch = {
-          $and: [
-            filter,
-            { voterId: { $exists: true, $nin: ['', null] } },
-            { voterId: { $not: /^(REV-|TMP-|WARD)/i } },
-          ],
-        };
-        groupExpr = '$voterId';
-      } else if (duplicateFilter === 'mobile') {
-        dupMatch = {
-          $and: [
-            filter,
-            { mobile: { $exists: true, $nin: ['', null, '0', '-'], $regex: /\d{8,}/ } },
-          ],
-        };
-        groupExpr = '$mobile';
-      } else if (duplicateFilter === 'name') {
-        dupMatch = {
-          $and: [
-            filter,
-            { name: { $exists: true, $nin: ['', null] } },
-          ],
-        };
-        groupExpr = '$name';
-      }
-      const dupGroups = await Member.aggregate([
-        { $match: dupMatch },
-        { $group: { _id: groupExpr, count: { $sum: 1 } } },
-        { $match: { count: { $gt: 1 } } },
-        { $sort: { count: -1 } },
-        { $limit: 1500 },
-      ]);
-      const dupValues = dupGroups.map((g) => g._id).filter(Boolean);
-      if (!dupValues.length) {
-        return res.json(paged ? { items: [], total: 0, page, limit, totalPages: 1 } : []);
-      }
-      if (duplicateFilter === 'epic') {
-        filter.$and = [...(filter.$and || []), { voterId: { $in: dupValues } }];
-        duplicateSortOverride = { voterId: 1, partNumber: 1, voterSerial: 1 };
-      } else if (duplicateFilter === 'mobile') {
-        filter.$and = [...(filter.$and || []), { mobile: { $in: dupValues } }];
-        duplicateSortOverride = { mobile: 1, name: 1 };
-      } else if (duplicateFilter === 'name') {
-        filter.$and = [...(filter.$and || []), { name: { $in: dupValues } }];
-        duplicateSortOverride = { name: 1, guardianName: 1, partNumber: 1 };
+    if (['epic', 'mobile', 'name', 'serial'].includes(duplicateFilter)) {
+      if (duplicateFilter === 'serial') {
+        const dupSerialGroups = await Member.aggregate([
+          {
+            $match: {
+              $and: [
+                filter,
+                { partNumber: { $exists: true, $nin: ['', null] } },
+                { voterSerial: { $exists: true, $nin: ['', null] } },
+              ],
+            },
+          },
+          { $group: { _id: { partNumber: '$partNumber', voterSerial: '$voterSerial' }, count: { $sum: 1 } } },
+          { $match: { count: { $gt: 1 } } },
+          { $sort: { count: -1 } },
+          { $limit: 1500 },
+        ]);
+        if (!dupSerialGroups.length) {
+          return res.json(paged ? { items: [], total: 0, page, limit, totalPages: 1 } : []);
+        }
+        filter.$and = [
+          ...(filter.$and || []),
+          { $or: dupSerialGroups.map((g) => ({ partNumber: g._id.partNumber, voterSerial: g._id.voterSerial })) },
+        ];
+        duplicateSortOverride = { partNumber: 1, voterSerial: 1, updatedAt: -1 };
+      } else {
+        let dupMatch = { ...filter };
+        let groupExpr = '$voterId';
+        if (duplicateFilter === 'epic') {
+          dupMatch = {
+            $and: [
+              filter,
+              { voterId: { $exists: true, $nin: ['', null] } },
+              { voterId: { $not: /^(REV-|TMP-|WARD)/i } },
+            ],
+          };
+          groupExpr = '$voterId';
+        } else if (duplicateFilter === 'mobile') {
+          dupMatch = {
+            $and: [
+              filter,
+              { mobile: { $exists: true, $nin: ['', null, '0', '-'], $regex: /\d{8,}/ } },
+            ],
+          };
+          groupExpr = '$mobile';
+        } else if (duplicateFilter === 'name') {
+          dupMatch = {
+            $and: [
+              filter,
+              { name: { $exists: true, $nin: ['', null] } },
+            ],
+          };
+          groupExpr = '$name';
+        }
+        const dupGroups = await Member.aggregate([
+          { $match: dupMatch },
+          { $group: { _id: groupExpr, count: { $sum: 1 } } },
+          { $match: { count: { $gt: 1 } } },
+          { $sort: { count: -1 } },
+          { $limit: 1500 },
+        ]);
+        const dupValues = dupGroups.map((g) => g._id).filter(Boolean);
+        if (!dupValues.length) {
+          return res.json(paged ? { items: [], total: 0, page, limit, totalPages: 1 } : []);
+        }
+        if (duplicateFilter === 'epic') {
+          filter.$and = [...(filter.$and || []), { voterId: { $in: dupValues } }];
+          duplicateSortOverride = { voterId: 1, partNumber: 1, voterSerial: 1 };
+        } else if (duplicateFilter === 'mobile') {
+          filter.$and = [...(filter.$and || []), { mobile: { $in: dupValues } }];
+          duplicateSortOverride = { mobile: 1, name: 1 };
+        } else if (duplicateFilter === 'name') {
+          filter.$and = [...(filter.$and || []), { name: { $in: dupValues } }];
+          duplicateSortOverride = { name: 1, guardianName: 1, partNumber: 1 };
+        }
       }
     }
     if (booth && req.currentUser.role === 'admin') filter.booth = booth;
@@ -3361,7 +3387,7 @@ exports.duplicateSummary = async (req, res, next) => {
       return res.json(cached.data);
     }
 
-    const [epicAgg, mobileAgg] = await Promise.all([
+    const [epicAgg, mobileAgg, serialAgg] = await Promise.all([
       Member.aggregate([
         {
           $match: {
@@ -3389,6 +3415,20 @@ exports.duplicateSummary = async (req, res, next) => {
         { $match: { count: { $gt: 1 } } },
         { $group: { _id: null, groups: { $sum: 1 }, voters: { $sum: '$count' } } },
       ]),
+      Member.aggregate([
+        {
+          $match: {
+            $and: [
+              scope,
+              { partNumber: { $exists: true, $nin: ['', null] } },
+              { voterSerial: { $exists: true, $nin: ['', null] } },
+            ],
+          },
+        },
+        { $group: { _id: { partNumber: '$partNumber', voterSerial: '$voterSerial' }, count: { $sum: 1 } } },
+        { $match: { count: { $gt: 1 } } },
+        { $group: { _id: null, groups: { $sum: 1 }, voters: { $sum: '$count' } } },
+      ]),
     ]);
 
     const data = {
@@ -3396,6 +3436,8 @@ exports.duplicateSummary = async (req, res, next) => {
       duplicateEpicVoters: epicAgg[0]?.voters || 0,
       duplicateMobileGroups: mobileAgg[0]?.groups || 0,
       duplicateMobileVoters: mobileAgg[0]?.voters || 0,
+      duplicateSerialGroups: serialAgg[0]?.groups || 0,
+      duplicateSerialVoters: serialAgg[0]?.voters || 0,
     };
     _dupSummaryCache.set(cacheKey, { ts: Date.now(), data });
     res.json(data);

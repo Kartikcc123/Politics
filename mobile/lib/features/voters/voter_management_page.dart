@@ -118,9 +118,10 @@ class _VoterManagementPageState extends State<VoterManagementPage>
   String isDeletedFilter = '';
   String houseFilter = '';
   String mobileFilter = ''; // '' = all, 'has_mobile' = with mobile, 'no_mobile' = without mobile
-  String duplicateFilter = ''; // '' | 'epic' | 'mobile' | 'name'
+  String duplicateFilter = ''; // '' | 'serial' | 'epic' | 'mobile' | 'name'
   int _duplicateEpicVoters = 0;
   int _duplicateMobileVoters = 0;
+  int _duplicateSerialVoters = 0;
   String? samitiWardFilter;
   String? samitiFilter;
   int currentPage = 1;
@@ -330,6 +331,7 @@ class _VoterManagementPageState extends State<VoterManagementPage>
       setState(() {
         _duplicateEpicVoters = (res['duplicateEpicVoters'] as num?)?.toInt() ?? 0;
         _duplicateMobileVoters = (res['duplicateMobileVoters'] as num?)?.toInt() ?? 0;
+        _duplicateSerialVoters = (res['duplicateSerialVoters'] as num?)?.toInt() ?? 0;
       });
     } catch (_) {}
   }
@@ -733,6 +735,7 @@ class _VoterManagementPageState extends State<VoterManagementPage>
     add(
         'डुप्लीकेट',
         switch (duplicateFilter) {
+          'serial' => 'समान क्रमांक',
           'epic' => 'समान EPIC',
           'mobile' => 'समान मोबाइल',
           'name' => 'समान नाम',
@@ -3109,6 +3112,21 @@ class _VoterManagementPageState extends State<VoterManagementPage>
                     onClear: () => _clearSmartOrText('sectionName', sectionName),
                   ),
                   const SizedBox(width: 8),
+                  ChoiceChip(
+                    avatar: const Icon(Icons.format_list_numbered_rounded, size: 16),
+                    label: Text(_duplicateSerialVoters > 0
+                        ? 'समान क्रमांक ($_duplicateSerialVoters)'
+                        : 'समान क्रमांक'),
+                    selected: duplicateFilter == 'serial',
+                    selectedColor: const Color(0xffFEE2E2),
+                    onSelected: (_) => setState(() {
+                      duplicateFilter = duplicateFilter == 'serial' ? '' : 'serial';
+                      currentPage = 1;
+                      selectedIds.clear();
+                      refreshVoters();
+                    }),
+                  ),
+                  const SizedBox(width: 6),
                   ChoiceChip(
                     avatar: const Icon(Icons.copy_all_rounded, size: 16),
                     label: Text(_duplicateEpicVoters > 0

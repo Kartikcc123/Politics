@@ -2302,16 +2302,18 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                       FilterChip(
                         avatar: const Icon(Icons.copy_all_rounded, size: 16),
                         label: Text(switch (_duplicateFilter) {
+                          'serial' => 'डुप्लीकेट: समान क्रमांक',
                           'epic' => 'डुप्लीकेट: समान EPIC',
                           'mobile' => 'डुप्लीकेट: समान मोबाइल',
                           'name' => 'डुप्लीकेट: समान नाम',
-                          _ => 'डुप्लीकेट (EPIC/मोबाइल/नाम)',
+                          _ => 'डुप्लीकेट (क्रमांक/EPIC/मोबाइल/नाम)',
                         }),
                         selected: _duplicateFilter.isNotEmpty,
                         selectedColor: const Color(0xffFEE2E2),
                         onSelected: (_) => _pickSimpleChoice(
                           title: 'डुप्लीकेट मतदाता खोजें',
                           options: const {
+                            'serial': '🔢 समान क्रमांक (एक ही भाग में डुप्लीकेट)',
                             'epic': '⚠️ समान EPIC नंबर वाले',
                             'mobile': '📞 समान मोबाइल नंबर वाले',
                             'name': '👥 समान नाम वाले',
