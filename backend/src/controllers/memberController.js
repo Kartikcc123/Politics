@@ -2702,7 +2702,26 @@ exports.hierarchicalTree = async (req, res, next) => {
             partNumber: { $ifNull: ['$partNumber', 'अज्ञात'] },
             sectionName: { $ifNull: ['$sectionName', 'सामान्य अनुभाग'] },
           },
-          count: { $sum: 1 },
+          count: {
+            $sum: { $cond: [{ $eq: ['$isDeleted', true] }, 0, 1] },
+          },
+          additionsCount: {
+            $sum: {
+              $cond: [
+                {
+                  $and: [
+                    { $ne: ['$isDeleted', true] },
+                    { $eq: ['$supplementType', 'addition'] },
+                  ],
+                },
+                1,
+                0,
+              ],
+            },
+          },
+          deletionsCount: {
+            $sum: { $cond: [{ $eq: ['$isDeleted', true] }, 1, 0] },
+          },
         },
       },
     ];

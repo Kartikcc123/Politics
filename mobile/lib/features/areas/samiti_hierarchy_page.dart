@@ -118,8 +118,52 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
     } catch (_) {}
   }
 
+  String _normKey(String s) {
+    return s
+        .trim()
+        .replaceAll(RegExp(r'\s+'), '')
+        .replaceAll('ड़', 'ड')
+        .replaceAll('ड़', 'ड')
+        .replaceAll('ढ़', 'ढ')
+        .replaceAll('ढ़', 'ढ')
+        .replaceAll('़', '')
+        .replaceAll('ं', '')
+        .replaceAll('ँ', '');
+  }
+
+  int _liveSamitiVoters(String samiti) {
+    final map = liveHierarchyData?['liveCounts']?['bySamiti'];
+    if (map is! Map) return 0;
+    return (map[_normKey(samiti)] as num?)?.toInt() ?? 0;
+  }
+
+  int _liveSamitiWardVoters(String samiti, String wardKey) {
+    final map = liveHierarchyData?['liveCounts']?['bySamitiWard'];
+    if (map is! Map) return 0;
+    return (map['${_normKey(samiti)}::${wardKey.trim()}'] as num?)?.toInt() ?? 0;
+  }
+
+  int _liveGpVoters(String samiti, String gpName) {
+    final map = liveHierarchyData?['liveCounts']?['byGp'];
+    if (map is! Map) return 0;
+    final nk = _normKey(gpName);
+    final exact = (map['${_normKey(samiti)}::$nk'] as num?)?.toInt();
+    if (exact != null && exact > 0) return exact;
+    return (map[nk] as num?)?.toInt() ?? 0;
+  }
+
+  int _liveVillageVoters(String samiti, String vName) {
+    final map = liveHierarchyData?['liveCounts']?['byVillage'];
+    if (map is! Map) return 0;
+    final nk = _normKey(vName);
+    final exact = (map['${_normKey(samiti)}::$nk'] as num?)?.toInt();
+    if (exact != null && exact > 0) return exact;
+    return (map[nk] as num?)?.toInt() ?? 0;
+  }
+
   Map<String, int> getGpWardCounts(String gpName) {
     final cleanGp = gpName.trim();
+    final targetKey = _normKey(cleanGp);
     if (_liveGpWardCounts.containsKey(cleanGp) && _liveGpWardCounts[cleanGp]!.isNotEmpty) {
       return _liveGpWardCounts[cleanGp]!;
     }
@@ -128,7 +172,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
       for (final p in panchayats) {
         if (p is Map) {
           final pName = '${p['name']}'.trim();
-          if (pName == cleanGp || cleanGp.contains(pName) || pName.contains(cleanGp)) {
+          if (_normKey(pName) == targetKey) {
             final rawCounts = p['wardCounts'];
             if (rawCounts is Map && rawCounts.isNotEmpty) {
               final Map<String, int> result = {};
@@ -148,13 +192,14 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
   List<Map<String, dynamic>> getGpParts(String gpName) {
     if (liveHierarchyData == null) return [];
     final cleanGp = gpName.trim();
+    final targetKey = _normKey(cleanGp);
 
     final panchayats = liveHierarchyData?['panchayats'];
     if (panchayats is List) {
       for (final p in panchayats) {
         if (p is Map) {
           final pName = '${p['name']}'.trim();
-          if (pName == cleanGp || cleanGp.contains(pName) || pName.contains(cleanGp)) {
+          if (_normKey(pName) == targetKey) {
             final parts = p['parts'];
             if (parts is List && parts.isNotEmpty) {
               final list = parts.whereType<Map>().map((x) => Map<String, dynamic>.from(x)).toList();
@@ -175,7 +220,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
       final list = rawParts
           .whereType<Map>()
           .map((p) => Map<String, dynamic>.from(p))
-          .where((p) => '${p['gramPanchayat']}'.trim() == cleanGp)
+          .where((p) => _normKey('${p['gramPanchayat']}') == targetKey)
           .toList();
 
       if (list.isNotEmpty) {
@@ -741,12 +786,15 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
   Widget _buildAssemblyTab() {
     // Group tree rows by village -> parts and by part -> villages
     final Map<String, Map<String, int>> byVillage = {};
+    final Map<String, Map<String, int>> byVillageSup = {};
     final Map<String, Map<String, dynamic>> byPart = {};
 
     for (final row in _assemblyTree) {
       final id = Map<String, dynamic>.from(row['_id'] ?? {});
       final cnt = (row['count'] as num?)?.toInt() ?? 0;
-      if (cnt <= 0) continue;
+      final addCnt = (row['additionsCount'] as num?)?.toInt() ?? 0;
+      final delCnt = (row['deletionsCount'] as num?)?.toInt() ?? 0;
+      if (cnt <= 0 && addCnt <= 0 && delCnt <= 0) continue;
       final vName = '${id['village'] ?? ''}'.trim();
       final pNum = '${id['partNumber'] ?? ''}'.trim();
       if (pNum.isEmpty || pNum == 'अज्ञात') continue;
@@ -754,9 +802,14 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
 
       byVillage.putIfAbsent(villageLabel, () => {});
       byVillage[villageLabel]![pNum] = (byVillage[villageLabel]![pNum] ?? 0) + cnt;
+      byVillageSup.putIfAbsent(villageLabel, () => {'add': 0, 'del': 0});
+      byVillageSup[villageLabel]!['add'] = (byVillageSup[villageLabel]!['add'] ?? 0) + addCnt;
+      byVillageSup[villageLabel]!['del'] = (byVillageSup[villageLabel]!['del'] ?? 0) + delCnt;
 
-      byPart.putIfAbsent(pNum, () => {'count': 0, 'villages': <String>{}});
+      byPart.putIfAbsent(pNum, () => {'count': 0, 'add': 0, 'del': 0, 'villages': <String>{}});
       byPart[pNum]!['count'] = (byPart[pNum]!['count'] as int) + cnt;
+      byPart[pNum]!['add'] = (byPart[pNum]!['add'] as int) + addCnt;
+      byPart[pNum]!['del'] = (byPart[pNum]!['del'] as int) + delCnt;
       if (vName.isNotEmpty) (byPart[pNum]!['villages'] as Set<String>).add(vName);
     }
 
@@ -853,6 +906,8 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                   final sortedParts = partsMap.keys.toList()
                     ..sort((a, b) => (int.tryParse(a) ?? 99999).compareTo(int.tryParse(b) ?? 99999));
                   final totalVoters = partsMap.values.fold<int>(0, (s, c) => s + c);
+                  final vAdd = byVillageSup[vName]?['add'] ?? 0;
+                  final vDel = byVillageSup[vName]?['del'] ?? 0;
                   final isExpanded = expandedAssemblyVillage == vName;
 
                   return Container(
@@ -877,7 +932,12 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                                     children: [
                                       Text(vName, style: const TextStyle(color: Color(0xff0F172A), fontWeight: FontWeight.w700, fontSize: 15)),
                                       const SizedBox(height: 2),
-                                      Text('${sortedParts.length} भाग · $totalVoters मतदाता', style: const TextStyle(color: Color(0xff64748B), fontSize: 12)),
+                                      Text(
+                                        '${sortedParts.length} भाग · $totalVoters सक्रिय मतदाता'
+                                        '${vAdd > 0 ? ' · +$vAdd परिवर्धन' : ''}'
+                                        '${vDel > 0 ? ' · -$vDel विलोपन' : ''}',
+                                        style: const TextStyle(color: Color(0xff64748B), fontSize: 12),
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -927,6 +987,8 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                   final info = byPart[pNum]!;
                   final vils = (info['villages'] as Set<String>).join(', ');
                   final cnt = info['count'] as int;
+                  final pAdd = info['add'] as int? ?? 0;
+                  final pDel = info['del'] as int? ?? 0;
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     decoration: BoxDecoration(
@@ -947,6 +1009,12 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                         child: Text('भाग $pNum', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5, color: Color(0xff0F172A))),
                       ),
                       title: Text(vils.isNotEmpty ? vils : 'भाग $pNum', style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xff0F172A))),
+                      subtitle: (pAdd > 0 || pDel > 0)
+                          ? Text(
+                              '${pAdd > 0 ? '+$pAdd परिवर्धन' : ''}${pAdd > 0 && pDel > 0 ? ' · ' : ''}${pDel > 0 ? '-$pDel विलोपन' : ''}',
+                              style: const TextStyle(fontSize: 11, color: Color(0xff475569), fontWeight: FontWeight.w600),
+                            )
+                          : null,
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(color: const Color(0xffEFF6FF), borderRadius: BorderRadius.circular(20)),
@@ -1181,7 +1249,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                         const Icon(Icons.groups_rounded, color: Colors.white, size: 20),
                         const SizedBox(width: 10),
                         Text(
-                          'पूरी $selectedSamitiForGp (सभी ${activeSamitiMap.length} पंचायतें) के कुल मतदाता देखें',
+                          'पूरी $selectedSamitiForGp (${activeSamitiMap.length} पंचायतें${_liveSamitiVoters(selectedSamitiForGp) > 0 ? ' • ${_liveSamitiVoters(selectedSamitiForGp)} मतदाता' : ''}) देखें',
                           style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
@@ -1260,8 +1328,9 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                           final wardCount = gpInfo['wards'] as int? ?? villages.length;
                           final popCount = gpInfo['pop'] as int? ?? 0;
                           final gpParts = getGpParts(gpName);
+                          final liveVoters = _liveGpVoters(selectedSamitiForGp, gpName);
                           return Text(
-                            '${villages.length} गाँव • $wardCount वार्ड ${gpParts.isNotEmpty ? '• ${gpParts.length} भाग' : ''} ${popCount > 0 ? '• $popCount जनसंख्या' : ''}',
+                            '${liveVoters > 0 ? '$liveVoters मतदाता • ' : ''}${villages.length} गाँव • $wardCount वार्ड${gpParts.isNotEmpty ? ' • ${gpParts.length} भाग' : ''}${popCount > 0 ? ' • जन. $popCount' : ''}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontSize: 12, color: muted),
@@ -1425,6 +1494,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                                       children: villages.map((v) {
                                         final vName = v['name'] as String;
                                         final pop = v['pop'] as int? ?? 0;
+                                        final vLiveVoters = _liveVillageVoters(selectedSamitiForGp, vName);
 
                                         return SizedBox(
                                           width: colWidth,
@@ -1460,9 +1530,9 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                                                           color: navy,
                                                         ),
                                                       ),
-                                                      if (pop > 0)
+                                                      if (vLiveVoters > 0 || pop > 0)
                                                         Text(
-                                                          'जनसंख्या: $pop',
+                                                          '${vLiveVoters > 0 ? '$vLiveVoters मतदाता' : ''}${vLiveVoters > 0 && pop > 0 ? ' • ' : ''}${pop > 0 ? 'जन. $pop' : ''}',
                                                           style: const TextStyle(fontSize: 11, color: muted),
                                                         ),
                                                     ],
@@ -1634,7 +1704,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                         const Icon(Icons.groups_rounded, color: Colors.white, size: 22),
                         const SizedBox(width: 10),
                         Text(
-                          '👥 पूरी $selectedSamitiForWards समिति के सभी मतदाता देखें',
+                          '👥 पूरी $selectedSamitiForWards समिति${_liveSamitiVoters(selectedSamitiForWards) > 0 ? ' (${_liveSamitiVoters(selectedSamitiForWards)} मतदाता)' : ''} देखें',
                           style: const TextStyle(
                             fontWeight: FontWeight.w900,
                             fontSize: 14,
@@ -1717,7 +1787,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                           ),
                         ),
                         subtitle: Text(
-                          '${panchayats.length} ग्राम पंचायतें • $totalVillagesInWard राजस्व गाँव',
+                          '${_liveSamitiWardVoters(selectedSamitiForWards, wardKey) > 0 ? '${_liveSamitiWardVoters(selectedSamitiForWards, wardKey)} मतदाता • ' : ''}${panchayats.length} ग्राम पंचायतें • $totalVillagesInWard राजस्व गाँव',
                           style: const TextStyle(fontSize: 12, color: muted),
                         ),
                         children: [
@@ -1795,7 +1865,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                                             const SizedBox(width: 8),
                                             Expanded(
                                               child: Text(
-                                                'पंचायत: $gpName ${gpTotalWards > 0 ? "($gpTotalWards वार्ड)" : ""} ${gpPop > 0 ? "• जन: $gpPop" : ""}',
+                                                'पंचायत: $gpName${_liveGpVoters(selectedSamitiForWards, gpName) > 0 ? " • ${_liveGpVoters(selectedSamitiForWards, gpName)} मतदाता" : ""}${gpTotalWards > 0 ? " ($gpTotalWards वार्ड)" : ""}${gpPop > 0 ? " • जन: $gpPop" : ""}',
                                                 style: const TextStyle(
                                                   fontWeight: FontWeight.w800,
                                                   fontSize: 13,
@@ -1825,6 +1895,7 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                                             children: villages.map((v) {
                                               final vName = (v is Map ? v['name'] : v).toString();
                                               final vPop = v is Map ? (v['population'] as int? ?? 0) : 0;
+                                              final vLive = _liveVillageVoters(selectedSamitiForWards, vName);
                                               return InkWell(
                                                 onTap: () => _openVoters(
                                                   village: vName,
@@ -1846,7 +1917,9 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
                                                       const Icon(Icons.location_on_rounded, size: 12, color: orange),
                                                       const SizedBox(width: 4),
                                                       Text(
-                                                        vPop > 0 ? '$vName ($vPop)' : vName,
+                                                        vLive > 0
+                                                            ? '$vName ($vLive मतदाता)'
+                                                            : (vPop > 0 ? '$vName (जन. $vPop)' : vName),
                                                         style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: navy),
                                                       ),
                                                     ],

@@ -438,18 +438,41 @@ exports.removeUser = async (req, res, next) => {
 exports.hierarchyOptions = async (req, res, next) => {
   try {
     const Member = require('../models/Member');
-    const [gps, gpBreakdown, parts] = await Promise.all([
-      Member.distinct('gramPanchayat', { gramPanchayat: { $nin: ['', null] } }),
+    const [gps, gpBreakdown, parts, liveAgg] = await Promise.all([
+      Member.distinct('gramPanchayat', { gramPanchayat: { $nin: ['', null] }, isDeleted: { $ne: true } }),
       Member.aggregate([
-        { $match: { gramPanchayat: { $nin: ['', null] } } },
+        { $match: { gramPanchayat: { $nin: ['', null] }, isDeleted: { $ne: true } } },
         {
           $group: {
-            _id: { gp: '$gramPanchayat', ward: '$wardNumber', village: '$village', part: '$partNumber', tehsil: '$tehsil' },
+            _id: { gp: '$gramPanchayat', ward: '$wardNumber', village: '$village', part: '$partNumber', tehsil: { $ifNull: ['$panchayatSamiti', '$tehsil'] } },
             count: { $sum: 1 }
           }
         }
       ]),
-      Member.distinct('partNumber', { partNumber: { $nin: ['', null] } })
+      Member.distinct('partNumber', { partNumber: { $nin: ['', null] } }),
+      Member.aggregate([
+        {
+          $group: {
+            _id: {
+              samiti: { $ifNull: ['$panchayatSamiti', '$tehsil'] },
+              samitiWard: '$panchayatSamitiWard',
+              gp: '$gramPanchayat',
+              village: '$village',
+            },
+            active: { $sum: { $cond: [{ $eq: ['$isDeleted', true] }, 0, 1] } },
+            additions: {
+              $sum: {
+                $cond: [
+                  { $and: [{ $ne: ['$isDeleted', true] }, { $eq: ['$supplementType', 'addition'] }] },
+                  1,
+                  0
+                ]
+              }
+            },
+            deletions: { $sum: { $cond: [{ $eq: ['$isDeleted', true] }, 1, 0] } },
+          }
+        }
+      ])
     ]);
 
     const gpMap = {};
@@ -568,12 +591,56 @@ exports.hierarchyOptions = async (req, res, next) => {
       samitiWardsHierarchy = require('../config/official_samiti_ward_hierarchy.json');
     } catch (_) {}
 
+    const liveCounts = {
+      totalActive: 0,
+      totalAdditions: 0,
+      totalDeletions: 0,
+      bySamiti: {},
+      bySamitiWard: {},
+      byGp: {},
+      byVillage: {},
+    };
+    for (const row of liveAgg || []) {
+      const active = row.active || 0;
+      const additions = row.additions || 0;
+      const deletions = row.deletions || 0;
+      liveCounts.totalActive += active;
+      liveCounts.totalAdditions += additions;
+      liveCounts.totalDeletions += deletions;
+
+      const sKey = normGpKey(row._id?.samiti || '');
+      const swKey = String(row._id?.samitiWard || '').trim();
+      const gKey = normGpKey(row._id?.gp || '');
+      const vKey = normGpKey(row._id?.village || '');
+
+      if (sKey) liveCounts.bySamiti[sKey] = (liveCounts.bySamiti[sKey] || 0) + active;
+      if (sKey && swKey) {
+        const k = `${sKey}::${swKey}`;
+        liveCounts.bySamitiWard[k] = (liveCounts.bySamitiWard[k] || 0) + active;
+      }
+      if (gKey) {
+        liveCounts.byGp[gKey] = (liveCounts.byGp[gKey] || 0) + active;
+        if (sKey) {
+          const sgKey = `${sKey}::${gKey}`;
+          liveCounts.byGp[sgKey] = (liveCounts.byGp[sgKey] || 0) + active;
+        }
+      }
+      if (vKey) {
+        liveCounts.byVillage[vKey] = (liveCounts.byVillage[vKey] || 0) + active;
+        if (sKey) {
+          const svKey = `${sKey}::${vKey}`;
+          liveCounts.byVillage[svKey] = (liveCounts.byVillage[svKey] || 0) + active;
+        }
+      }
+    }
+
     res.json({
       samiti: 'रायपुर (सहाड़ा विधानसभा)',
       samitis: ['रायपुर', 'सहाड़ा', 'सुवाणा'],
       panchayats: finalPanchayats,
       parts: sortedParts,
-      samitiWards: samitiWardsHierarchy
+      samitiWards: samitiWardsHierarchy,
+      liveCounts
     });
   } catch (error) {
     next(error);
