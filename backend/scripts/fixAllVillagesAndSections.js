@@ -9,6 +9,12 @@
 const mongoose = require('mongoose');
 const { getMasterLocationForBooth } = require('../src/config/boothToVillageMaster');
 const officialHierarchy = require('../src/config/official_samiti_ward_hierarchy.json');
+let page1Master = {};
+try {
+  page1Master = require('../src/config/pdfPage1Master315.json');
+} catch (_) {
+  page1Master = {};
+}
 
 function normKey(s) {
   return String(s || '')
@@ -89,10 +95,14 @@ async function main() {
 
   for (let p = 1; p <= 315; p++) {
     const loc = getMasterLocationForBooth(p);
-    if (!loc || !loc.village) continue;
+    const p1 = page1Master[String(p)] || {};
+    const p1Village = String(p1.village || '').trim();
+    // Prefer exact Page-1 PDF village if valid Hindi (at least 2 Devanagari chars), else master booth village
+    const baseVillage = (p1Village && devanagariCount(p1Village) >= 2) ? p1Village : (loc?.village || '');
+    if (!baseVillage) continue;
 
     const partStr = String(p);
-    const gpKey = normKey(loc.gramPanchayat || '');
+    const gpKey = normKey(loc?.gramPanchayat || '');
     const validGpVillages = gpVillagesMap.get(gpKey) || new Map();
 
     // Find all distinct village strings currently stored in this part
@@ -103,9 +113,9 @@ async function main() {
       const nk = normKey(trimmed);
 
       // If this voter's village is already another valid village in the SAME Gram Panchayat (multi-village booth),
-      // keep it cleanly canonicalized to the Excel spelling; otherwise normalize to this part's master village!
-      let targetVillage = loc.village;
-      if (nk && validGpVillages.has(nk)) {
+      // keep it cleanly canonicalized to the Excel spelling; otherwise normalize to Page-1 / master village!
+      let targetVillage = baseVillage;
+      if (nk && validGpVillages.has(nk) && nk !== normKey(baseVillage)) {
         targetVillage = validGpVillages.get(nk);
       }
 
@@ -154,21 +164,29 @@ async function main() {
   let sectionRecordsUpdated = 0;
 
   for (const grp of byPartSection.values()) {
-    // Majority vote among cleaned valid section names (preferring clean, high-count Devanagari names)
-    const votes = new Map();
-    for (const e of grp.rawEntries) {
-      if (!e.cleaned) continue;
-      votes.set(e.cleaned, (votes.get(e.cleaned) || 0) + e.count);
-    }
+    // Priority 1: Exact Official Page-1 PDF Anubhag Name (from pdfPage1Master315.json)
+    const p1SecMap = (page1Master[String(grp.partNumber)] || {}).sectionMap || {};
+    const p1ExactSec = cleanAnubhagName(p1SecMap[String(grp.sectionNumber)] || '');
 
-    let bestName = '';
-    if (votes.size > 0) {
-      const sorted = [...votes.entries()].sort((a, b) => b[1] - a[1]);
-      bestName = sorted[0][0];
-    } else {
-      // Fallback: "मुख्य ग्राम, <CanonicalVillage>"
-      const loc = getMasterLocationForBooth(grp.partNumber);
-      bestName = loc?.village ? `मुख्य ग्राम, ${loc.village}` : '';
+    let bestName = p1ExactSec;
+
+    // Priority 2: Majority vote among cleaned valid section names in DB
+    if (!bestName) {
+      const votes = new Map();
+      for (const e of grp.rawEntries) {
+        if (!e.cleaned) continue;
+        votes.set(e.cleaned, (votes.get(e.cleaned) || 0) + e.count);
+      }
+      if (votes.size > 0) {
+        const sorted = [...votes.entries()].sort((a, b) => b[1] - a[1]);
+        bestName = sorted[0][0];
+      } else {
+        // Priority 3: Fallback "मुख्य ग्राम, <CanonicalVillage>"
+        const loc = getMasterLocationForBooth(grp.partNumber);
+        const p1V = String((page1Master[String(grp.partNumber)] || {}).village || '').trim();
+        const vLabel = (p1V && devanagariCount(p1V) >= 2) ? p1V : (loc?.village || '');
+        bestName = vLabel ? `मुख्य ग्राम, ${vLabel}` : '';
+      }
     }
 
     if (!bestName) continue;
