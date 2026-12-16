@@ -7,6 +7,12 @@
  */
 const mongoose = require('mongoose');
 const { getMasterLocationForBooth } = require('../src/config/boothToVillageMaster');
+let pdfTruth = {};
+try {
+  pdfTruth = require('../src/config/pdfGroundTruth315.json');
+} catch (_) {
+  pdfTruth = {};
+}
 
 const PRESERVE_FIELDS = [
   'mobile',
@@ -222,14 +228,29 @@ async function main() {
   const missingParts = [];
   const lowParts = [];
   const highParts = [];
+  const pdfMismatchLess = [];
+  const pdfMismatchMore = [];
+  const pdfParivardhanMissing = [];
+  const pdfVilopanMissing = [];
   let partsWithParivardhan = 0;
   let partsWithVilopan = 0;
+  let exactPdfMatchCount = 0;
+  let totalPdfExpectedActive = 0;
+  let totalPdfExpectedAdd = 0;
+  let totalPdfExpectedDel = 0;
+  let comparedPartsCount = 0;
 
   for (let p = 1; p <= 315; p++) {
-    const st = statsByPart.get(p);
+    const st = statsByPart.get(p) || { total: 0, active: 0, additions: 0, deletions: 0 };
     const loc = getMasterLocationForBooth(p);
-    if (!st || st.active === 0) {
-      missingParts.push(`${p} (${loc?.village || ''}/${loc?.panchayatSamiti || ''})`);
+    const gt = pdfTruth[String(p)];
+    const hasGt = gt && gt.final && gt.final.total > 0 && (
+      gt.verified || ((gt.mother?.total || 0) + (gt.additions?.total || 0) - (gt.deletions?.total || 0) === gt.final.total)
+    );
+
+    if (st.active === 0) {
+      const exp = hasGt ? ` | PDF=${gt.final.total}` : '';
+      missingParts.push(`${p} (${loc?.village || ''}/${loc?.panchayatSamiti || ''}${exp})`);
     } else {
       if (st.additions > 0) partsWithParivardhan++;
       if (st.deletions > 0) partsWithVilopan++;
@@ -240,16 +261,66 @@ async function main() {
         highParts.push(`Part ${p}: ${st.active} active (${loc?.village || ''})`);
       }
     }
+
+    if (hasGt) {
+      comparedPartsCount++;
+      const expActive = gt.final.total;
+      const expAdd = gt.additions?.total || 0;
+      const expDel = gt.deletions?.total || 0;
+      totalPdfExpectedActive += expActive;
+      totalPdfExpectedAdd += expAdd;
+      totalPdfExpectedDel += expDel;
+
+      const diff = st.active - expActive;
+      if (diff === 0) {
+        exactPdfMatchCount++;
+      } else if (diff < 0) {
+        pdfMismatchLess.push({ part: p, village: loc?.village || '', db: st.active, pdf: expActive, diff });
+      } else {
+        pdfMismatchMore.push({ part: p, village: loc?.village || '', db: st.active, pdf: expActive, diff });
+      }
+      if (expAdd > 0 && st.additions < expAdd) {
+        pdfParivardhanMissing.push({ part: p, dbAdd: st.additions, pdfAdd: expAdd });
+      }
+      if (expDel > 0 && st.deletions < expDel) {
+        pdfVilopanMissing.push({ part: p, dbDel: st.deletions, pdfDel: expDel });
+      }
+    }
   }
 
-  console.log(`GRAND TOTALS -> Active: ${grandActive} | Parivardhan (+): ${grandAdd} | Vilopan (-): ${grandDel} | All Docs: ${grandTotal}`);
-  console.log(`Parts with data: ${315 - missingParts.length} / 315 | Parts with Parivardhan: ${partsWithParivardhan} | Parts with Vilopan: ${partsWithVilopan}`);
+  console.log(`GRAND TOTALS (DB)  -> Active: ${grandActive} | Parivardhan (+): ${grandAdd} | Vilopan (-): ${grandDel} | All Docs: ${grandTotal}`);
+  console.log(`GRAND TOTALS (PDF, ${comparedPartsCount}/315 verified) -> Active: ${totalPdfExpectedActive} | Parivardhan (+): ${totalPdfExpectedAdd} | Vilopan (-): ${totalPdfExpectedDel}`);
+  console.log(`Parts with data: ${315 - missingParts.length} / 315 | Exact PDF==DB match: ${exactPdfMatchCount} / ${comparedPartsCount}`);
+  console.log(`Parts with Parivardhan in DB: ${partsWithParivardhan} | Parts with Vilopan in DB: ${partsWithVilopan}`);
   console.log(`Missing Parts (0 active): ${missingParts.length}`);
   if (missingParts.length) console.log('  ->', missingParts.join(', '));
   console.log(`Low-count Parts (< 150 active): ${lowParts.length}`);
   if (lowParts.length) console.log('  ->', lowParts.join(', '));
   console.log(`High-count Parts (> 1600 active): ${highParts.length}`);
   if (highParts.length) console.log('  ->', highParts.join(', '));
+
+  console.log(`\n=== 5. PDF vs DATABASE COMPARISON (${comparedPartsCount} VERIFIED PARTS) ===`);
+  pdfMismatchLess.sort((a, b) => a.diff - b.diff);
+  pdfMismatchMore.sort((a, b) => b.diff - a.diff);
+  console.log(`Parts where DB has FEWER voters than PDF: ${pdfMismatchLess.length}`);
+  for (const m of pdfMismatchLess.slice(0, 40)) {
+    console.log(`  Part ${String(m.part).padStart(3)} (${m.village}): DB=${m.db} vs PDF=${m.pdf} (${m.diff})`);
+  }
+  if (pdfMismatchLess.length > 40) console.log(`  ... and ${pdfMismatchLess.length - 40} more parts with fewer voters.`);
+
+  console.log(`Parts where DB has MORE voters than PDF (possible extra/uncleaned): ${pdfMismatchMore.length}`);
+  for (const m of pdfMismatchMore.slice(0, 40)) {
+    console.log(`  Part ${String(m.part).padStart(3)} (${m.village}): DB=${m.db} vs PDF=${m.pdf} (+${m.diff})`);
+  }
+  if (pdfMismatchMore.length > 40) console.log(`  ... and ${pdfMismatchMore.length - 40} more parts with extra voters.`);
+
+  console.log(`Parts missing Parivardhan (DB < PDF): ${pdfParivardhanMissing.length} | Missing Vilopan (DB < PDF): ${pdfVilopanMissing.length}`);
+  if (pdfParivardhanMissing.length) {
+    console.log('  Top missing Parivardhan parts:', pdfParivardhanMissing.slice(0, 25).map((x) => `P${x.part}(${x.dbAdd}/${x.pdfAdd})`).join(', '));
+  }
+  if (pdfVilopanMissing.length) {
+    console.log('  Top missing Vilopan parts:', pdfVilopanMissing.slice(0, 25).map((x) => `P${x.part}(${x.dbDel}/${x.pdfDel})`).join(', '));
+  }
 
   const samitiSummary = await col.aggregate([
     {

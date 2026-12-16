@@ -1,0 +1,10882 @@
+{
+  "1": {
+    "part": 1,
+    "pages": 30,
+    "mother": {
+      "male": 347,
+      "female": 326,
+      "third": 0,
+      "total": 673
+    },
+    "additions": {
+      "male": 3,
+      "female": 6,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 350,
+      "female": 332,
+      "third": 0,
+      "total": 682
+    },
+    "verified": true
+  },
+  "2": {
+    "part": 2,
+    "pages": 28,
+    "mother": {
+      "male": 326,
+      "female": 323,
+      "third": 0,
+      "total": 649
+    },
+    "additions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 326,
+      "female": 324,
+      "third": 0,
+      "total": 650
+    },
+    "verified": true
+  },
+  "3": {
+    "part": 3,
+    "pages": 41,
+    "mother": {
+      "male": 521,
+      "female": 503,
+      "third": 0,
+      "total": 1024
+    },
+    "additions": {
+      "male": 8,
+      "female": 11,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 528,
+      "female": 513,
+      "third": 0,
+      "total": 1041
+    },
+    "verified": true
+  },
+  "4": {
+    "part": 4,
+    "pages": 45,
+    "mother": {
+      "male": 584,
+      "female": 537,
+      "third": 0,
+      "total": 1121
+    },
+    "additions": {
+      "male": 6,
+      "female": 7,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 3,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 590,
+      "female": 541,
+      "third": 0,
+      "total": 1131
+    },
+    "verified": true
+  },
+  "5": {
+    "part": 5,
+    "pages": 31,
+    "mother": {
+      "male": 332,
+      "female": 285,
+      "third": 0,
+      "total": 617
+    },
+    "additions": {
+      "male": 55,
+      "female": 54,
+      "third": 0,
+      "total": 109
+    },
+    "deletions": {
+      "male": 9,
+      "female": 9,
+      "third": 0,
+      "total": 18
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 378,
+      "female": 330,
+      "third": 0,
+      "total": 708
+    },
+    "verified": true
+  },
+  "6": {
+    "part": 6,
+    "pages": 24,
+    "mother": {
+      "male": 282,
+      "female": 259,
+      "third": 0,
+      "total": 541
+    },
+    "additions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 31,
+      "female": 30,
+      "third": 0,
+      "total": 61
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 253,
+      "female": 231,
+      "third": 0,
+      "total": 484
+    },
+    "verified": true
+  },
+  "7": {
+    "part": 7,
+    "pages": 40,
+    "mother": {
+      "male": 471,
+      "female": 421,
+      "third": 0,
+      "total": 892
+    },
+    "additions": {
+      "male": 2,
+      "female": 8,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 472,
+      "female": 427,
+      "third": 0,
+      "total": 899
+    },
+    "verified": true
+  },
+  "8": {
+    "part": 8,
+    "pages": 36,
+    "mother": {
+      "male": 427,
+      "female": 441,
+      "third": 0,
+      "total": 868
+    },
+    "additions": {
+      "male": 3,
+      "female": 8,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 429,
+      "female": 449,
+      "third": 0,
+      "total": 878
+    },
+    "verified": true
+  },
+  "9": {
+    "part": 9,
+    "pages": 21,
+    "mother": {
+      "male": 258,
+      "female": 240,
+      "third": 0,
+      "total": 498
+    },
+    "additions": {
+      "male": 6,
+      "female": 10,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 264,
+      "female": 249,
+      "third": 0,
+      "total": 513
+    },
+    "verified": true
+  },
+  "10": {
+    "part": 10,
+    "pages": 22,
+    "mother": {
+      "male": 223,
+      "female": 203,
+      "third": 0,
+      "total": 426
+    },
+    "additions": {
+      "male": 9,
+      "female": 1,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 232,
+      "female": 204,
+      "third": 0,
+      "total": 436
+    },
+    "verified": true
+  },
+  "11": {
+    "part": 11,
+    "pages": 39,
+    "mother": {
+      "male": 508,
+      "female": 461,
+      "third": 0,
+      "total": 969
+    },
+    "additions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 509,
+      "female": 462,
+      "third": 0,
+      "total": 971
+    },
+    "verified": true
+  },
+  "12": {
+    "part": 12,
+    "pages": 42,
+    "mother": {
+      "male": 484,
+      "female": 481,
+      "third": 0,
+      "total": 965
+    },
+    "additions": {
+      "male": 2,
+      "female": 7,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 486,
+      "female": 488,
+      "third": 0,
+      "total": 974
+    },
+    "verified": true
+  },
+  "13": {
+    "part": 13,
+    "pages": 25,
+    "mother": {
+      "male": 280,
+      "female": 251,
+      "third": 0,
+      "total": 531
+    },
+    "additions": {
+      "male": 10,
+      "female": 12,
+      "third": 0,
+      "total": 22
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 288,
+      "female": 263,
+      "third": 0,
+      "total": 551
+    },
+    "verified": true
+  },
+  "14": {
+    "part": 14,
+    "pages": 33,
+    "mother": {
+      "male": 345,
+      "female": 361,
+      "third": 0,
+      "total": 706
+    },
+    "additions": {
+      "male": 9,
+      "female": 4,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 354,
+      "female": 364,
+      "third": 0,
+      "total": 718
+    },
+    "verified": true
+  },
+  "15": {
+    "part": 15,
+    "pages": 35,
+    "mother": {
+      "male": 376,
+      "female": 363,
+      "third": 0,
+      "total": 739
+    },
+    "additions": {
+      "male": 10,
+      "female": 3,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 386,
+      "female": 366,
+      "third": 0,
+      "total": 752
+    },
+    "verified": true
+  },
+  "16": {
+    "part": 16,
+    "pages": 28,
+    "mother": {
+      "male": 327,
+      "female": 300,
+      "third": 0,
+      "total": 627
+    },
+    "additions": {
+      "male": 5,
+      "female": 5,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 331,
+      "female": 304,
+      "third": 0,
+      "total": 635
+    },
+    "verified": true
+  },
+  "17": {
+    "part": 17,
+    "pages": 26,
+    "mother": {
+      "male": 335,
+      "female": 290,
+      "third": 0,
+      "total": 625
+    },
+    "additions": {
+      "male": 8,
+      "female": 6,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 343,
+      "female": 296,
+      "third": 0,
+      "total": 639
+    },
+    "verified": true
+  },
+  "18": {
+    "part": 18,
+    "pages": 49,
+    "mother": {
+      "male": 564,
+      "female": 549,
+      "third": 0,
+      "total": 1113
+    },
+    "additions": {
+      "male": 12,
+      "female": 4,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 575,
+      "female": 552,
+      "third": 0,
+      "total": 1127
+    },
+    "verified": true
+  },
+  "19": {
+    "part": 19,
+    "pages": 49,
+    "mother": {
+      "male": 562,
+      "female": 524,
+      "third": 0,
+      "total": 1086
+    },
+    "additions": {
+      "male": 8,
+      "female": 11,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 3,
+      "female": 2,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 567,
+      "female": 533,
+      "third": 0,
+      "total": 1100
+    },
+    "verified": true
+  },
+  "20": {
+    "part": 20,
+    "pages": 45,
+    "mother": {
+      "male": 568,
+      "female": 524,
+      "third": 0,
+      "total": 1092
+    },
+    "additions": {
+      "male": 10,
+      "female": 18,
+      "third": 0,
+      "total": 28
+    },
+    "deletions": {
+      "male": 4,
+      "female": 2,
+      "third": 0,
+      "total": 6
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 574,
+      "female": 540,
+      "third": 0,
+      "total": 1114
+    },
+    "verified": true
+  },
+  "21": {
+    "part": 21,
+    "pages": 48,
+    "mother": {
+      "male": 556,
+      "female": 548,
+      "third": 0,
+      "total": 1104
+    },
+    "additions": {
+      "male": 10,
+      "female": 4,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 566,
+      "female": 552,
+      "third": 0,
+      "total": 1118
+    },
+    "verified": true
+  },
+  "22": {
+    "part": 22,
+    "pages": 46,
+    "mother": {
+      "male": 566,
+      "female": 518,
+      "third": 0,
+      "total": 1084
+    },
+    "additions": {
+      "male": 11,
+      "female": 21,
+      "third": 0,
+      "total": 32
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 577,
+      "female": 537,
+      "third": 0,
+      "total": 1114
+    },
+    "verified": true
+  },
+  "23": {
+    "part": 23,
+    "pages": 21,
+    "mother": {
+      "male": 234,
+      "female": 231,
+      "third": 0,
+      "total": 465
+    },
+    "additions": {
+      "male": 2,
+      "female": 5,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 236,
+      "female": 236,
+      "third": 0,
+      "total": 472
+    },
+    "verified": true
+  },
+  "24": {
+    "part": 24,
+    "pages": 40,
+    "mother": {
+      "male": 464,
+      "female": 420,
+      "third": 0,
+      "total": 884
+    },
+    "additions": {
+      "male": 8,
+      "female": 10,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 472,
+      "female": 430,
+      "third": 0,
+      "total": 902
+    },
+    "verified": true
+  },
+  "25": {
+    "part": 25,
+    "pages": 43,
+    "mother": {
+      "male": 520,
+      "female": 492,
+      "third": 0,
+      "total": 1012
+    },
+    "additions": {
+      "male": 5,
+      "female": 3,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 525,
+      "female": 495,
+      "third": 0,
+      "total": 1020
+    },
+    "verified": true
+  },
+  "26": {
+    "part": 26,
+    "pages": 47,
+    "error": "v_lines=0",
+    "verified": false
+  },
+  "27": {
+    "part": 27,
+    "pages": 37,
+    "mother": {
+      "male": 402,
+      "female": 392,
+      "third": 0,
+      "total": 794
+    },
+    "additions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 403,
+      "female": 395,
+      "third": 0,
+      "total": 798
+    },
+    "verified": true
+  },
+  "28": {
+    "part": 28,
+    "pages": 41,
+    "mother": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "additions": {
+      "male": 4,
+      "female": 1,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 4,
+      "female": 1,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 541,
+      "female": 494,
+      "third": 0,
+      "total": 1035
+    },
+    "final": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "verified": true
+  },
+  "29": {
+    "part": 29,
+    "pages": 28,
+    "mother": {
+      "male": 356,
+      "female": 342,
+      "third": 0,
+      "total": 698
+    },
+    "additions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 358,
+      "female": 344,
+      "third": 0,
+      "total": 702
+    },
+    "verified": true
+  },
+  "30": {
+    "part": 30,
+    "pages": 37,
+    "mother": {
+      "male": 422,
+      "female": 408,
+      "third": 0,
+      "total": 830
+    },
+    "additions": {
+      "male": 12,
+      "female": 14,
+      "third": 0,
+      "total": 26
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 434,
+      "female": 421,
+      "third": 0,
+      "total": 855
+    },
+    "verified": true
+  },
+  "31": {
+    "part": 31,
+    "pages": 37,
+    "mother": {
+      "male": 442,
+      "female": 431,
+      "third": 0,
+      "total": 873
+    },
+    "additions": {
+      "male": 9,
+      "female": 5,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 451,
+      "female": 436,
+      "third": 0,
+      "total": 887
+    },
+    "verified": true
+  },
+  "32": {
+    "part": 32,
+    "pages": 38,
+    "mother": {
+      "male": 386,
+      "female": 393,
+      "third": 0,
+      "total": 779
+    },
+    "additions": {
+      "male": 5,
+      "female": 7,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 391,
+      "female": 399,
+      "third": 0,
+      "total": 790
+    },
+    "verified": true
+  },
+  "33": {
+    "part": 33,
+    "pages": 27,
+    "mother": {
+      "male": 318,
+      "female": 325,
+      "third": 0,
+      "total": 643
+    },
+    "additions": {
+      "male": 5,
+      "female": 5,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 323,
+      "female": 330,
+      "third": 0,
+      "total": 653
+    },
+    "verified": true
+  },
+  "34": {
+    "part": 34,
+    "pages": 28,
+    "mother": {
+      "male": 323,
+      "female": 312,
+      "third": 0,
+      "total": 635
+    },
+    "additions": {
+      "male": 4,
+      "female": 7,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 327,
+      "female": 317,
+      "third": 0,
+      "total": 644
+    },
+    "verified": true
+  },
+  "35": {
+    "part": 35,
+    "pages": 25,
+    "mother": {
+      "male": 297,
+      "female": 297,
+      "third": 0,
+      "total": 594
+    },
+    "additions": {
+      "male": 4,
+      "female": 6,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 301,
+      "female": 303,
+      "third": 0,
+      "total": 604
+    },
+    "verified": true
+  },
+  "36": {
+    "part": 36,
+    "pages": 25,
+    "mother": {
+      "male": 276,
+      "female": 303,
+      "third": 0,
+      "total": 579
+    },
+    "additions": {
+      "male": 1,
+      "female": 4,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 277,
+      "female": 307,
+      "third": 0,
+      "total": 584
+    },
+    "verified": true
+  },
+  "37": {
+    "part": 37,
+    "pages": 37,
+    "mother": {
+      "male": 506,
+      "female": 476,
+      "third": 0,
+      "total": 982
+    },
+    "additions": {
+      "male": 11,
+      "female": 7,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 517,
+      "female": 482,
+      "third": 0,
+      "total": 999
+    },
+    "verified": true
+  },
+  "38": {
+    "part": 38,
+    "pages": 42,
+    "mother": {
+      "male": 521,
+      "female": 523,
+      "third": 0,
+      "total": 1044
+    },
+    "additions": {
+      "male": 7,
+      "female": 10,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 3,
+      "female": 2,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 525,
+      "female": 531,
+      "third": 0,
+      "total": 1056
+    },
+    "verified": true
+  },
+  "39": {
+    "part": 39,
+    "pages": 39,
+    "mother": {
+      "male": 537,
+      "female": 481,
+      "third": 0,
+      "total": 1018
+    },
+    "additions": {
+      "male": 11,
+      "female": 12,
+      "third": 0,
+      "total": 23
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 548,
+      "female": 493,
+      "third": 0,
+      "total": 1041
+    },
+    "verified": true
+  },
+  "40": {
+    "part": 40,
+    "pages": 43,
+    "mother": {
+      "male": 533,
+      "female": 470,
+      "third": 0,
+      "total": 1003
+    },
+    "additions": {
+      "male": 17,
+      "female": 22,
+      "third": 0,
+      "total": 39
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 550,
+      "female": 492,
+      "third": 0,
+      "total": 1042
+    },
+    "verified": true
+  },
+  "41": {
+    "part": 41,
+    "pages": 36,
+    "mother": {
+      "male": 402,
+      "female": 421,
+      "third": 0,
+      "total": 823
+    },
+    "additions": {
+      "male": 8,
+      "female": 5,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 410,
+      "female": 426,
+      "third": 0,
+      "total": 836
+    },
+    "verified": true
+  },
+  "42": {
+    "part": 42,
+    "pages": 34,
+    "mother": {
+      "male": 419,
+      "female": 411,
+      "third": 0,
+      "total": 830
+    },
+    "additions": {
+      "male": 7,
+      "female": 3,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 426,
+      "female": 414,
+      "third": 0,
+      "total": 840
+    },
+    "verified": true
+  },
+  "43": {
+    "part": 43,
+    "pages": 32,
+    "mother": {
+      "male": 353,
+      "female": 320,
+      "third": 0,
+      "total": 673
+    },
+    "additions": {
+      "male": 4,
+      "female": 8,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 357,
+      "female": 326,
+      "third": 0,
+      "total": 683
+    },
+    "verified": true
+  },
+  "44": {
+    "part": 44,
+    "pages": 43,
+    "mother": {
+      "male": 491,
+      "female": 472,
+      "third": 0,
+      "total": 963
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 497,
+      "female": 475,
+      "third": 0,
+      "total": 972
+    },
+    "verified": true
+  },
+  "45": {
+    "part": 45,
+    "pages": 42,
+    "mother": {
+      "male": 495,
+      "female": 510,
+      "third": 0,
+      "total": 1005
+    },
+    "additions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 497,
+      "female": 512,
+      "third": 0,
+      "total": 1009
+    },
+    "verified": true
+  },
+  "46": {
+    "part": 46,
+    "pages": 34,
+    "mother": {
+      "male": 437,
+      "female": 436,
+      "third": 0,
+      "total": 873
+    },
+    "additions": {
+      "male": 5,
+      "female": 8,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 442,
+      "female": 444,
+      "third": 0,
+      "total": 886
+    },
+    "verified": true
+  },
+  "47": {
+    "part": 47,
+    "pages": 36,
+    "mother": {
+      "male": 449,
+      "female": 449,
+      "third": 0,
+      "total": 898
+    },
+    "additions": {
+      "male": 4,
+      "female": 5,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 451,
+      "female": 453,
+      "third": 0,
+      "total": 904
+    },
+    "verified": true
+  },
+  "48": {
+    "part": 48,
+    "pages": 40,
+    "mother": {
+      "male": 526,
+      "female": 496,
+      "third": 0,
+      "total": 1022
+    },
+    "additions": {
+      "male": 3,
+      "female": 4,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 529,
+      "female": 500,
+      "third": 0,
+      "total": 1029
+    },
+    "verified": true
+  },
+  "49": {
+    "part": 49,
+    "pages": 37,
+    "mother": {
+      "male": 481,
+      "female": 422,
+      "third": 0,
+      "total": 903
+    },
+    "additions": {
+      "male": 28,
+      "female": 32,
+      "third": 0,
+      "total": 60
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 509,
+      "female": 454,
+      "third": 0,
+      "total": 963
+    },
+    "verified": true
+  },
+  "50": {
+    "part": 50,
+    "pages": 42,
+    "mother": {
+      "male": 537,
+      "female": 484,
+      "third": 0,
+      "total": 1021
+    },
+    "additions": {
+      "male": 14,
+      "female": 10,
+      "third": 0,
+      "total": 24
+    },
+    "deletions": {
+      "male": 3,
+      "female": 1,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 548,
+      "female": 493,
+      "third": 0,
+      "total": 1041
+    },
+    "verified": true
+  },
+  "51": {
+    "part": 51,
+    "pages": 38,
+    "mother": {
+      "male": 474,
+      "female": 468,
+      "third": 0,
+      "total": 942
+    },
+    "additions": {
+      "male": 12,
+      "female": 15,
+      "third": 0,
+      "total": 27
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 485,
+      "female": 483,
+      "third": 0,
+      "total": 968
+    },
+    "verified": true
+  },
+  "52": {
+    "part": 52,
+    "pages": 34,
+    "mother": {
+      "male": 384,
+      "female": 406,
+      "third": 0,
+      "total": 790
+    },
+    "additions": {
+      "male": 5,
+      "female": 6,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 389,
+      "female": 411,
+      "third": 0,
+      "total": 800
+    },
+    "verified": true
+  },
+  "53": {
+    "part": 53,
+    "pages": 27,
+    "mother": {
+      "male": 332,
+      "female": 306,
+      "third": 0,
+      "total": 638
+    },
+    "additions": {
+      "male": 7,
+      "female": 5,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 339,
+      "female": 311,
+      "third": 0,
+      "total": 650
+    },
+    "verified": true
+  },
+  "54": {
+    "part": 54,
+    "pages": 34,
+    "mother": {
+      "male": 416,
+      "female": 425,
+      "third": 0,
+      "total": 841
+    },
+    "additions": {
+      "male": 5,
+      "female": 8,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 421,
+      "female": 433,
+      "third": 0,
+      "total": 854
+    },
+    "verified": true
+  },
+  "55": {
+    "part": 55,
+    "pages": 29,
+    "mother": {
+      "male": 348,
+      "female": 358,
+      "third": 0,
+      "total": 706
+    },
+    "additions": {
+      "male": 2,
+      "female": 7,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 350,
+      "female": 365,
+      "third": 0,
+      "total": 715
+    },
+    "verified": true
+  },
+  "56": {
+    "part": 56,
+    "pages": 36,
+    "mother": {
+      "male": 433,
+      "female": 438,
+      "third": 0,
+      "total": 871
+    },
+    "additions": {
+      "male": 5,
+      "female": 2,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 438,
+      "female": 440,
+      "third": 0,
+      "total": 878
+    },
+    "verified": true
+  },
+  "57": {
+    "part": 57,
+    "pages": 27,
+    "mother": {
+      "male": 341,
+      "female": 346,
+      "third": 0,
+      "total": 687
+    },
+    "additions": {
+      "male": 6,
+      "female": 7,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 347,
+      "female": 351,
+      "third": 0,
+      "total": 698
+    },
+    "verified": true
+  },
+  "58": {
+    "part": 58,
+    "pages": 24,
+    "mother": {
+      "male": 304,
+      "female": 293,
+      "third": 0,
+      "total": 597
+    },
+    "additions": {
+      "male": 8,
+      "female": 0,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 311,
+      "female": 297,
+      "third": 0,
+      "total": 608
+    },
+    "verified": false
+  },
+  "59": {
+    "part": 59,
+    "pages": 35,
+    "mother": {
+      "male": 437,
+      "female": 421,
+      "third": 0,
+      "total": 858
+    },
+    "additions": {
+      "male": 10,
+      "female": 20,
+      "third": 0,
+      "total": 30
+    },
+    "deletions": {
+      "male": 10,
+      "female": 8,
+      "third": 0,
+      "total": 18
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 437,
+      "female": 433,
+      "third": 0,
+      "total": 870
+    },
+    "verified": true
+  },
+  "60": {
+    "part": 60,
+    "pages": 38,
+    "mother": {
+      "male": 495,
+      "female": 501,
+      "third": 0,
+      "total": 996
+    },
+    "additions": {
+      "male": 5,
+      "female": 15,
+      "third": 0,
+      "total": 20
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 500,
+      "female": 516,
+      "third": 0,
+      "total": 1016
+    },
+    "verified": true
+  },
+  "61": {
+    "part": 61,
+    "pages": 37,
+    "mother": {
+      "male": 468,
+      "female": 444,
+      "third": 0,
+      "total": 912
+    },
+    "additions": {
+      "male": 11,
+      "female": 12,
+      "third": 0,
+      "total": 23
+    },
+    "deletions": {
+      "male": 0,
+      "female": 3,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 479,
+      "female": 453,
+      "third": 0,
+      "total": 932
+    },
+    "verified": true
+  },
+  "62": {
+    "part": 62,
+    "pages": 31,
+    "mother": {
+      "male": 379,
+      "female": 366,
+      "third": 0,
+      "total": 745
+    },
+    "additions": {
+      "male": 10,
+      "female": 15,
+      "third": 0,
+      "total": 25
+    },
+    "deletions": {
+      "male": 5,
+      "female": 5,
+      "third": 0,
+      "total": 10
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 384,
+      "female": 376,
+      "third": 0,
+      "total": 760
+    },
+    "verified": true
+  },
+  "63": {
+    "part": 63,
+    "pages": 30,
+    "mother": {
+      "male": 349,
+      "female": 349,
+      "third": 0,
+      "total": 698
+    },
+    "additions": {
+      "male": 5,
+      "female": 9,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 352,
+      "female": 357,
+      "third": 0,
+      "total": 709
+    },
+    "verified": true
+  },
+  "64": {
+    "part": 64,
+    "pages": 35,
+    "mother": {
+      "male": 444,
+      "female": 417,
+      "third": 0,
+      "total": 861
+    },
+    "additions": {
+      "male": 3,
+      "female": 6,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 447,
+      "female": 423,
+      "third": 0,
+      "total": 870
+    },
+    "verified": true
+  },
+  "65": {
+    "part": 65,
+    "pages": 36,
+    "mother": {
+      "male": 427,
+      "female": 408,
+      "third": 0,
+      "total": 835
+    },
+    "additions": {
+      "male": 7,
+      "female": 13,
+      "third": 0,
+      "total": 20
+    },
+    "deletions": {
+      "male": 3,
+      "female": 0,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 431,
+      "female": 421,
+      "third": 0,
+      "total": 852
+    },
+    "verified": true
+  },
+  "66": {
+    "part": 66,
+    "pages": 30,
+    "mother": {
+      "male": 323,
+      "female": 319,
+      "third": 0,
+      "total": 642
+    },
+    "additions": {
+      "male": 5,
+      "female": 1,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 328,
+      "female": 320,
+      "third": 0,
+      "total": 648
+    },
+    "verified": true
+  },
+  "67": {
+    "part": 67,
+    "pages": 35,
+    "mother": {
+      "male": 425,
+      "female": 423,
+      "third": 0,
+      "total": 848
+    },
+    "additions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 427,
+      "female": 424,
+      "third": 0,
+      "total": 851
+    },
+    "verified": true
+  },
+  "68": {
+    "part": 68,
+    "pages": 41,
+    "mother": {
+      "male": 516,
+      "female": 479,
+      "third": 0,
+      "total": 995
+    },
+    "additions": {
+      "male": 16,
+      "female": 8,
+      "third": 0,
+      "total": 24
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 532,
+      "female": 486,
+      "third": 0,
+      "total": 1018
+    },
+    "verified": true
+  },
+  "69": {
+    "part": 69,
+    "pages": 23,
+    "mother": {
+      "male": 2,
+      "female": 278,
+      "third": 9,
+      "total": 549
+    },
+    "additions": {
+      "male": 0,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 276,
+      "female": 279,
+      "third": 0,
+      "total": 555
+    },
+    "verified": false
+  },
+  "70": {
+    "part": 70,
+    "pages": 27,
+    "mother": {
+      "male": 318,
+      "female": 319,
+      "third": 0,
+      "total": 637
+    },
+    "additions": {
+      "male": 10,
+      "female": 15,
+      "third": 0,
+      "total": 25
+    },
+    "deletions": {
+      "male": 14,
+      "female": 18,
+      "third": 0,
+      "total": 32
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 314,
+      "female": 316,
+      "third": 0,
+      "total": 630
+    },
+    "verified": true
+  },
+  "71": {
+    "part": 71,
+    "pages": 26,
+    "mother": {
+      "male": 287,
+      "female": 291,
+      "third": 0,
+      "total": 578
+    },
+    "additions": {
+      "male": 16,
+      "female": 21,
+      "third": 0,
+      "total": 37
+    },
+    "deletions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 301,
+      "female": 310,
+      "third": 0,
+      "total": 611
+    },
+    "verified": true
+  },
+  "72": {
+    "part": 72,
+    "pages": 40,
+    "mother": {
+      "male": 504,
+      "female": 434,
+      "third": 0,
+      "total": 938
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 510,
+      "female": 437,
+      "third": 0,
+      "total": 947
+    },
+    "verified": true
+  },
+  "73": {
+    "part": 73,
+    "pages": 42,
+    "mother": {
+      "male": 525,
+      "female": 520,
+      "third": 0,
+      "total": 1045
+    },
+    "additions": {
+      "male": 4,
+      "female": 4,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 529,
+      "female": 524,
+      "third": 0,
+      "total": 1053
+    },
+    "verified": true
+  },
+  "74": {
+    "part": 74,
+    "pages": 22,
+    "mother": {
+      "male": 250,
+      "female": 261,
+      "third": 0,
+      "total": 511
+    },
+    "additions": {
+      "male": 7,
+      "female": 7,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 257,
+      "female": 268,
+      "third": 0,
+      "total": 525
+    },
+    "verified": true
+  },
+  "75": {
+    "part": 75,
+    "pages": 44,
+    "mother": {
+      "male": 562,
+      "female": 534,
+      "third": 0,
+      "total": 1096
+    },
+    "additions": {
+      "male": 6,
+      "female": 9,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 568,
+      "female": 543,
+      "third": 0,
+      "total": 1111
+    },
+    "verified": true
+  },
+  "76": {
+    "part": 76,
+    "pages": 39,
+    "mother": {
+      "male": 481,
+      "female": 464,
+      "third": 0,
+      "total": 945
+    },
+    "additions": {
+      "male": 5,
+      "female": 11,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 486,
+      "female": 475,
+      "third": 0,
+      "total": 961
+    },
+    "verified": true
+  },
+  "77": {
+    "part": 77,
+    "pages": 42,
+    "mother": {
+      "male": 487,
+      "female": 463,
+      "third": 0,
+      "total": 950
+    },
+    "additions": {
+      "male": 14,
+      "female": 22,
+      "third": 0,
+      "total": 36
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 501,
+      "female": 485,
+      "third": 0,
+      "total": 986
+    },
+    "verified": true
+  },
+  "78": {
+    "part": 78,
+    "pages": 41,
+    "mother": {
+      "male": 475,
+      "female": 472,
+      "third": 0,
+      "total": 947
+    },
+    "additions": {
+      "male": 20,
+      "female": 18,
+      "third": 0,
+      "total": 38
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 495,
+      "female": 489,
+      "third": 0,
+      "total": 984
+    },
+    "verified": true
+  },
+  "79": {
+    "part": 79,
+    "pages": 22,
+    "mother": {
+      "male": 267,
+      "female": 254,
+      "third": 0,
+      "total": 521
+    },
+    "additions": {
+      "male": 11,
+      "female": 6,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 278,
+      "female": 260,
+      "third": 0,
+      "total": 538
+    },
+    "verified": true
+  },
+  "80": {
+    "part": 80,
+    "pages": 41,
+    "mother": {
+      "male": 493,
+      "female": 476,
+      "third": 0,
+      "total": 969
+    },
+    "additions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 495,
+      "female": 478,
+      "third": 0,
+      "total": 973
+    },
+    "verified": true
+  },
+  "81": {
+    "part": 81,
+    "pages": 34,
+    "mother": {
+      "male": 394,
+      "female": 358,
+      "third": 0,
+      "total": 752
+    },
+    "additions": {
+      "male": 9,
+      "female": 10,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 403,
+      "female": 368,
+      "third": 0,
+      "total": 771
+    },
+    "verified": true
+  },
+  "82": {
+    "part": 82,
+    "pages": 37,
+    "mother": {
+      "male": 440,
+      "female": 420,
+      "third": 0,
+      "total": 860
+    },
+    "additions": {
+      "male": 6,
+      "female": 6,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 446,
+      "female": 426,
+      "third": 0,
+      "total": 872
+    },
+    "verified": true
+  },
+  "83": {
+    "part": 83,
+    "pages": 35,
+    "mother": {
+      "male": 430,
+      "female": 361,
+      "third": 0,
+      "total": 791
+    },
+    "additions": {
+      "male": 6,
+      "female": 8,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 436,
+      "female": 369,
+      "third": 0,
+      "total": 805
+    },
+    "verified": true
+  },
+  "84": {
+    "part": 84,
+    "pages": 41,
+    "mother": {
+      "male": 517,
+      "female": 478,
+      "third": 0,
+      "total": 995
+    },
+    "additions": {
+      "male": 5,
+      "female": 2,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 522,
+      "female": 479,
+      "third": 0,
+      "total": 1001
+    },
+    "verified": true
+  },
+  "85": {
+    "part": 85,
+    "pages": 23,
+    "mother": {
+      "male": 279,
+      "female": 271,
+      "third": 0,
+      "total": 550
+    },
+    "additions": {
+      "male": 8,
+      "female": 5,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 287,
+      "female": 276,
+      "third": 0,
+      "total": 563
+    },
+    "verified": true
+  },
+  "86": {
+    "part": 86,
+    "pages": 28,
+    "mother": {
+      "male": 271,
+      "female": 239,
+      "third": 0,
+      "total": 510
+    },
+    "additions": {
+      "male": 5,
+      "female": 10,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 274,
+      "female": 249,
+      "third": 0,
+      "total": 523
+    },
+    "verified": true
+  },
+  "87": {
+    "part": 87,
+    "pages": 28,
+    "mother": {
+      "male": 310,
+      "female": 281,
+      "third": 9,
+      "total": 91
+    },
+    "additions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 315,
+      "female": 289,
+      "third": 0,
+      "total": 604
+    },
+    "verified": false
+  },
+  "88": {
+    "part": 88,
+    "pages": 33,
+    "mother": {
+      "male": 379,
+      "female": 386,
+      "third": 0,
+      "total": 765
+    },
+    "additions": {
+      "male": 0,
+      "female": 12,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 384,
+      "female": 398,
+      "third": 0,
+      "total": 82
+    },
+    "verified": false
+  },
+  "89": {
+    "part": 89,
+    "pages": 29,
+    "mother": {
+      "male": 327,
+      "female": 328,
+      "third": 0,
+      "total": 655
+    },
+    "additions": {
+      "male": 9,
+      "female": 4,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 336,
+      "female": 332,
+      "third": 0,
+      "total": 668
+    },
+    "verified": true
+  },
+  "90": {
+    "part": 90,
+    "pages": 30,
+    "mother": {
+      "male": 328,
+      "female": 343,
+      "third": 0,
+      "total": 671
+    },
+    "additions": {
+      "male": 4,
+      "female": 3,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 332,
+      "female": 345,
+      "third": 0,
+      "total": 677
+    },
+    "verified": true
+  },
+  "91": {
+    "part": 91,
+    "pages": 19,
+    "mother": {
+      "male": 221,
+      "female": 201,
+      "third": 0,
+      "total": 422
+    },
+    "additions": {
+      "male": 7,
+      "female": 6,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 228,
+      "female": 207,
+      "third": 0,
+      "total": 435
+    },
+    "verified": true
+  },
+  "92": {
+    "part": 92,
+    "pages": 37,
+    "mother": {
+      "male": 460,
+      "female": 440,
+      "third": 0,
+      "total": 900
+    },
+    "additions": {
+      "male": 5,
+      "female": 6,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 465,
+      "female": 446,
+      "third": 0,
+      "total": 911
+    },
+    "verified": true
+  },
+  "93": {
+    "part": 93,
+    "pages": 38,
+    "mother": {
+      "male": 466,
+      "female": 474,
+      "third": 0,
+      "total": 940
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 472,
+      "female": 476,
+      "third": 0,
+      "total": 948
+    },
+    "verified": true
+  },
+  "94": {
+    "part": 94,
+    "pages": 39,
+    "mother": {
+      "male": 41,
+      "female": 489,
+      "third": 9,
+      "total": 940
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 4,
+      "female": 2,
+      "third": 0,
+      "total": 969
+    },
+    "verified": false
+  },
+  "95": {
+    "part": 95,
+    "pages": 25,
+    "mother": {
+      "male": 312,
+      "female": 289,
+      "third": 0,
+      "total": 601
+    },
+    "additions": {
+      "male": 8,
+      "female": 2,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 320,
+      "female": 291,
+      "third": 0,
+      "total": 611
+    },
+    "verified": true
+  },
+  "96": {
+    "part": 96,
+    "pages": 26,
+    "mother": {
+      "male": 286,
+      "female": 271,
+      "third": 0,
+      "total": 557
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 292,
+      "female": 272,
+      "third": 0,
+      "total": 564
+    },
+    "verified": true
+  },
+  "97": {
+    "part": 97,
+    "pages": 26,
+    "mother": {
+      "male": 263,
+      "female": 278,
+      "third": 0,
+      "total": 541
+    },
+    "additions": {
+      "male": 6,
+      "female": 2,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 269,
+      "female": 280,
+      "third": 0,
+      "total": 549
+    },
+    "verified": true
+  },
+  "98": {
+    "part": 98,
+    "pages": 25,
+    "mother": {
+      "male": 295,
+      "female": 308,
+      "third": 0,
+      "total": 603
+    },
+    "additions": {
+      "male": 4,
+      "female": 8,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 299,
+      "female": 316,
+      "third": 0,
+      "total": 615
+    },
+    "verified": true
+  },
+  "99": {
+    "part": 99,
+    "pages": 36,
+    "mother": {
+      "male": 412,
+      "female": 394,
+      "third": 0,
+      "total": 806
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 418,
+      "female": 397,
+      "third": 0,
+      "total": 815
+    },
+    "verified": true
+  },
+  "100": {
+    "part": 100,
+    "pages": 31,
+    "mother": {
+      "male": 345,
+      "female": 363,
+      "third": 0,
+      "total": 708
+    },
+    "additions": {
+      "male": 1,
+      "female": 6,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 346,
+      "female": 369,
+      "third": 0,
+      "total": 715
+    },
+    "verified": true
+  },
+  "101": {
+    "part": 101,
+    "pages": 36,
+    "mother": {
+      "male": 399,
+      "female": 47,
+      "third": 9,
+      "total": 816
+    },
+    "additions": {
+      "male": 6,
+      "female": 12,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 405,
+      "female": 429,
+      "third": 0,
+      "total": 834
+    },
+    "verified": false
+  },
+  "102": {
+    "part": 102,
+    "pages": 36,
+    "mother": {
+      "male": 408,
+      "female": 414,
+      "third": 0,
+      "total": 822
+    },
+    "additions": {
+      "male": 20,
+      "female": 34,
+      "third": 0,
+      "total": 54
+    },
+    "deletions": {
+      "male": 7,
+      "female": 7,
+      "third": 0,
+      "total": 14
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 421,
+      "female": 441,
+      "third": 0,
+      "total": 862
+    },
+    "verified": true
+  },
+  "103": {
+    "part": 103,
+    "pages": 34,
+    "mother": {
+      "male": 429,
+      "female": 422,
+      "third": 0,
+      "total": 851
+    },
+    "additions": {
+      "male": 11,
+      "female": 16,
+      "third": 0,
+      "total": 27
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 440,
+      "female": 438,
+      "third": 0,
+      "total": 878
+    },
+    "verified": true
+  },
+  "104": {
+    "part": 104,
+    "pages": 30,
+    "mother": {
+      "male": 321,
+      "female": 351,
+      "third": 0,
+      "total": 672
+    },
+    "additions": {
+      "male": 11,
+      "female": 7,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 2,
+      "female": 16,
+      "third": 0,
+      "total": 18
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 330,
+      "female": 342,
+      "third": 0,
+      "total": 672
+    },
+    "verified": true
+  },
+  "105": {
+    "part": 105,
+    "pages": 34,
+    "mother": {
+      "male": 384,
+      "female": 400,
+      "third": 0,
+      "total": 784
+    },
+    "additions": {
+      "male": 10,
+      "female": 5,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 393,
+      "female": 404,
+      "third": 0,
+      "total": 797
+    },
+    "verified": true
+  },
+  "106": {
+    "part": 106,
+    "pages": 29,
+    "mother": {
+      "male": 339,
+      "female": 345,
+      "third": 0,
+      "total": 684
+    },
+    "additions": {
+      "male": 8,
+      "female": 1,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 347,
+      "female": 345,
+      "third": 0,
+      "total": 692
+    },
+    "verified": true
+  },
+  "107": {
+    "part": 107,
+    "pages": 16,
+    "mother": {
+      "male": 176,
+      "female": 174,
+      "third": 0,
+      "total": 350
+    },
+    "additions": {
+      "male": 0,
+      "female": 3,
+      "third": 0,
+      "total": 0
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 176,
+      "female": 0,
+      "third": 0,
+      "total": 393
+    },
+    "verified": false
+  },
+  "108": {
+    "part": 108,
+    "pages": 25,
+    "mother": {
+      "male": 300,
+      "female": 305,
+      "third": 0,
+      "total": 605
+    },
+    "additions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 302,
+      "female": 306,
+      "third": 0,
+      "total": 608
+    },
+    "verified": true
+  },
+  "109": {
+    "part": 109,
+    "pages": 29,
+    "mother": {
+      "male": 343,
+      "female": 331,
+      "third": 0,
+      "total": 674
+    },
+    "additions": {
+      "male": 5,
+      "female": 4,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 348,
+      "female": 335,
+      "third": 0,
+      "total": 683
+    },
+    "verified": true
+  },
+  "110": {
+    "part": 110,
+    "pages": 28,
+    "mother": {
+      "male": 352,
+      "female": 322,
+      "third": 0,
+      "total": 674
+    },
+    "additions": {
+      "male": 4,
+      "female": 3,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 355,
+      "female": 325,
+      "third": 0,
+      "total": 680
+    },
+    "verified": true
+  },
+  "111": {
+    "part": 111,
+    "pages": 21,
+    "mother": {
+      "male": 242,
+      "female": 211,
+      "third": 0,
+      "total": 453
+    },
+    "additions": {
+      "male": 4,
+      "female": 2,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 246,
+      "female": 213,
+      "third": 0,
+      "total": 459
+    },
+    "verified": true
+  },
+  "112": {
+    "part": 112,
+    "pages": 29,
+    "mother": {
+      "male": 353,
+      "female": 347,
+      "third": 0,
+      "total": 700
+    },
+    "additions": {
+      "male": 18,
+      "female": 8,
+      "third": 0,
+      "total": 26
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 371,
+      "female": 355,
+      "third": 0,
+      "total": 726
+    },
+    "verified": true
+  },
+  "113": {
+    "part": 113,
+    "pages": 30,
+    "mother": {
+      "male": 380,
+      "female": 357,
+      "third": 0,
+      "total": 737
+    },
+    "additions": {
+      "male": 2,
+      "female": 4,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 382,
+      "female": 361,
+      "third": 0,
+      "total": 743
+    },
+    "verified": true
+  },
+  "114": {
+    "part": 114,
+    "pages": 35,
+    "mother": {
+      "male": 413,
+      "female": 415,
+      "third": 0,
+      "total": 828
+    },
+    "additions": {
+      "male": 4,
+      "female": 2,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 417,
+      "female": 417,
+      "third": 0,
+      "total": 834
+    },
+    "verified": true
+  },
+  "115": {
+    "part": 115,
+    "pages": 31,
+    "mother": {
+      "male": 343,
+      "female": 350,
+      "third": 0,
+      "total": 693
+    },
+    "additions": {
+      "male": 5,
+      "female": 4,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 348,
+      "female": 354,
+      "third": 0,
+      "total": 702
+    },
+    "verified": true
+  },
+  "116": {
+    "part": 116,
+    "pages": 31,
+    "mother": {
+      "male": 374,
+      "female": 372,
+      "third": 0,
+      "total": 746
+    },
+    "additions": {
+      "male": 7,
+      "female": 5,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 381,
+      "female": 377,
+      "third": 0,
+      "total": 758
+    },
+    "verified": true
+  },
+  "117": {
+    "part": 117,
+    "pages": 48,
+    "error": "v_lines=0",
+    "verified": false
+  },
+  "118": {
+    "part": 118,
+    "pages": 28,
+    "mother": {
+      "male": 320,
+      "female": 319,
+      "third": 0,
+      "total": 639
+    },
+    "additions": {
+      "male": 10,
+      "female": 9,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 330,
+      "female": 328,
+      "third": 0,
+      "total": 658
+    },
+    "verified": true
+  },
+  "119": {
+    "part": 119,
+    "pages": 26,
+    "mother": {
+      "male": 306,
+      "female": 302,
+      "third": 0,
+      "total": 608
+    },
+    "additions": {
+      "male": 9,
+      "female": 4,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 315,
+      "female": 306,
+      "third": 0,
+      "total": 621
+    },
+    "verified": true
+  },
+  "120": {
+    "part": 120,
+    "pages": 44,
+    "mother": {
+      "male": 612,
+      "female": 555,
+      "third": 0,
+      "total": 1167
+    },
+    "additions": {
+      "male": 5,
+      "female": 4,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 617,
+      "female": 559,
+      "third": 0,
+      "total": 1176
+    },
+    "verified": true
+  },
+  "121": {
+    "part": 121,
+    "pages": 31,
+    "mother": {
+      "male": 358,
+      "female": 353,
+      "third": 0,
+      "total": 711
+    },
+    "additions": {
+      "male": 3,
+      "female": 6,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 361,
+      "female": 359,
+      "third": 0,
+      "total": 720
+    },
+    "verified": true
+  },
+  "122": {
+    "part": 122,
+    "pages": 29,
+    "mother": {
+      "male": 366,
+      "female": 358,
+      "third": 0,
+      "total": 724
+    },
+    "additions": {
+      "male": 7,
+      "female": 6,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 373,
+      "female": 364,
+      "third": 0,
+      "total": 737
+    },
+    "verified": true
+  },
+  "123": {
+    "part": 123,
+    "pages": 30,
+    "mother": {
+      "male": 350,
+      "female": 277,
+      "third": 0,
+      "total": 627
+    },
+    "additions": {
+      "male": 2,
+      "female": 10,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 352,
+      "female": 287,
+      "third": 0,
+      "total": 639
+    },
+    "verified": true
+  },
+  "124": {
+    "part": 124,
+    "pages": 36,
+    "mother": {
+      "male": 455,
+      "female": 431,
+      "third": 0,
+      "total": 886
+    },
+    "additions": {
+      "male": 7,
+      "female": 0,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 462,
+      "female": 431,
+      "third": 0,
+      "total": 893
+    },
+    "verified": true
+  },
+  "125": {
+    "part": 125,
+    "pages": 41,
+    "mother": {
+      "male": 449,
+      "female": 474,
+      "third": 0,
+      "total": 923
+    },
+    "additions": {
+      "male": 11,
+      "female": 3,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 460,
+      "female": 477,
+      "third": 0,
+      "total": 937
+    },
+    "verified": true
+  },
+  "126": {
+    "part": 126,
+    "pages": 36,
+    "mother": {
+      "male": 420,
+      "female": 454,
+      "third": 0,
+      "total": 874
+    },
+    "additions": {
+      "male": 3,
+      "female": 0,
+      "third": 0,
+      "total": 3
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 423,
+      "female": 454,
+      "third": 0,
+      "total": 877
+    },
+    "verified": true
+  },
+  "127": {
+    "part": 127,
+    "pages": 28,
+    "mother": {
+      "male": 317,
+      "female": 304,
+      "third": 0,
+      "total": 621
+    },
+    "additions": {
+      "male": 7,
+      "female": 8,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 324,
+      "female": 312,
+      "third": 0,
+      "total": 636
+    },
+    "verified": true
+  },
+  "128": {
+    "part": 128,
+    "pages": 28,
+    "mother": {
+      "male": 340,
+      "female": 315,
+      "third": 0,
+      "total": 655
+    },
+    "additions": {
+      "male": 2,
+      "female": 10,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 341,
+      "female": 322,
+      "third": 0,
+      "total": 663
+    },
+    "verified": true
+  },
+  "129": {
+    "part": 129,
+    "pages": 44,
+    "mother": {
+      "male": 493,
+      "female": 515,
+      "third": 0,
+      "total": 1008
+    },
+    "additions": {
+      "male": 12,
+      "female": 7,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 503,
+      "female": 522,
+      "third": 0,
+      "total": 1025
+    },
+    "verified": true
+  },
+  "130": {
+    "part": 130,
+    "pages": 24,
+    "mother": {
+      "male": 264,
+      "female": 290,
+      "third": 0,
+      "total": 554
+    },
+    "additions": {
+      "male": 9,
+      "female": 4,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 273,
+      "female": 293,
+      "third": 0,
+      "total": 566
+    },
+    "verified": true
+  },
+  "131": {
+    "part": 131,
+    "pages": 35,
+    "mother": {
+      "male": 407,
+      "female": 402,
+      "third": 0,
+      "total": 809
+    },
+    "additions": {
+      "male": 9,
+      "female": 12,
+      "third": 0,
+      "total": 21
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 416,
+      "female": 414,
+      "third": 0,
+      "total": 830
+    },
+    "verified": true
+  },
+  "132": {
+    "part": 132,
+    "pages": 29,
+    "mother": {
+      "male": 361,
+      "female": 331,
+      "third": 0,
+      "total": 692
+    },
+    "additions": {
+      "male": 5,
+      "female": 6,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 366,
+      "female": 337,
+      "third": 0,
+      "total": 703
+    },
+    "verified": true
+  },
+  "133": {
+    "part": 133,
+    "pages": 21,
+    "mother": {
+      "male": 240,
+      "female": 241,
+      "third": 0,
+      "total": 481
+    },
+    "additions": {
+      "male": 3,
+      "female": 2,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 243,
+      "female": 243,
+      "third": 0,
+      "total": 486
+    },
+    "verified": true
+  },
+  "134": {
+    "part": 134,
+    "pages": 31,
+    "mother": {
+      "male": 344,
+      "female": 348,
+      "third": 0,
+      "total": 692
+    },
+    "additions": {
+      "male": 8,
+      "female": 5,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 351,
+      "female": 353,
+      "third": 0,
+      "total": 704
+    },
+    "verified": true
+  },
+  "135": {
+    "part": 135,
+    "pages": 31,
+    "mother": {
+      "male": 356,
+      "female": 327,
+      "third": 0,
+      "total": 683
+    },
+    "additions": {
+      "male": 7,
+      "female": 4,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 363,
+      "female": 331,
+      "third": 0,
+      "total": 694
+    },
+    "verified": true
+  },
+  "136": {
+    "part": 136,
+    "pages": 34,
+    "mother": {
+      "male": 427,
+      "female": 392,
+      "third": 0,
+      "total": 819
+    },
+    "additions": {
+      "male": 8,
+      "female": 2,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 435,
+      "female": 394,
+      "third": 0,
+      "total": 829
+    },
+    "verified": true
+  },
+  "137": {
+    "part": 137,
+    "pages": 30,
+    "mother": {
+      "male": 349,
+      "female": 346,
+      "third": 0,
+      "total": 695
+    },
+    "additions": {
+      "male": 6,
+      "female": 6,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 354,
+      "female": 351,
+      "third": 0,
+      "total": 705
+    },
+    "verified": true
+  },
+  "138": {
+    "part": 138,
+    "pages": 31,
+    "mother": {
+      "male": 386,
+      "female": 354,
+      "third": 0,
+      "total": 740
+    },
+    "additions": {
+      "male": 6,
+      "female": 5,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 392,
+      "female": 359,
+      "third": 0,
+      "total": 751
+    },
+    "verified": true
+  },
+  "139": {
+    "part": 139,
+    "pages": 19,
+    "mother": {
+      "male": 228,
+      "female": 212,
+      "third": 0,
+      "total": 440
+    },
+    "additions": {
+      "male": 6,
+      "female": 4,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 234,
+      "female": 216,
+      "third": 0,
+      "total": 450
+    },
+    "verified": true
+  },
+  "140": {
+    "part": 140,
+    "pages": 22,
+    "mother": {
+      "male": 254,
+      "female": 243,
+      "third": 0,
+      "total": 497
+    },
+    "additions": {
+      "male": 4,
+      "female": 5,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 258,
+      "female": 248,
+      "third": 0,
+      "total": 506
+    },
+    "verified": true
+  },
+  "141": {
+    "part": 141,
+    "pages": 41,
+    "mother": {
+      "male": 478,
+      "female": 474,
+      "third": 0,
+      "total": 952
+    },
+    "additions": {
+      "male": 13,
+      "female": 19,
+      "third": 0,
+      "total": 32
+    },
+    "deletions": {
+      "male": 3,
+      "female": 5,
+      "third": 0,
+      "total": 8
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 488,
+      "female": 488,
+      "third": 0,
+      "total": 976
+    },
+    "verified": true
+  },
+  "142": {
+    "part": 142,
+    "pages": 40,
+    "mother": {
+      "male": 467,
+      "female": 486,
+      "third": 0,
+      "total": 953
+    },
+    "additions": {
+      "male": 3,
+      "female": 11,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 470,
+      "female": 497,
+      "third": 0,
+      "total": 967
+    },
+    "verified": true
+  },
+  "143": {
+    "part": 143,
+    "pages": 44,
+    "mother": {
+      "male": 559,
+      "female": 508,
+      "third": 0,
+      "total": 1067
+    },
+    "additions": {
+      "male": 3,
+      "female": 6,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 562,
+      "female": 513,
+      "third": 0,
+      "total": 1075
+    },
+    "verified": true
+  },
+  "144": {
+    "part": 144,
+    "pages": 28,
+    "mother": {
+      "male": 340,
+      "female": 332,
+      "third": 0,
+      "total": 672
+    },
+    "additions": {
+      "male": 7,
+      "female": 12,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 347,
+      "female": 344,
+      "third": 0,
+      "total": 691
+    },
+    "verified": true
+  },
+  "145": {
+    "part": 145,
+    "pages": 27,
+    "mother": {
+      "male": 340,
+      "female": 315,
+      "third": 0,
+      "total": 655
+    },
+    "additions": {
+      "male": 7,
+      "female": 11,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 347,
+      "female": 326,
+      "third": 0,
+      "total": 673
+    },
+    "verified": true
+  },
+  "146": {
+    "part": 146,
+    "pages": 30,
+    "mother": {
+      "male": 366,
+      "female": 356,
+      "third": 0,
+      "total": 722
+    },
+    "additions": {
+      "male": 8,
+      "female": 9,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 373,
+      "female": 364,
+      "third": 0,
+      "total": 737
+    },
+    "verified": true
+  },
+  "147": {
+    "part": 147,
+    "pages": 21,
+    "mother": {
+      "male": 239,
+      "female": 220,
+      "third": 0,
+      "total": 459
+    },
+    "additions": {
+      "male": 7,
+      "female": 4,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 246,
+      "female": 224,
+      "third": 0,
+      "total": 470
+    },
+    "verified": true
+  },
+  "148": {
+    "part": 148,
+    "pages": 41,
+    "mother": {
+      "male": 496,
+      "female": 497,
+      "third": 0,
+      "total": 993
+    },
+    "additions": {
+      "male": 4,
+      "female": 14,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 499,
+      "female": 510,
+      "third": 0,
+      "total": 1009
+    },
+    "verified": true
+  },
+  "149": {
+    "part": 149,
+    "pages": 40,
+    "mother": {
+      "male": 549,
+      "female": 499,
+      "third": 0,
+      "total": 1048
+    },
+    "additions": {
+      "male": 14,
+      "female": 9,
+      "third": 0,
+      "total": 23
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 562,
+      "female": 508,
+      "third": 0,
+      "total": 1070
+    },
+    "verified": true
+  },
+  "150": {
+    "part": 150,
+    "pages": 45,
+    "mother": {
+      "male": 569,
+      "female": 555,
+      "third": 0,
+      "total": 1124
+    },
+    "additions": {
+      "male": 8,
+      "female": 19,
+      "third": 0,
+      "total": 27
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 576,
+      "female": 574,
+      "third": 0,
+      "total": 1150
+    },
+    "verified": true
+  },
+  "151": {
+    "part": 151,
+    "pages": 39,
+    "mother": {
+      "male": 442,
+      "female": 440,
+      "third": 0,
+      "total": 882
+    },
+    "additions": {
+      "male": 7,
+      "female": 5,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 448,
+      "female": 445,
+      "third": 0,
+      "total": 893
+    },
+    "verified": true
+  },
+  "152": {
+    "part": 152,
+    "pages": 37,
+    "mother": {
+      "male": 453,
+      "female": 436,
+      "third": 0,
+      "total": 889
+    },
+    "additions": {
+      "male": 19,
+      "female": 9,
+      "third": 0,
+      "total": 28
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 471,
+      "female": 444,
+      "third": 0,
+      "total": 915
+    },
+    "verified": true
+  },
+  "153": {
+    "part": 153,
+    "pages": 27,
+    "mother": {
+      "male": 311,
+      "female": 285,
+      "third": 0,
+      "total": 596
+    },
+    "additions": {
+      "male": 3,
+      "female": 5,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 314,
+      "female": 290,
+      "third": 0,
+      "total": 604
+    },
+    "verified": true
+  },
+  "154": {
+    "part": 154,
+    "pages": 25,
+    "mother": {
+      "male": 265,
+      "female": 271,
+      "third": 0,
+      "total": 536
+    },
+    "additions": {
+      "male": 2,
+      "female": 6,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 267,
+      "female": 276,
+      "third": 0,
+      "total": 543
+    },
+    "verified": true
+  },
+  "155": {
+    "part": 155,
+    "pages": 19,
+    "mother": {
+      "male": 197,
+      "female": 183,
+      "third": 0,
+      "total": 380
+    },
+    "additions": {
+      "male": 4,
+      "female": 4,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 201,
+      "female": 187,
+      "third": 0,
+      "total": 388
+    },
+    "verified": true
+  },
+  "156": {
+    "part": 156,
+    "pages": 33,
+    "mother": {
+      "male": 377,
+      "female": 368,
+      "third": 0,
+      "total": 745
+    },
+    "additions": {
+      "male": 2,
+      "female": 7,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 2,
+      "female": 3,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 377,
+      "female": 372,
+      "third": 0,
+      "total": 749
+    },
+    "verified": true
+  },
+  "157": {
+    "part": 157,
+    "pages": 37,
+    "mother": {
+      "male": 418,
+      "female": 420,
+      "third": 0,
+      "total": 838
+    },
+    "additions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 420,
+      "female": 420,
+      "third": 0,
+      "total": 840
+    },
+    "verified": true
+  },
+  "158": {
+    "part": 158,
+    "pages": 32,
+    "mother": {
+      "male": 361,
+      "female": 335,
+      "third": 9,
+      "total": 596
+    },
+    "additions": {
+      "male": 6,
+      "female": 14,
+      "third": 0,
+      "total": 20
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 306,
+      "female": 349,
+      "third": 0,
+      "total": 15
+    },
+    "verified": false
+  },
+  "159": {
+    "part": 159,
+    "pages": 42,
+    "mother": {
+      "male": 480,
+      "female": 466,
+      "third": 0,
+      "total": 946
+    },
+    "additions": {
+      "male": 7,
+      "female": 4,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 487,
+      "female": 470,
+      "third": 0,
+      "total": 957
+    },
+    "verified": true
+  },
+  "160": {
+    "part": 160,
+    "pages": 49,
+    "error": "v_lines=0",
+    "verified": false
+  },
+  "161": {
+    "part": 161,
+    "pages": 43,
+    "mother": {
+      "male": 547,
+      "female": 550,
+      "third": 0,
+      "total": 1097
+    },
+    "additions": {
+      "male": 11,
+      "female": 10,
+      "third": 0,
+      "total": 21
+    },
+    "deletions": {
+      "male": 4,
+      "female": 1,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 554,
+      "female": 559,
+      "third": 0,
+      "total": 1113
+    },
+    "verified": true
+  },
+  "162": {
+    "part": 162,
+    "pages": 35,
+    "mother": {
+      "male": 410,
+      "female": 377,
+      "third": 0,
+      "total": 787
+    },
+    "additions": {
+      "male": 12,
+      "female": 2,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 422,
+      "female": 378,
+      "third": 0,
+      "total": 800
+    },
+    "verified": true
+  },
+  "163": {
+    "part": 163,
+    "pages": 25,
+    "mother": {
+      "male": 286,
+      "female": 300,
+      "third": 0,
+      "total": 586
+    },
+    "additions": {
+      "male": 6,
+      "female": 4,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 292,
+      "female": 304,
+      "third": 0,
+      "total": 596
+    },
+    "verified": true
+  },
+  "164": {
+    "part": 164,
+    "pages": 37,
+    "mother": {
+      "male": 371,
+      "female": 374,
+      "third": 9,
+      "total": 765
+    },
+    "additions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 392,
+      "female": 33,
+      "third": 0,
+      "total": 9
+    },
+    "verified": false
+  },
+  "165": {
+    "part": 165,
+    "pages": 35,
+    "mother": {
+      "male": 374,
+      "female": 385,
+      "third": 0,
+      "total": 759
+    },
+    "additions": {
+      "male": 14,
+      "female": 16,
+      "third": 0,
+      "total": 30
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 388,
+      "female": 401,
+      "third": 0,
+      "total": 789
+    },
+    "verified": true
+  },
+  "166": {
+    "part": 166,
+    "pages": 28,
+    "mother": {
+      "male": 296,
+      "female": 324,
+      "third": 0,
+      "total": 620
+    },
+    "additions": {
+      "male": 1,
+      "female": 5,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 5,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 297,
+      "female": 324,
+      "third": 0,
+      "total": 621
+    },
+    "verified": true
+  },
+  "167": {
+    "part": 167,
+    "pages": 26,
+    "mother": {
+      "male": 308,
+      "female": 283,
+      "third": 0,
+      "total": 591
+    },
+    "additions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 310,
+      "female": 283,
+      "third": 0,
+      "total": 593
+    },
+    "verified": true
+  },
+  "168": {
+    "part": 168,
+    "pages": 26,
+    "mother": {
+      "male": 302,
+      "female": 280,
+      "third": 0,
+      "total": 582
+    },
+    "additions": {
+      "male": 3,
+      "female": 7,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 305,
+      "female": 287,
+      "third": 0,
+      "total": 592
+    },
+    "verified": true
+  },
+  "169": {
+    "part": 169,
+    "pages": 30,
+    "mother": {
+      "male": 348,
+      "female": 341,
+      "third": 0,
+      "total": 689
+    },
+    "additions": {
+      "male": 3,
+      "female": 6,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 349,
+      "female": 345,
+      "third": 0,
+      "total": 694
+    },
+    "verified": true
+  },
+  "170": {
+    "part": 170,
+    "pages": 25,
+    "mother": {
+      "male": 293,
+      "female": 285,
+      "third": 0,
+      "total": 578
+    },
+    "additions": {
+      "male": 10,
+      "female": 4,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 302,
+      "female": 289,
+      "third": 0,
+      "total": 591
+    },
+    "verified": true
+  },
+  "171": {
+    "part": 171,
+    "pages": 44,
+    "mother": {
+      "male": 524,
+      "female": 535,
+      "third": 0,
+      "total": 1059
+    },
+    "additions": {
+      "male": 16,
+      "female": 18,
+      "third": 0,
+      "total": 34
+    },
+    "deletions": {
+      "male": 2,
+      "female": 3,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 538,
+      "female": 550,
+      "third": 0,
+      "total": 1088
+    },
+    "verified": true
+  },
+  "172": {
+    "part": 172,
+    "pages": 36,
+    "mother": {
+      "male": 423,
+      "female": 423,
+      "third": 0,
+      "total": 846
+    },
+    "additions": {
+      "male": 10,
+      "female": 18,
+      "third": 0,
+      "total": 28
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 433,
+      "female": 441,
+      "third": 0,
+      "total": 874
+    },
+    "verified": true
+  },
+  "173": {
+    "part": 173,
+    "pages": 36,
+    "mother": {
+      "male": 418,
+      "female": 423,
+      "third": 0,
+      "total": 841
+    },
+    "additions": {
+      "male": 12,
+      "female": 15,
+      "third": 0,
+      "total": 27
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 430,
+      "female": 438,
+      "third": 0,
+      "total": 868
+    },
+    "verified": true
+  },
+  "174": {
+    "part": 174,
+    "pages": 35,
+    "mother": {
+      "male": 428,
+      "female": 443,
+      "third": 0,
+      "total": 871
+    },
+    "additions": {
+      "male": 9,
+      "female": 12,
+      "third": 0,
+      "total": 21
+    },
+    "deletions": {
+      "male": 1,
+      "female": 4,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 436,
+      "female": 451,
+      "third": 0,
+      "total": 887
+    },
+    "verified": true
+  },
+  "175": {
+    "part": 175,
+    "pages": 38,
+    "mother": {
+      "male": 441,
+      "female": 428,
+      "third": 0,
+      "total": 869
+    },
+    "additions": {
+      "male": 9,
+      "female": 16,
+      "third": 0,
+      "total": 25
+    },
+    "deletions": {
+      "male": 2,
+      "female": 5,
+      "third": 0,
+      "total": 7
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 448,
+      "female": 439,
+      "third": 0,
+      "total": 887
+    },
+    "verified": true
+  },
+  "176": {
+    "part": 176,
+    "pages": 38,
+    "mother": {
+      "male": 461,
+      "female": 461,
+      "third": 0,
+      "total": 922
+    },
+    "additions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 460,
+      "female": 461,
+      "third": 0,
+      "total": 921
+    },
+    "verified": true
+  },
+  "177": {
+    "part": 177,
+    "pages": 41,
+    "mother": {
+      "male": 531,
+      "female": 513,
+      "third": 0,
+      "total": 1044
+    },
+    "additions": {
+      "male": 16,
+      "female": 6,
+      "third": 0,
+      "total": 22
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 546,
+      "female": 517,
+      "third": 0,
+      "total": 1063
+    },
+    "verified": true
+  },
+  "178": {
+    "part": 178,
+    "pages": 36,
+    "mother": {
+      "male": 447,
+      "female": 433,
+      "third": 1,
+      "total": 881
+    },
+    "additions": {
+      "male": 15,
+      "female": 6,
+      "third": 0,
+      "total": 21
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 461,
+      "female": 438,
+      "third": 1,
+      "total": 900
+    },
+    "verified": true
+  },
+  "179": {
+    "part": 179,
+    "pages": 37,
+    "mother": {
+      "male": 455,
+      "female": 441,
+      "third": 0,
+      "total": 896
+    },
+    "additions": {
+      "male": 11,
+      "female": 17,
+      "third": 0,
+      "total": 28
+    },
+    "deletions": {
+      "male": 4,
+      "female": 6,
+      "third": 0,
+      "total": 10
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 462,
+      "female": 452,
+      "third": 0,
+      "total": 914
+    },
+    "verified": true
+  },
+  "180": {
+    "part": 180,
+    "pages": 40,
+    "mother": {
+      "male": 463,
+      "female": 457,
+      "third": 0,
+      "total": 920
+    },
+    "additions": {
+      "male": 14,
+      "female": 21,
+      "third": 0,
+      "total": 35
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 475,
+      "female": 478,
+      "third": 0,
+      "total": 953
+    },
+    "verified": true
+  },
+  "181": {
+    "part": 181,
+    "pages": 34,
+    "mother": {
+      "male": 415,
+      "female": 421,
+      "third": 0,
+      "total": 836
+    },
+    "additions": {
+      "male": 18,
+      "female": 18,
+      "third": 0,
+      "total": 36
+    },
+    "deletions": {
+      "male": 2,
+      "female": 4,
+      "third": 0,
+      "total": 6
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 431,
+      "female": 435,
+      "third": 0,
+      "total": 866
+    },
+    "verified": true
+  },
+  "182": {
+    "part": 182,
+    "pages": 41,
+    "mother": {
+      "male": 476,
+      "female": 447,
+      "third": 0,
+      "total": 923
+    },
+    "additions": {
+      "male": 8,
+      "female": 12,
+      "third": 0,
+      "total": 20
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 483,
+      "female": 458,
+      "third": 0,
+      "total": 941
+    },
+    "verified": true
+  },
+  "183": {
+    "part": 183,
+    "pages": 41,
+    "mother": {
+      "male": 455,
+      "female": 415,
+      "third": 0,
+      "total": 870
+    },
+    "additions": {
+      "male": 11,
+      "female": 20,
+      "third": 0,
+      "total": 31
+    },
+    "deletions": {
+      "male": 5,
+      "female": 8,
+      "third": 0,
+      "total": 13
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 461,
+      "female": 427,
+      "third": 0,
+      "total": 888
+    },
+    "verified": true
+  },
+  "184": {
+    "part": 184,
+    "pages": 39,
+    "mother": {
+      "male": 447,
+      "female": 455,
+      "third": 0,
+      "total": 902
+    },
+    "additions": {
+      "male": 12,
+      "female": 11,
+      "third": 0,
+      "total": 23
+    },
+    "deletions": {
+      "male": 20,
+      "female": 37,
+      "third": 0,
+      "total": 57
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 439,
+      "female": 429,
+      "third": 0,
+      "total": 868
+    },
+    "verified": true
+  },
+  "185": {
+    "part": 185,
+    "pages": 32,
+    "mother": {
+      "male": 368,
+      "female": 354,
+      "third": 0,
+      "total": 722
+    },
+    "additions": {
+      "male": 7,
+      "female": 13,
+      "third": 0,
+      "total": 20
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 375,
+      "female": 367,
+      "third": 0,
+      "total": 742
+    },
+    "verified": true
+  },
+  "186": {
+    "part": 186,
+    "pages": 40,
+    "mother": {
+      "male": 499,
+      "female": 441,
+      "third": 0,
+      "total": 940
+    },
+    "additions": {
+      "male": 19,
+      "female": 24,
+      "third": 0,
+      "total": 43
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 517,
+      "female": 464,
+      "third": 0,
+      "total": 981
+    },
+    "verified": true
+  },
+  "187": {
+    "part": 187,
+    "pages": 35,
+    "mother": {
+      "male": 369,
+      "female": 373,
+      "third": 0,
+      "total": 742
+    },
+    "additions": {
+      "male": 5,
+      "female": 12,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 1,
+      "female": 4,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 373,
+      "female": 381,
+      "third": 0,
+      "total": 754
+    },
+    "verified": true
+  },
+  "188": {
+    "part": 188,
+    "pages": 44,
+    "mother": {
+      "male": 518,
+      "female": 532,
+      "third": 1,
+      "total": 1051
+    },
+    "additions": {
+      "male": 2,
+      "female": 6,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 520,
+      "female": 537,
+      "third": 1,
+      "total": 1058
+    },
+    "verified": true
+  },
+  "189": {
+    "part": 189,
+    "pages": 41,
+    "mother": {
+      "male": 517,
+      "female": 476,
+      "third": 0,
+      "total": 993
+    },
+    "additions": {
+      "male": 28,
+      "female": 40,
+      "third": 0,
+      "total": 68
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 544,
+      "female": 514,
+      "third": 0,
+      "total": 1058
+    },
+    "verified": true
+  },
+  "190": {
+    "part": 190,
+    "pages": 33,
+    "mother": {
+      "male": 427,
+      "female": 397,
+      "third": 0,
+      "total": 824
+    },
+    "additions": {
+      "male": 11,
+      "female": 11,
+      "third": 0,
+      "total": 22
+    },
+    "deletions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 437,
+      "female": 405,
+      "third": 0,
+      "total": 842
+    },
+    "verified": true
+  },
+  "191": {
+    "part": 191,
+    "pages": 24,
+    "mother": {
+      "male": 245,
+      "female": 264,
+      "third": 0,
+      "total": 509
+    },
+    "additions": {
+      "male": 4,
+      "female": 5,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 249,
+      "female": 269,
+      "third": 0,
+      "total": 518
+    },
+    "verified": true
+  },
+  "192": {
+    "part": 192,
+    "pages": 35,
+    "mother": {
+      "male": 421,
+      "female": 431,
+      "third": 0,
+      "total": 852
+    },
+    "additions": {
+      "male": 11,
+      "female": 12,
+      "third": 0,
+      "total": 23
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 432,
+      "female": 443,
+      "third": 0,
+      "total": 875
+    },
+    "verified": true
+  },
+  "193": {
+    "part": 193,
+    "pages": 35,
+    "mother": {
+      "male": 372,
+      "female": 382,
+      "third": 0,
+      "total": 754
+    },
+    "additions": {
+      "male": 10,
+      "female": 5,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 382,
+      "female": 387,
+      "third": 0,
+      "total": 769
+    },
+    "verified": true
+  },
+  "194": {
+    "part": 194,
+    "pages": 31,
+    "mother": {
+      "male": 369,
+      "female": 372,
+      "third": 0,
+      "total": 741
+    },
+    "additions": {
+      "male": 4,
+      "female": 8,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 373,
+      "female": 378,
+      "third": 0,
+      "total": 751
+    },
+    "verified": true
+  },
+  "195": {
+    "part": 195,
+    "pages": 27,
+    "mother": {
+      "male": 290,
+      "female": 285,
+      "third": 0,
+      "total": 575
+    },
+    "additions": {
+      "male": 7,
+      "female": 7,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 297,
+      "female": 292,
+      "third": 0,
+      "total": 589
+    },
+    "verified": true
+  },
+  "196": {
+    "part": 196,
+    "pages": 27,
+    "mother": {
+      "male": 299,
+      "female": 281,
+      "third": 0,
+      "total": 580
+    },
+    "additions": {
+      "male": 6,
+      "female": 4,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 305,
+      "female": 285,
+      "third": 0,
+      "total": 590
+    },
+    "verified": true
+  },
+  "197": {
+    "part": 197,
+    "pages": 22,
+    "mother": {
+      "male": 252,
+      "female": 244,
+      "third": 0,
+      "total": 496
+    },
+    "additions": {
+      "male": 9,
+      "female": 4,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 261,
+      "female": 247,
+      "third": 0,
+      "total": 508
+    },
+    "verified": true
+  },
+  "198": {
+    "part": 198,
+    "pages": 48,
+    "error": "v_lines=0",
+    "verified": false
+  },
+  "199": {
+    "part": 199,
+    "pages": 46,
+    "mother": {
+      "male": 544,
+      "female": 550,
+      "third": 0,
+      "total": 1094
+    },
+    "additions": {
+      "male": 10,
+      "female": 14,
+      "third": 0,
+      "total": 24
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 554,
+      "female": 564,
+      "third": 0,
+      "total": 1118
+    },
+    "verified": true
+  },
+  "200": {
+    "part": 200,
+    "pages": 32,
+    "mother": {
+      "male": 360,
+      "female": 381,
+      "third": 0,
+      "total": 741
+    },
+    "additions": {
+      "male": 2,
+      "female": 5,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 361,
+      "female": 383,
+      "third": 0,
+      "total": 744
+    },
+    "verified": true
+  },
+  "201": {
+    "part": 201,
+    "pages": 34,
+    "mother": {
+      "male": 363,
+      "female": 363,
+      "third": 0,
+      "total": 726
+    },
+    "additions": {
+      "male": 6,
+      "female": 13,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 369,
+      "female": 376,
+      "third": 0,
+      "total": 745
+    },
+    "verified": true
+  },
+  "202": {
+    "part": 202,
+    "pages": 26,
+    "mother": {
+      "male": 301,
+      "female": 300,
+      "third": 0,
+      "total": 601
+    },
+    "additions": {
+      "male": 3,
+      "female": 4,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 304,
+      "female": 304,
+      "third": 0,
+      "total": 608
+    },
+    "verified": true
+  },
+  "203": {
+    "part": 203,
+    "pages": 23,
+    "mother": {
+      "male": 266,
+      "female": 262,
+      "third": 0,
+      "total": 528
+    },
+    "additions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 268,
+      "female": 263,
+      "third": 0,
+      "total": 531
+    },
+    "verified": true
+  },
+  "204": {
+    "part": 204,
+    "pages": 34,
+    "mother": {
+      "male": 434,
+      "female": 397,
+      "third": 0,
+      "total": 831
+    },
+    "additions": {
+      "male": 4,
+      "female": 13,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 438,
+      "female": 410,
+      "third": 0,
+      "total": 848
+    },
+    "verified": true
+  },
+  "205": {
+    "part": 205,
+    "pages": 33,
+    "mother": {
+      "male": 376,
+      "female": 388,
+      "third": 0,
+      "total": 764
+    },
+    "additions": {
+      "male": 9,
+      "female": 9,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 3,
+      "female": 0,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 382,
+      "female": 397,
+      "third": 0,
+      "total": 779
+    },
+    "verified": true
+  },
+  "206": {
+    "part": 206,
+    "pages": 16,
+    "mother": {
+      "male": 154,
+      "female": 153,
+      "third": 0,
+      "total": 307
+    },
+    "additions": {
+      "male": 2,
+      "female": 7,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 156,
+      "female": 160,
+      "third": 0,
+      "total": 316
+    },
+    "verified": true
+  },
+  "207": {
+    "part": 207,
+    "pages": 21,
+    "mother": {
+      "male": 215,
+      "female": 225,
+      "third": 0,
+      "total": 440
+    },
+    "additions": {
+      "male": 5,
+      "female": 6,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 219,
+      "female": 230,
+      "third": 0,
+      "total": 449
+    },
+    "verified": true
+  },
+  "208": {
+    "part": 208,
+    "pages": 42,
+    "mother": {
+      "male": 509,
+      "female": 527,
+      "third": 0,
+      "total": 1036
+    },
+    "additions": {
+      "male": 14,
+      "female": 15,
+      "third": 0,
+      "total": 31
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 926,
+      "female": 541,
+      "third": 0,
+      "total": 1067
+    },
+    "verified": false
+  },
+  "209": {
+    "part": 209,
+    "pages": 26,
+    "mother": {
+      "male": 305,
+      "female": 310,
+      "third": 0,
+      "total": 615
+    },
+    "additions": {
+      "male": 3,
+      "female": 5,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 308,
+      "female": 315,
+      "third": 0,
+      "total": 623
+    },
+    "verified": true
+  },
+  "210": {
+    "part": 210,
+    "pages": 34,
+    "mother": {
+      "male": 397,
+      "female": 405,
+      "third": 0,
+      "total": 802
+    },
+    "additions": {
+      "male": 9,
+      "female": 3,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 406,
+      "female": 408,
+      "third": 0,
+      "total": 814
+    },
+    "verified": true
+  },
+  "211": {
+    "part": 211,
+    "pages": 33,
+    "mother": {
+      "male": 374,
+      "female": 388,
+      "third": 0,
+      "total": 762
+    },
+    "additions": {
+      "male": 2,
+      "female": 8,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 376,
+      "female": 396,
+      "third": 0,
+      "total": 772
+    },
+    "verified": true
+  },
+  "212": {
+    "part": 212,
+    "pages": 34,
+    "mother": {
+      "male": 366,
+      "female": 374,
+      "third": 0,
+      "total": 740
+    },
+    "additions": {
+      "male": 2,
+      "female": 3,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 368,
+      "female": 377,
+      "third": 0,
+      "total": 745
+    },
+    "verified": true
+  },
+  "213": {
+    "part": 213,
+    "pages": 20,
+    "mother": {
+      "male": 242,
+      "female": 238,
+      "third": 0,
+      "total": 480
+    },
+    "additions": {
+      "male": 2,
+      "female": 3,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 244,
+      "female": 240,
+      "third": 0,
+      "total": 484
+    },
+    "verified": true
+  },
+  "214": {
+    "part": 214,
+    "pages": 43,
+    "mother": {
+      "male": 567,
+      "female": 537,
+      "third": 0,
+      "total": 1104
+    },
+    "additions": {
+      "male": 7,
+      "female": 11,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 574,
+      "female": 547,
+      "third": 0,
+      "total": 1121
+    },
+    "verified": true
+  },
+  "215": {
+    "part": 215,
+    "pages": 21,
+    "mother": {
+      "male": 234,
+      "female": 223,
+      "third": 0,
+      "total": 457
+    },
+    "additions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 239,
+      "female": 231,
+      "third": 0,
+      "total": 470
+    },
+    "verified": false
+  },
+  "216": {
+    "part": 216,
+    "pages": 37,
+    "mother": {
+      "male": 420,
+      "female": 431,
+      "third": 0,
+      "total": 851
+    },
+    "additions": {
+      "male": 9,
+      "female": 16,
+      "third": 0,
+      "total": 25
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 429,
+      "female": 447,
+      "third": 0,
+      "total": 876
+    },
+    "verified": true
+  },
+  "217": {
+    "part": 217,
+    "pages": 33,
+    "mother": {
+      "male": 388,
+      "female": 398,
+      "third": 0,
+      "total": 786
+    },
+    "additions": {
+      "male": 1,
+      "female": 7,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 389,
+      "female": 405,
+      "third": 0,
+      "total": 794
+    },
+    "verified": true
+  },
+  "218": {
+    "part": 218,
+    "pages": 30,
+    "mother": {
+      "male": 351,
+      "female": 354,
+      "third": 0,
+      "total": 705
+    },
+    "additions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 352,
+      "female": 354,
+      "third": 0,
+      "total": 706
+    },
+    "verified": true
+  },
+  "219": {
+    "part": 219,
+    "pages": 29,
+    "mother": {
+      "male": 328,
+      "female": 306,
+      "third": 0,
+      "total": 634
+    },
+    "additions": {
+      "male": 3,
+      "female": 3,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 331,
+      "female": 309,
+      "third": 0,
+      "total": 640
+    },
+    "verified": true
+  },
+  "220": {
+    "part": 220,
+    "pages": 41,
+    "mother": {
+      "male": 488,
+      "female": 486,
+      "third": 0,
+      "total": 974
+    },
+    "additions": {
+      "male": 8,
+      "female": 9,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 496,
+      "female": 494,
+      "third": 0,
+      "total": 990
+    },
+    "verified": true
+  },
+  "221": {
+    "part": 221,
+    "pages": 42,
+    "mother": {
+      "male": 48,
+      "female": 42,
+      "third": 9,
+      "total": 950
+    },
+    "additions": {
+      "male": 14,
+      "female": 12,
+      "third": 0,
+      "total": 26
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 10
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 487,
+      "female": 9,
+      "third": 0,
+      "total": 966
+    },
+    "verified": false
+  },
+  "222": {
+    "part": 222,
+    "pages": 23,
+    "mother": {
+      "male": 264,
+      "female": 276,
+      "third": 0,
+      "total": 540
+    },
+    "additions": {
+      "male": 1,
+      "female": 11,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 4,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 264,
+      "female": 283,
+      "third": 0,
+      "total": 547
+    },
+    "verified": true
+  },
+  "223": {
+    "part": 223,
+    "pages": 35,
+    "mother": {
+      "male": 429,
+      "female": 414,
+      "third": 0,
+      "total": 843
+    },
+    "additions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 430,
+      "female": 417,
+      "third": 0,
+      "total": 847
+    },
+    "verified": true
+  },
+  "224": {
+    "part": 224,
+    "pages": 17,
+    "mother": {
+      "male": 181,
+      "female": 157,
+      "third": 0,
+      "total": 338
+    },
+    "additions": {
+      "male": 3,
+      "female": 5,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 184,
+      "female": 162,
+      "third": 0,
+      "total": 346
+    },
+    "verified": true
+  },
+  "225": {
+    "part": 225,
+    "pages": 31,
+    "mother": {
+      "male": 364,
+      "female": 363,
+      "third": 0,
+      "total": 727
+    },
+    "additions": {
+      "male": 5,
+      "female": 3,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 369,
+      "female": 366,
+      "third": 0,
+      "total": 735
+    },
+    "verified": true
+  },
+  "226": {
+    "part": 226,
+    "pages": 25,
+    "mother": {
+      "male": 222,
+      "female": 231,
+      "third": 0,
+      "total": 453
+    },
+    "additions": {
+      "male": 10,
+      "female": 9,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 232,
+      "female": 240,
+      "third": 0,
+      "total": 472
+    },
+    "verified": true
+  },
+  "227": {
+    "part": 227,
+    "pages": 27,
+    "mother": {
+      "male": 261,
+      "female": 252,
+      "third": 0,
+      "total": 513
+    },
+    "additions": {
+      "male": 14,
+      "female": 7,
+      "third": 0,
+      "total": 21
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 275,
+      "female": 259,
+      "third": 0,
+      "total": 534
+    },
+    "verified": true
+  },
+  "228": {
+    "part": 228,
+    "pages": 39,
+    "mother": {
+      "male": 450,
+      "female": 447,
+      "third": 0,
+      "total": 897
+    },
+    "additions": {
+      "male": 11,
+      "female": 5,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 460,
+      "female": 450,
+      "third": 0,
+      "total": 910
+    },
+    "verified": true
+  },
+  "229": {
+    "part": 229,
+    "pages": 35,
+    "mother": {
+      "male": 435,
+      "female": 445,
+      "third": 0,
+      "total": 880
+    },
+    "additions": {
+      "male": 10,
+      "female": 22,
+      "third": 0,
+      "total": 32
+    },
+    "deletions": {
+      "male": 2,
+      "female": 4,
+      "third": 0,
+      "total": 6
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 443,
+      "female": 463,
+      "third": 0,
+      "total": 906
+    },
+    "verified": true
+  },
+  "230": {
+    "part": 230,
+    "pages": 40,
+    "mother": {
+      "male": 498,
+      "female": 485,
+      "third": 0,
+      "total": 983
+    },
+    "additions": {
+      "male": 12,
+      "female": 25,
+      "third": 0,
+      "total": 37
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 509,
+      "female": 508,
+      "third": 0,
+      "total": 1017
+    },
+    "verified": true
+  },
+  "231": {
+    "part": 231,
+    "pages": 43,
+    "mother": {
+      "male": 512,
+      "female": 480,
+      "third": 0,
+      "total": 992
+    },
+    "additions": {
+      "male": 15,
+      "female": 4,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 1,
+      "female": 5,
+      "third": 0,
+      "total": 6
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 526,
+      "female": 479,
+      "third": 0,
+      "total": 1005
+    },
+    "verified": true
+  },
+  "232": {
+    "part": 232,
+    "pages": 47,
+    "mother": {
+      "male": 552,
+      "female": 575,
+      "third": 0,
+      "total": 1127
+    },
+    "additions": {
+      "male": 20,
+      "female": 18,
+      "third": 0,
+      "total": 38
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 572,
+      "female": 592,
+      "third": 0,
+      "total": 1164
+    },
+    "verified": true
+  },
+  "233": {
+    "part": 233,
+    "pages": 31,
+    "mother": {
+      "male": 379,
+      "female": 359,
+      "third": 0,
+      "total": 738
+    },
+    "additions": {
+      "male": 8,
+      "female": 5,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 387,
+      "female": 364,
+      "third": 0,
+      "total": 751
+    },
+    "verified": true
+  },
+  "234": {
+    "part": 234,
+    "pages": 44,
+    "mother": {
+      "male": 527,
+      "female": 519,
+      "third": 0,
+      "total": 1046
+    },
+    "additions": {
+      "male": 3,
+      "female": 11,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 530,
+      "female": 530,
+      "third": 0,
+      "total": 1060
+    },
+    "verified": true
+  },
+  "235": {
+    "part": 235,
+    "pages": 41,
+    "mother": {
+      "male": 537,
+      "female": 517,
+      "third": 0,
+      "total": 1054
+    },
+    "additions": {
+      "male": 24,
+      "female": 31,
+      "third": 0,
+      "total": 55
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 561,
+      "female": 546,
+      "third": 0,
+      "total": 1107
+    },
+    "verified": true
+  },
+  "236": {
+    "part": 236,
+    "pages": 22,
+    "mother": {
+      "male": 246,
+      "female": 267,
+      "third": 0,
+      "total": 513
+    },
+    "additions": {
+      "male": 8,
+      "female": 11,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 254,
+      "female": 278,
+      "third": 0,
+      "total": 532
+    },
+    "verified": true
+  },
+  "237": {
+    "part": 237,
+    "pages": 14,
+    "mother": {
+      "male": 144,
+      "female": 145,
+      "third": 0,
+      "total": 289
+    },
+    "additions": {
+      "male": 9,
+      "female": 3,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 153,
+      "female": 148,
+      "third": 0,
+      "total": 301
+    },
+    "verified": true
+  },
+  "238": {
+    "part": 238,
+    "pages": 27,
+    "mother": {
+      "male": 337,
+      "female": 297,
+      "third": 0,
+      "total": 634
+    },
+    "additions": {
+      "male": 2,
+      "female": 8,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 339,
+      "female": 305,
+      "third": 0,
+      "total": 644
+    },
+    "verified": true
+  },
+  "239": {
+    "part": 239,
+    "pages": 24,
+    "mother": {
+      "male": 267,
+      "female": 276,
+      "third": 0,
+      "total": 543
+    },
+    "additions": {
+      "male": 6,
+      "female": 7,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 273,
+      "female": 282,
+      "third": 0,
+      "total": 555
+    },
+    "verified": true
+  },
+  "240": {
+    "part": 240,
+    "pages": 26,
+    "mother": {
+      "male": 318,
+      "female": 323,
+      "third": 0,
+      "total": 641
+    },
+    "additions": {
+      "male": 4,
+      "female": 6,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 322,
+      "female": 329,
+      "third": 0,
+      "total": 651
+    },
+    "verified": true
+  },
+  "241": {
+    "part": 241,
+    "pages": 27,
+    "mother": {
+      "male": 318,
+      "female": 320,
+      "third": 0,
+      "total": 638
+    },
+    "additions": {
+      "male": 3,
+      "female": 10,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 321,
+      "female": 330,
+      "third": 0,
+      "total": 651
+    },
+    "verified": true
+  },
+  "242": {
+    "part": 242,
+    "pages": 33,
+    "mother": {
+      "male": 439,
+      "female": 404,
+      "third": 0,
+      "total": 843
+    },
+    "additions": {
+      "male": 9,
+      "female": 19,
+      "third": 0,
+      "total": 28
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 447,
+      "female": 423,
+      "third": 0,
+      "total": 870
+    },
+    "verified": true
+  },
+  "243": {
+    "part": 243,
+    "pages": 31,
+    "mother": {
+      "male": 383,
+      "female": 380,
+      "third": 0,
+      "total": 763
+    },
+    "additions": {
+      "male": 14,
+      "female": 10,
+      "third": 0,
+      "total": 24
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 397,
+      "female": 390,
+      "third": 0,
+      "total": 787
+    },
+    "verified": true
+  },
+  "244": {
+    "part": 244,
+    "pages": 39,
+    "mother": {
+      "male": 528,
+      "female": 520,
+      "third": 0,
+      "total": 1048
+    },
+    "additions": {
+      "male": 1,
+      "female": 3,
+      "third": 0,
+      "total": 4
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 529,
+      "female": 523,
+      "third": 0,
+      "total": 1052
+    },
+    "verified": true
+  },
+  "245": {
+    "part": 245,
+    "pages": 38,
+    "mother": {
+      "male": 484,
+      "female": 483,
+      "third": 0,
+      "total": 967
+    },
+    "additions": {
+      "male": 11,
+      "female": 7,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 495,
+      "female": 490,
+      "third": 0,
+      "total": 985
+    },
+    "verified": true
+  },
+  "246": {
+    "part": 246,
+    "pages": 44,
+    "mother": {
+      "male": 528,
+      "female": 549,
+      "third": 0,
+      "total": 1077
+    },
+    "additions": {
+      "male": 3,
+      "female": 8,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 530,
+      "female": 557,
+      "third": 0,
+      "total": 1087
+    },
+    "verified": true
+  },
+  "247": {
+    "part": 247,
+    "pages": 34,
+    "mother": {
+      "male": 414,
+      "female": 438,
+      "third": 0,
+      "total": 852
+    },
+    "additions": {
+      "male": 11,
+      "female": 20,
+      "third": 0,
+      "total": 31
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 425,
+      "female": 458,
+      "third": 0,
+      "total": 883
+    },
+    "verified": true
+  },
+  "248": {
+    "part": 248,
+    "pages": 39,
+    "mother": {
+      "male": 468,
+      "female": 473,
+      "third": 0,
+      "total": 941
+    },
+    "additions": {
+      "male": 6,
+      "female": 8,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 474,
+      "female": 481,
+      "third": 0,
+      "total": 955
+    },
+    "verified": true
+  },
+  "249": {
+    "part": 249,
+    "pages": 41,
+    "mother": {
+      "male": 528,
+      "female": 516,
+      "third": 0,
+      "total": 1044
+    },
+    "additions": {
+      "male": 3,
+      "female": 5,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 531,
+      "female": 521,
+      "third": 0,
+      "total": 1052
+    },
+    "verified": true
+  },
+  "250": {
+    "part": 250,
+    "pages": 39,
+    "mother": {
+      "male": 501,
+      "female": 508,
+      "third": 0,
+      "total": 1009
+    },
+    "additions": {
+      "male": 6,
+      "female": 1,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 507,
+      "female": 509,
+      "third": 0,
+      "total": 1016
+    },
+    "verified": true
+  },
+  "251": {
+    "part": 251,
+    "pages": 18,
+    "mother": {
+      "male": 208,
+      "female": 203,
+      "third": 0,
+      "total": 411
+    },
+    "additions": {
+      "male": 4,
+      "female": 2,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 212,
+      "female": 205,
+      "third": 0,
+      "total": 417
+    },
+    "verified": true
+  },
+  "252": {
+    "part": 252,
+    "pages": 37,
+    "mother": {
+      "male": 452,
+      "female": 424,
+      "third": 0,
+      "total": 876
+    },
+    "additions": {
+      "male": 15,
+      "female": 15,
+      "third": 0,
+      "total": 30
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 467,
+      "female": 439,
+      "third": 0,
+      "total": 906
+    },
+    "verified": true
+  },
+  "253": {
+    "part": 253,
+    "pages": 33,
+    "mother": {
+      "male": 447,
+      "female": 408,
+      "third": 0,
+      "total": 855
+    },
+    "additions": {
+      "male": 9,
+      "female": 6,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 455,
+      "female": 414,
+      "third": 0,
+      "total": 869
+    },
+    "verified": true
+  },
+  "254": {
+    "part": 254,
+    "pages": 43,
+    "mother": {
+      "male": 534,
+      "female": 505,
+      "third": 0,
+      "total": 1039
+    },
+    "additions": {
+      "male": 3,
+      "female": 9,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 2,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 536,
+      "female": 512,
+      "third": 0,
+      "total": 1048
+    },
+    "verified": true
+  },
+  "255": {
+    "part": 255,
+    "pages": 41,
+    "mother": {
+      "male": 931,
+      "female": 21,
+      "third": 9,
+      "total": 1052
+    },
+    "additions": {
+      "male": 0,
+      "female": 11,
+      "third": 0,
+      "total": 0
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 0,
+      "female": 31,
+      "third": 0,
+      "total": 1068
+    },
+    "verified": false
+  },
+  "256": {
+    "part": 256,
+    "pages": 26,
+    "mother": {
+      "male": 320,
+      "female": 292,
+      "third": 0,
+      "total": 612
+    },
+    "additions": {
+      "male": 4,
+      "female": 1,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 324,
+      "female": 293,
+      "third": 0,
+      "total": 617
+    },
+    "verified": true
+  },
+  "257": {
+    "part": 257,
+    "pages": 24,
+    "mother": {
+      "male": 289,
+      "female": 258,
+      "third": 0,
+      "total": 547
+    },
+    "additions": {
+      "male": 13,
+      "female": 5,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 3,
+      "female": 2,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 299,
+      "female": 261,
+      "third": 0,
+      "total": 560
+    },
+    "verified": true
+  },
+  "258": {
+    "part": 258,
+    "pages": 26,
+    "mother": {
+      "male": 298,
+      "female": 342,
+      "third": 0,
+      "total": 640
+    },
+    "additions": {
+      "male": 7,
+      "female": 6,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 305,
+      "female": 348,
+      "third": 0,
+      "total": 653
+    },
+    "verified": true
+  },
+  "259": {
+    "part": 259,
+    "pages": 22,
+    "mother": {
+      "male": 257,
+      "female": 258,
+      "third": 0,
+      "total": 515
+    },
+    "additions": {
+      "male": 1,
+      "female": 11,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 257,
+      "female": 269,
+      "third": 0,
+      "total": 526
+    },
+    "verified": true
+  },
+  "260": {
+    "part": 260,
+    "pages": 27,
+    "mother": {
+      "male": 334,
+      "female": 336,
+      "third": 0,
+      "total": 670
+    },
+    "additions": {
+      "male": 4,
+      "female": 8,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 338,
+      "female": 344,
+      "third": 0,
+      "total": 682
+    },
+    "verified": true
+  },
+  "261": {
+    "part": 261,
+    "pages": 29,
+    "mother": {
+      "male": 380,
+      "female": 356,
+      "third": 0,
+      "total": 736
+    },
+    "additions": {
+      "male": 6,
+      "female": 7,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 385,
+      "female": 362,
+      "third": 0,
+      "total": 747
+    },
+    "verified": true
+  },
+  "262": {
+    "part": 262,
+    "pages": 32,
+    "mother": {
+      "male": 349,
+      "female": 365,
+      "third": 0,
+      "total": 714
+    },
+    "additions": {
+      "male": 6,
+      "female": 6,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 354,
+      "female": 371,
+      "third": 0,
+      "total": 725
+    },
+    "verified": true
+  },
+  "263": {
+    "part": 263,
+    "pages": 30,
+    "mother": {
+      "male": 346,
+      "female": 362,
+      "third": 0,
+      "total": 708
+    },
+    "additions": {
+      "male": 0,
+      "female": 10,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 349,
+      "female": 368,
+      "third": 0,
+      "total": 1
+    },
+    "verified": false
+  },
+  "264": {
+    "part": 264,
+    "pages": 36,
+    "mother": {
+      "male": 443,
+      "female": 453,
+      "third": 0,
+      "total": 896
+    },
+    "additions": {
+      "male": 9,
+      "female": 9,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 451,
+      "female": 461,
+      "third": 0,
+      "total": 912
+    },
+    "verified": true
+  },
+  "265": {
+    "part": 265,
+    "pages": 38,
+    "mother": {
+      "male": 519,
+      "female": 490,
+      "third": 0,
+      "total": 1009
+    },
+    "additions": {
+      "male": 5,
+      "female": 6,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 524,
+      "female": 496,
+      "third": 0,
+      "total": 1020
+    },
+    "verified": true
+  },
+  "266": {
+    "part": 266,
+    "pages": 31,
+    "mother": {
+      "male": 397,
+      "female": 395,
+      "third": 0,
+      "total": 792
+    },
+    "additions": {
+      "male": 6,
+      "female": 7,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 403,
+      "female": 400,
+      "third": 0,
+      "total": 803
+    },
+    "verified": true
+  },
+  "267": {
+    "part": 267,
+    "pages": 37,
+    "mother": {
+      "male": 474,
+      "female": 484,
+      "third": 0,
+      "total": 958
+    },
+    "additions": {
+      "male": 5,
+      "female": 9,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 479,
+      "female": 493,
+      "third": 0,
+      "total": 972
+    },
+    "verified": true
+  },
+  "268": {
+    "part": 268,
+    "pages": 37,
+    "mother": {
+      "male": 502,
+      "female": 486,
+      "third": 0,
+      "total": 988
+    },
+    "additions": {
+      "male": 15,
+      "female": 3,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 517,
+      "female": 488,
+      "third": 0,
+      "total": 1005
+    },
+    "verified": true
+  },
+  "269": {
+    "part": 269,
+    "pages": 25,
+    "mother": {
+      "male": 299,
+      "female": 307,
+      "third": 0,
+      "total": 606
+    },
+    "additions": {
+      "male": 7,
+      "female": 9,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 305,
+      "female": 316,
+      "third": 0,
+      "total": 621
+    },
+    "verified": true
+  },
+  "270": {
+    "part": 270,
+    "pages": 25,
+    "mother": {
+      "male": 303,
+      "female": 298,
+      "third": 0,
+      "total": 601
+    },
+    "additions": {
+      "male": 3,
+      "female": 8,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 2,
+      "female": 2,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 304,
+      "female": 304,
+      "third": 0,
+      "total": 608
+    },
+    "verified": true
+  },
+  "271": {
+    "part": 271,
+    "pages": 48,
+    "mother": {
+      "male": 577,
+      "female": 574,
+      "third": 0,
+      "total": 1151
+    },
+    "additions": {
+      "male": 11,
+      "female": 19,
+      "third": 0,
+      "total": 30
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 588,
+      "female": 591,
+      "third": 0,
+      "total": 1179
+    },
+    "verified": true
+  },
+  "272": {
+    "part": 272,
+    "pages": 27,
+    "mother": {
+      "male": 325,
+      "female": 350,
+      "third": 0,
+      "total": 675
+    },
+    "additions": {
+      "male": 3,
+      "female": 5,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 328,
+      "female": 354,
+      "third": 0,
+      "total": 682
+    },
+    "verified": true
+  },
+  "273": {
+    "part": 273,
+    "pages": 27,
+    "mother": {
+      "male": 353,
+      "female": 321,
+      "third": 0,
+      "total": 674
+    },
+    "additions": {
+      "male": 8,
+      "female": 5,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 360,
+      "female": 325,
+      "third": 0,
+      "total": 685
+    },
+    "verified": true
+  },
+  "274": {
+    "part": 274,
+    "pages": 21,
+    "mother": {
+      "male": 255,
+      "female": 251,
+      "third": 0,
+      "total": 506
+    },
+    "additions": {
+      "male": 8,
+      "female": 2,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 263,
+      "female": 253,
+      "third": 0,
+      "total": 516
+    },
+    "verified": true
+  },
+  "275": {
+    "part": 275,
+    "pages": 43,
+    "mother": {
+      "male": 528,
+      "female": 501,
+      "third": 0,
+      "total": 1029
+    },
+    "additions": {
+      "male": 6,
+      "female": 5,
+      "third": 0,
+      "total": 11
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 534,
+      "female": 505,
+      "third": 0,
+      "total": 1039
+    },
+    "verified": true
+  },
+  "276": {
+    "part": 276,
+    "pages": 44,
+    "mother": {
+      "male": 547,
+      "female": 508,
+      "third": 0,
+      "total": 1055
+    },
+    "additions": {
+      "male": 6,
+      "female": 1,
+      "third": 0,
+      "total": 7
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 553,
+      "female": 509,
+      "third": 0,
+      "total": 1062
+    },
+    "verified": true
+  },
+  "277": {
+    "part": 277,
+    "pages": 42,
+    "mother": {
+      "male": 14,
+      "female": 484,
+      "third": 9,
+      "total": 998
+    },
+    "additions": {
+      "male": 4,
+      "female": 15,
+      "third": 0,
+      "total": 23
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 920,
+      "female": 496,
+      "third": 0,
+      "total": 1016
+    },
+    "verified": false
+  },
+  "278": {
+    "part": 278,
+    "pages": 31,
+    "mother": {
+      "male": 389,
+      "female": 366,
+      "third": 0,
+      "total": 755
+    },
+    "additions": {
+      "male": 10,
+      "female": 26,
+      "third": 0,
+      "total": 36
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 398,
+      "female": 392,
+      "third": 0,
+      "total": 790
+    },
+    "verified": true
+  },
+  "279": {
+    "part": 279,
+    "pages": 26,
+    "mother": {
+      "male": 318,
+      "female": 306,
+      "third": 0,
+      "total": 624
+    },
+    "additions": {
+      "male": 5,
+      "female": 7,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 323,
+      "female": 311,
+      "third": 0,
+      "total": 634
+    },
+    "verified": true
+  },
+  "280": {
+    "part": 280,
+    "pages": 24,
+    "mother": {
+      "male": 306,
+      "female": 279,
+      "third": 0,
+      "total": 585
+    },
+    "additions": {
+      "male": 5,
+      "female": 3,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 311,
+      "female": 282,
+      "third": 0,
+      "total": 593
+    },
+    "verified": true
+  },
+  "281": {
+    "part": 281,
+    "pages": 24,
+    "mother": {
+      "male": 301,
+      "female": 297,
+      "third": 0,
+      "total": 598
+    },
+    "additions": {
+      "male": 5,
+      "female": 3,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 306,
+      "female": 300,
+      "third": 0,
+      "total": 606
+    },
+    "verified": true
+  },
+  "282": {
+    "part": 282,
+    "pages": 26,
+    "mother": {
+      "male": 350,
+      "female": 305,
+      "third": 0,
+      "total": 655
+    },
+    "additions": {
+      "male": 7,
+      "female": 11,
+      "third": 0,
+      "total": 18
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 357,
+      "female": 316,
+      "third": 0,
+      "total": 673
+    },
+    "verified": true
+  },
+  "283": {
+    "part": 283,
+    "pages": 38,
+    "mother": {
+      "male": 474,
+      "female": 448,
+      "third": 0,
+      "total": 922
+    },
+    "additions": {
+      "male": 3,
+      "female": 2,
+      "third": 0,
+      "total": 5
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 477,
+      "female": 450,
+      "third": 0,
+      "total": 927
+    },
+    "verified": true
+  },
+  "284": {
+    "part": 284,
+    "pages": 36,
+    "mother": {
+      "male": 406,
+      "female": 444,
+      "third": 0,
+      "total": 850
+    },
+    "additions": {
+      "male": 3,
+      "female": 7,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 0,
+      "female": 5,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 409,
+      "female": 446,
+      "third": 0,
+      "total": 855
+    },
+    "verified": true
+  },
+  "285": {
+    "part": 285,
+    "pages": 35,
+    "mother": {
+      "male": 414,
+      "female": 402,
+      "third": 0,
+      "total": 816
+    },
+    "additions": {
+      "male": 0,
+      "female": 6,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 414,
+      "female": 408,
+      "third": 0,
+      "total": 822
+    },
+    "verified": true
+  },
+  "286": {
+    "part": 286,
+    "pages": 53,
+    "error": "v_lines=0",
+    "verified": false
+  },
+  "287": {
+    "part": 287,
+    "pages": 17,
+    "mother": {
+      "male": 184,
+      "female": 0,
+      "third": 9,
+      "total": 361
+    },
+    "additions": {
+      "male": 4,
+      "female": 2,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 188,
+      "female": 19,
+      "third": 0,
+      "total": 30
+    },
+    "verified": false
+  },
+  "288": {
+    "part": 288,
+    "pages": 43,
+    "mother": {
+      "male": 518,
+      "female": 535,
+      "third": 0,
+      "total": 1053
+    },
+    "additions": {
+      "male": 5,
+      "female": 9,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 523,
+      "female": 544,
+      "third": 0,
+      "total": 1067
+    },
+    "verified": true
+  },
+  "289": {
+    "part": 289,
+    "pages": 44,
+    "mother": {
+      "male": 34,
+      "female": 535,
+      "third": 9,
+      "total": 1069
+    },
+    "additions": {
+      "male": 1,
+      "female": 12,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 0,
+      "female": 4,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 535,
+      "female": 543,
+      "third": 0,
+      "total": 1078
+    },
+    "verified": false
+  },
+  "290": {
+    "part": 290,
+    "pages": 41,
+    "mother": {
+      "male": 478,
+      "female": 499,
+      "third": 0,
+      "total": 977
+    },
+    "additions": {
+      "male": 5,
+      "female": 15,
+      "third": 0,
+      "total": 20
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 483,
+      "female": 514,
+      "third": 0,
+      "total": 997
+    },
+    "verified": true
+  },
+  "291": {
+    "part": 291,
+    "pages": 30,
+    "mother": {
+      "male": 335,
+      "female": 352,
+      "third": 0,
+      "total": 687
+    },
+    "additions": {
+      "male": 8,
+      "female": 8,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 342,
+      "female": 359,
+      "third": 0,
+      "total": 701
+    },
+    "verified": true
+  },
+  "292": {
+    "part": 292,
+    "pages": 39,
+    "mother": {
+      "male": 461,
+      "female": 462,
+      "third": 0,
+      "total": 923
+    },
+    "additions": {
+      "male": 7,
+      "female": 7,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 468,
+      "female": 469,
+      "third": 0,
+      "total": 937
+    },
+    "verified": true
+  },
+  "293": {
+    "part": 293,
+    "pages": 35,
+    "mother": {
+      "male": 437,
+      "female": 416,
+      "third": 0,
+      "total": 853
+    },
+    "additions": {
+      "male": 2,
+      "female": 12,
+      "third": 0,
+      "total": 14
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 439,
+      "female": 428,
+      "third": 0,
+      "total": 867
+    },
+    "verified": true
+  },
+  "294": {
+    "part": 294,
+    "pages": 40,
+    "mother": {
+      "male": 467,
+      "female": 480,
+      "third": 0,
+      "total": 947
+    },
+    "additions": {
+      "male": 17,
+      "female": 18,
+      "third": 0,
+      "total": 35
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 484,
+      "female": 498,
+      "third": 0,
+      "total": 982
+    },
+    "verified": true
+  },
+  "295": {
+    "part": 295,
+    "pages": 38,
+    "mother": {
+      "male": 445,
+      "female": 424,
+      "third": 0,
+      "total": 869
+    },
+    "additions": {
+      "male": 7,
+      "female": 2,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 452,
+      "female": 426,
+      "third": 0,
+      "total": 878
+    },
+    "verified": true
+  },
+  "296": {
+    "part": 296,
+    "pages": 30,
+    "mother": {
+      "male": 341,
+      "female": 326,
+      "third": 0,
+      "total": 667
+    },
+    "additions": {
+      "male": 9,
+      "female": 20,
+      "third": 0,
+      "total": 29
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 350,
+      "female": 346,
+      "third": 0,
+      "total": 696
+    },
+    "verified": true
+  },
+  "297": {
+    "part": 297,
+    "pages": 27,
+    "mother": {
+      "male": 314,
+      "female": 289,
+      "third": 0,
+      "total": 603
+    },
+    "additions": {
+      "male": 11,
+      "female": 8,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 325,
+      "female": 297,
+      "third": 0,
+      "total": 622
+    },
+    "verified": true
+  },
+  "298": {
+    "part": 298,
+    "pages": 22,
+    "mother": {
+      "male": 245,
+      "female": 236,
+      "third": 0,
+      "total": 481
+    },
+    "additions": {
+      "male": 9,
+      "female": 4,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 252,
+      "female": 240,
+      "third": 0,
+      "total": 492
+    },
+    "verified": true
+  },
+  "299": {
+    "part": 299,
+    "pages": 28,
+    "mother": {
+      "male": 306,
+      "female": 284,
+      "third": 0,
+      "total": 590
+    },
+    "additions": {
+      "male": 2,
+      "female": 14,
+      "third": 0,
+      "total": 16
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 308,
+      "female": 298,
+      "third": 0,
+      "total": 606
+    },
+    "verified": true
+  },
+  "300": {
+    "part": 300,
+    "pages": 29,
+    "mother": {
+      "male": 379,
+      "female": 357,
+      "third": 0,
+      "total": 736
+    },
+    "additions": {
+      "male": 12,
+      "female": 12,
+      "third": 0,
+      "total": 24
+    },
+    "deletions": {
+      "male": 0,
+      "female": 1,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 391,
+      "female": 368,
+      "third": 0,
+      "total": 759
+    },
+    "verified": true
+  },
+  "301": {
+    "part": 301,
+    "pages": 18,
+    "mother": {
+      "male": 203,
+      "female": 200,
+      "third": 0,
+      "total": 403
+    },
+    "additions": {
+      "male": 3,
+      "female": 0,
+      "third": 0,
+      "total": 3
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 206,
+      "female": 200,
+      "third": 0,
+      "total": 406
+    },
+    "verified": true
+  },
+  "302": {
+    "part": 302,
+    "pages": 41,
+    "mother": {
+      "male": 531,
+      "female": 527,
+      "third": 1,
+      "total": 1059
+    },
+    "additions": {
+      "male": 3,
+      "female": 10,
+      "third": 0,
+      "total": 13
+    },
+    "deletions": {
+      "male": 3,
+      "female": 1,
+      "third": 0,
+      "total": 4
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 531,
+      "female": 536,
+      "third": 1,
+      "total": 1068
+    },
+    "verified": true
+  },
+  "303": {
+    "part": 303,
+    "pages": 36,
+    "mother": {
+      "male": 430,
+      "female": 436,
+      "third": 0,
+      "total": 866
+    },
+    "additions": {
+      "male": 4,
+      "female": 6,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 433,
+      "female": 442,
+      "third": 0,
+      "total": 875
+    },
+    "verified": true
+  },
+  "304": {
+    "part": 304,
+    "pages": 19,
+    "mother": {
+      "male": 200,
+      "female": 181,
+      "third": 0,
+      "total": 381
+    },
+    "additions": {
+      "male": 10,
+      "female": 5,
+      "third": 0,
+      "total": 15
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 210,
+      "female": 186,
+      "third": 0,
+      "total": 396
+    },
+    "verified": true
+  },
+  "305": {
+    "part": 305,
+    "pages": 29,
+    "mother": {
+      "male": 383,
+      "female": 329,
+      "third": 0,
+      "total": 712
+    },
+    "additions": {
+      "male": 25,
+      "female": 14,
+      "third": 0,
+      "total": 39
+    },
+    "deletions": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 408,
+      "female": 343,
+      "third": 0,
+      "total": 751
+    },
+    "verified": true
+  },
+  "306": {
+    "part": 306,
+    "pages": 29,
+    "mother": {
+      "male": 348,
+      "female": 316,
+      "third": 0,
+      "total": 664
+    },
+    "additions": {
+      "male": 8,
+      "female": 11,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 355,
+      "female": 327,
+      "third": 0,
+      "total": 682
+    },
+    "verified": true
+  },
+  "307": {
+    "part": 307,
+    "pages": 27,
+    "mother": {
+      "male": 333,
+      "female": 299,
+      "third": 0,
+      "total": 632
+    },
+    "additions": {
+      "male": 6,
+      "female": 13,
+      "third": 0,
+      "total": 19
+    },
+    "deletions": {
+      "male": 1,
+      "female": 1,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 338,
+      "female": 311,
+      "third": 0,
+      "total": 649
+    },
+    "verified": true
+  },
+  "308": {
+    "part": 308,
+    "pages": 31,
+    "mother": {
+      "male": 311,
+      "female": 274,
+      "third": 0,
+      "total": 585
+    },
+    "additions": {
+      "male": 11,
+      "female": 10,
+      "third": 0,
+      "total": 21
+    },
+    "deletions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 320,
+      "female": 283,
+      "third": 0,
+      "total": 603
+    },
+    "verified": true
+  },
+  "309": {
+    "part": 309,
+    "pages": 32,
+    "mother": {
+      "male": 351,
+      "female": 344,
+      "third": 0,
+      "total": 695
+    },
+    "additions": {
+      "male": 4,
+      "female": 6,
+      "third": 0,
+      "total": 10
+    },
+    "deletions": {
+      "male": 2,
+      "female": 3,
+      "third": 0,
+      "total": 5
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 353,
+      "female": 347,
+      "third": 0,
+      "total": 700
+    },
+    "verified": true
+  },
+  "310": {
+    "part": 310,
+    "pages": 34,
+    "mother": {
+      "male": 366,
+      "female": 336,
+      "third": 0,
+      "total": 702
+    },
+    "additions": {
+      "male": 6,
+      "female": 3,
+      "third": 0,
+      "total": 9
+    },
+    "deletions": {
+      "male": 0,
+      "female": 2,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 372,
+      "female": 337,
+      "third": 0,
+      "total": 709
+    },
+    "verified": true
+  },
+  "311": {
+    "part": 311,
+    "pages": 33,
+    "mother": {
+      "male": 391,
+      "female": 358,
+      "third": 0,
+      "total": 749
+    },
+    "additions": {
+      "male": 17,
+      "female": 11,
+      "third": 0,
+      "total": 28
+    },
+    "deletions": {
+      "male": 4,
+      "female": 3,
+      "third": 0,
+      "total": 7
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 404,
+      "female": 366,
+      "third": 0,
+      "total": 770
+    },
+    "verified": true
+  },
+  "312": {
+    "part": 312,
+    "pages": 27,
+    "mother": {
+      "male": 312,
+      "female": 285,
+      "third": 0,
+      "total": 597
+    },
+    "additions": {
+      "male": 2,
+      "female": 4,
+      "third": 0,
+      "total": 6
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 313,
+      "female": 289,
+      "third": 0,
+      "total": 602
+    },
+    "verified": true
+  },
+  "313": {
+    "part": 313,
+    "pages": 32,
+    "mother": {
+      "male": 410,
+      "female": 383,
+      "third": 0,
+      "total": 793
+    },
+    "additions": {
+      "male": 13,
+      "female": 4,
+      "third": 0,
+      "total": 17
+    },
+    "deletions": {
+      "male": 2,
+      "female": 0,
+      "third": 0,
+      "total": 2
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 421,
+      "female": 387,
+      "third": 0,
+      "total": 808
+    },
+    "verified": true
+  },
+  "314": {
+    "part": 314,
+    "pages": 28,
+    "mother": {
+      "male": 324,
+      "female": 306,
+      "third": 0,
+      "total": 630
+    },
+    "additions": {
+      "male": 5,
+      "female": 3,
+      "third": 0,
+      "total": 8
+    },
+    "deletions": {
+      "male": 2,
+      "female": 1,
+      "third": 0,
+      "total": 3
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 327,
+      "female": 308,
+      "third": 0,
+      "total": 635
+    },
+    "verified": true
+  },
+  "315": {
+    "part": 315,
+    "pages": 27,
+    "mother": {
+      "male": 334,
+      "female": 348,
+      "third": 0,
+      "total": 682
+    },
+    "additions": {
+      "male": 5,
+      "female": 7,
+      "third": 0,
+      "total": 12
+    },
+    "deletions": {
+      "male": 1,
+      "female": 0,
+      "third": 0,
+      "total": 1
+    },
+    "modifications": {
+      "male": 0,
+      "female": 0,
+      "third": 0,
+      "total": 0
+    },
+    "final": {
+      "male": 338,
+      "female": 355,
+      "third": 0,
+      "total": 693
+    },
+    "verified": true
+  }
+}
