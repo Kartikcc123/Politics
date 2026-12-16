@@ -2132,6 +2132,13 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
     if (masterBoothLoc?.gramPanchayat && !cleanOcrLocation(firstMemberWithHeader.gramPanchayat)) {
       firstMemberWithHeader.gramPanchayat = masterBoothLoc.gramPanchayat;
     }
+    if (masterBoothLoc?.panchayatSamiti) {
+      firstMemberWithHeader.panchayatSamiti = masterBoothLoc.panchayatSamiti;
+      firstMemberWithHeader.tehsil = masterBoothLoc.tehsil || masterBoothLoc.panchayatSamiti;
+    }
+    if (masterBoothLoc?.panchayatSamitiWard) {
+      firstMemberWithHeader.panchayatSamitiWard = masterBoothLoc.panchayatSamitiWard;
+    }
 
     const { ward, booth } = await getOrCreateImportScope({
       user: currentUser,
@@ -2172,7 +2179,14 @@ const runPdfImport = async ({ file, body, currentUser }, uploadId) => {
       item.voterId = normalizeEpic(item.voterId);
       if (docPartNumber) item.partNumber = docPartNumber;
       item.village = cleanOcrVillage(item.village) || docVillage;
-      item.gramPanchayat = cleanOcrLocation(item.gramPanchayat);
+      item.gramPanchayat = masterBoothLoc?.gramPanchayat || cleanOcrLocation(item.gramPanchayat);
+      if (masterBoothLoc?.panchayatSamiti) {
+        item.panchayatSamiti = masterBoothLoc.panchayatSamiti;
+        item.tehsil = masterBoothLoc.tehsil || masterBoothLoc.panchayatSamiti;
+      }
+      if (masterBoothLoc?.panchayatSamitiWard) {
+        item.panchayatSamitiWard = masterBoothLoc.panchayatSamitiWard;
+      }
       item.location = cleanOcrLocation(item.location, { allowSection: true });
       item.address = buildSafeOcrAddress(item.sectionName, item.houseNumber);
       if (!item.name) {
@@ -2987,6 +3001,13 @@ exports.importMembersJson = async (req, res, next) => {
         partNumber: effectivePart,
         village: finalVillage,
         gramPanchayat: finalGP,
+        ...(masterLoc?.panchayatSamiti ? {
+          panchayatSamiti: masterLoc.panchayatSamiti,
+          tehsil: masterLoc.tehsil || masterLoc.panchayatSamiti,
+        } : {}),
+        ...(masterLoc?.panchayatSamitiWard ? {
+          panchayatSamitiWard: masterLoc.panchayatSamitiWard,
+        } : {}),
         supplementType: cleanValue(m.supplementType),
         supplementDate: cleanValue(m.supplementDate),
         isDeleted: Boolean(m.isDeleted),

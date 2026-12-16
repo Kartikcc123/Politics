@@ -993,25 +993,56 @@ class _SamitiHierarchyPageState extends State<SamitiHierarchyPage> {
   // TAB 1: GRAM PANCHAYAT VIEW (रायपुर, सहाड़ा, सुवाणा)
   // ============================================================================
   Map<String, Map<String, dynamic>> _getPanchayatsForSamiti(String samitiKey) {
-    if (samitiKey == 'रायपुर') {
-      return raipurPanchayats;
-    }
-    final samitiObj = officialSamitiWardsData[samitiKey];
+    final rawSamitiWards = liveHierarchyData?['samitiWards'] as Map<String, dynamic>?;
+    final sourceAll = (rawSamitiWards != null && rawSamitiWards.isNotEmpty)
+        ? rawSamitiWards
+        : officialSamitiWardsData;
+    final samitiObj = sourceAll[samitiKey] ?? officialSamitiWardsData[samitiKey];
     final wards = (samitiObj is Map ? samitiObj['wards'] : null) as Map? ?? {};
     final Map<String, Map<String, dynamic>> collected = {};
     for (final wEntry in wards.values) {
       if (wEntry is! Map) continue;
       final panchayats = wEntry['panchayats'] as Map? ?? {};
       for (final pEntry in panchayats.entries) {
+        final gpKey = pEntry.key.toString().trim();
         final pData = pEntry.value is Map ? Map<String, dynamic>.from(pEntry.value as Map) : <String, dynamic>{};
-        collected[pEntry.key.toString()] = {
-          'wards': pData['totalWards'] ?? 0,
-          'pop': pData['population'] ?? 0,
-          'villages': pData['villages'] ?? [],
-        };
+        final incomingVillages = (pData['villages'] as List? ?? [])
+            .map((v) => v is Map
+                ? {'name': '${v['name'] ?? ''}'.trim(), 'pop': (v['population'] ?? v['pop'] ?? 0) as int? ?? 0}
+                : {'name': v.toString().trim(), 'pop': 0})
+            .where((v) => (v['name'] as String).isNotEmpty)
+            .toList();
+
+        if (!collected.containsKey(gpKey)) {
+          collected[gpKey] = {
+            'wards': (pData['totalWards'] as num?)?.toInt() ?? 0,
+            'pop': (pData['population'] as num?)?.toInt() ?? 0,
+            'villages': List<Map<String, dynamic>>.from(incomingVillages),
+          };
+        } else {
+          // Merge villages when a Gram Panchayat spans multiple Samiti Wards (e.g. सालेरा, दूडिया)
+          final existing = collected[gpKey]!;
+          final existingVillages = List<Map<String, dynamic>>.from(existing['villages'] as List? ?? []);
+          final seen = existingVillages.map((e) => '${e['name']}'.trim()).toSet();
+          for (final iv in incomingVillages) {
+            if (!seen.contains(iv['name'])) {
+              existingVillages.add(iv);
+              seen.add(iv['name'] as String);
+            }
+          }
+          existing['villages'] = existingVillages;
+          final wCount = (pData['totalWards'] as num?)?.toInt() ?? 0;
+          final popCount = (pData['population'] as num?)?.toInt() ?? 0;
+          if (wCount > ((existing['wards'] as int?) ?? 0)) existing['wards'] = wCount;
+          if (popCount > ((existing['pop'] as int?) ?? 0)) existing['pop'] = popCount;
+        }
       }
     }
-    return collected;
+    if (collected.isEmpty && samitiKey == 'रायपुर') {
+      return raipurPanchayats;
+    }
+    final sortedKeys = collected.keys.toList()..sort();
+    return {for (final k in sortedKeys) k: collected[k]!};
   }
 
   Widget _buildGramPanchayatsTab() {

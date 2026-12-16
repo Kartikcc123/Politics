@@ -482,21 +482,30 @@ exports.hierarchyOptions = async (req, res, next) => {
       gpMap[gp].totalVoters += (item.count || 0);
     }
 
-    // Known Sahara Samiti Gram Panchayats fallback
-    const sahadaGps = new Set([
-      'सहाड़ा', 'सांगवा', 'सुन्दरपुरा', 'लाखोला', 'पोटलां', 'बांसड़ा',
-      'अरनिया', 'समोडी', 'दुदिया', 'गलोदिया', 'महेन्द्र गढ़', 'भूणास',
-      'खांखला', 'उल्लाई', 'जवासिया', 'रायथलियास'
-    ]);
+    // Official Samiti mapping from VIDHANSHABHA 2028 Excel (official_samiti_ward_hierarchy.json)
+    const gpToOfficialSamiti = new Map();
+    const normGpKey = (s) => String(s || '').normalize('NFC').trim().replace(/\s+/g, '').replace(/ड़|ड़/g, 'ड').replace(/ढ़|ढ़/g, 'ढ').replace(/़/g, '').replace(/[ंँ]/g, '');
+    try {
+      const officialHier = require('../config/official_samiti_ward_hierarchy.json');
+      for (const [samitiName, sObj] of Object.entries(officialHier || {})) {
+        for (const wObj of Object.values(sObj?.wards || {})) {
+          for (const gpName of Object.keys(wObj?.panchayats || {})) {
+            gpToOfficialSamiti.set(normGpKey(gpName), samitiName);
+          }
+        }
+      }
+    } catch (_) {}
 
     const panchayats = Object.values(gpMap).map(gp => {
-      let primaryTehsil = 'रायपुर';
-      const tehsilEntries = Object.entries(gp.tehsils);
-      if (tehsilEntries.length > 0) {
-        tehsilEntries.sort((a, b) => b[1] - a[1]);
-        primaryTehsil = tehsilEntries[0][0];
-      } else if (sahadaGps.has(gp.name)) {
-        primaryTehsil = 'सहाड़ा';
+      let primaryTehsil = gpToOfficialSamiti.get(normGpKey(gp.name)) || '';
+      if (!primaryTehsil) {
+        const tehsilEntries = Object.entries(gp.tehsils);
+        if (tehsilEntries.length > 0) {
+          tehsilEntries.sort((a, b) => b[1] - a[1]);
+          primaryTehsil = tehsilEntries[0][0];
+        } else {
+          primaryTehsil = 'रायपुर';
+        }
       }
       return {
         name: gp.name,
@@ -517,29 +526,34 @@ exports.hierarchyOptions = async (req, res, next) => {
     let finalPanchayats = panchayats;
     if (finalPanchayats.length === 0) {
       try {
-        const officialRaipur = require('../config/raipurOfficial29Panchayats.json');
-        finalPanchayats = officialRaipur.map(p => ({
-          name: p.name,
-          samiti: 'रायपुर',
-          tehsil: 'रायपुर',
-          totalVoters: p.pop || 0,
-          wards: Array.from({ length: p.wards || 11 }, (_, i) => String(i + 1)),
-          wardCounts: {},
-          villages: (p.villages || []).map(v => typeof v === 'string' ? v : v.name),
-          parts: []
-        }));
-        for (const sGp of sahadaGps) {
-          finalPanchayats.push({
-            name: sGp,
-            samiti: 'सहाड़ा',
-            tehsil: 'सहाड़ा',
-            totalVoters: 0,
-            wards: Array.from({ length: 9 }, (_, i) => String(i + 1)),
-            wardCounts: {},
-            villages: [sGp],
-            parts: []
-          });
+        const officialHier = require('../config/official_samiti_ward_hierarchy.json');
+        const byKey = new Map();
+        for (const [samitiName, sObj] of Object.entries(officialHier || {})) {
+          for (const wObj of Object.values(sObj?.wards || {})) {
+            for (const [gpName, gpObj] of Object.entries(wObj?.panchayats || {})) {
+              const key = `${samitiName}::${gpName}`;
+              const existing = byKey.get(key) || {
+                name: gpName,
+                samiti: samitiName,
+                tehsil: samitiName,
+                totalVoters: gpObj.population || 0,
+                wards: Array.from({ length: gpObj.totalWards || 9 }, (_, i) => String(i + 1)),
+                wardCounts: {},
+                villages: new Set(),
+                parts: []
+              };
+              for (const v of (gpObj.villages || [])) {
+                const vName = typeof v === 'string' ? v : v?.name;
+                if (vName) existing.villages.add(vName);
+              }
+              byKey.set(key, existing);
+            }
+          }
         }
+        finalPanchayats = Array.from(byKey.values()).map((x) => ({
+          ...x,
+          villages: Array.from(x.villages),
+        }));
       } catch (_) {}
     }
 

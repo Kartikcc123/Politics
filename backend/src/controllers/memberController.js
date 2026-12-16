@@ -464,9 +464,10 @@ exports.list = async (req, res, next) => {
     } else {
       const tehsilParam = tehsil || req.query.samiti || req.query.simiti;
       if (tehsilParam) {
+        const tRegex = hindiFlexibleRegex(tehsilParam);
         addOrClause([
-          { panchayatSamiti: hindiFlexibleRegex(tehsilParam) },
-          { tehsil: hindiFlexibleRegex(tehsilParam) }
+          { panchayatSamiti: tRegex },
+          { panchayatSamiti: { $in: ['', null] }, tehsil: tRegex }
         ]);
       }
     }
@@ -1355,10 +1356,11 @@ exports.filterOptions = async (req, res, next) => {
     } else {
       const tehsilParam = req.query.tehsil || req.query.samiti || req.query.simiti;
       if (tehsilParam) {
+        const tRegex = hindiFlexibleRegex(tehsilParam);
         filter.$and = [...(filter.$and || []), {
           $or: [
-            { panchayatSamiti: hindiFlexibleRegex(tehsilParam) },
-            { tehsil: hindiFlexibleRegex(tehsilParam) }
+            { panchayatSamiti: tRegex },
+            { panchayatSamiti: { $in: ['', null] }, tehsil: tRegex }
           ]
         }];
       }
