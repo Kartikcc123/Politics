@@ -31,6 +31,23 @@ import ocr_worker  # noqa: E402
 MAJOR_INCOMPLETE_PARTS = "24,221,142,307,216,241,254,276,267,271,34"
 DEFAULT_PDF_FOLDER = r"C:\Users\pc\Downloads\Final Publication 21.02.2026"
 GROUND_TRUTH_PATH = SCRIPT_DIR.parent / "src" / "config" / "pdfGroundTruth315.json"
+PROGRESS_PATH = SCRIPT_DIR / "fast_sync_progress.json"
+
+
+def load_progress():
+    try:
+        if PROGRESS_PATH.exists():
+            return json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {"full_done": ["24", "34"], "sup_done": []}
+
+
+def save_progress(prog):
+    try:
+        PROGRESS_PATH.write_text(json.dumps(prog, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def load_ground_truth():
@@ -193,13 +210,30 @@ def main():
         sys.exit(1)
 
     t0 = time.time()
+    prog = load_progress()
+    full_done_set = set(str(x) for x in prog.get("full_done", []))
+    sup_done_set = set(str(x) for x in prog.get("sup_done", []))
 
-    # PHASE 1: Full sync of major incomplete parts
+    # PHASE 1: Full sync of major incomplete parts (auto-resumes completed parts!)
     if not args.skip_missing_parts and args.missing_parts.strip():
-        print("\n============================================================", flush=True)
-        print(f" PHASE 1: FULL SYNC OF MAJOR INCOMPLETE PARTS ({args.missing_parts})", flush=True)
-        print("============================================================", flush=True)
-        dfs.run_folder_sync(str(folder), args.missing_parts, args.base_url, token)
+        requested_missing = [p.strip() for p in args.missing_parts.split(",") if p.strip()]
+        remaining_missing = [p for p in requested_missing if p not in full_done_set]
+        if remaining_missing:
+            print("\n============================================================", flush=True)
+            print(f" PHASE 1: FULL SYNC OF REMAINING INCOMPLETE PARTS ({','.join(remaining_missing)})", flush=True)
+            print("============================================================", flush=True)
+
+            def on_p1_event(ev):
+                if ev.get("type") == "file_done" and ev.get("partNumber"):
+                    pnum = str(ev["partNumber"])
+                    if pnum not in full_done_set:
+                        full_done_set.add(pnum)
+                        prog["full_done"] = sorted(full_done_set, key=lambda x: int(x) if x.isdigit() else 9999)
+                        save_progress(prog)
+
+            dfs.run_folder_sync(str(folder), ",".join(remaining_missing), args.base_url, token, on_event=on_p1_event)
+        else:
+            print("\nPHASE 1: All major incomplete parts already completed!", flush=True)
 
     # PHASE 2: Fast Supplement-Only Sync across all 315 PDFs
     if not args.skip_supplements:
@@ -215,21 +249,21 @@ def main():
         if allowed:
             pdfs = [p for p in pdfs if dfs.extract_part_number(p) in allowed]
 
-        # Skip parts already fully synced in Phase 1
-        already_full = dfs.parse_parts_filter(args.missing_parts) if (not args.skip_missing_parts and args.missing_parts.strip()) else set()
-
         total_add = 0
         total_del = 0
         processed = 0
         for idx, pdf in enumerate(pdfs, start=1):
             pnum = dfs.extract_part_number(pdf)
-            if already_full and pnum in already_full:
+            if pnum in full_done_set or pnum in sup_done_set:
                 continue
             try:
                 res = sync_supplements_for_pdf(pdf, args.base_url, token, gt.get(pnum))
                 total_add += res["additions"]
                 total_del += res["deletions"]
                 processed += 1
+                sup_done_set.add(pnum)
+                prog["sup_done"] = sorted(sup_done_set, key=lambda x: int(x) if x.isdigit() else 9999)
+                save_progress(prog)
                 if res["synced"] > 0 or idx % 20 == 0:
                     print(
                         f"[{idx}/{len(pdfs)}] Part {pnum}: +{res['additions']} Parivardhan, -{res['deletions']} Vilopan "
