@@ -2981,17 +2981,23 @@ exports.importMembersJson = async (req, res, next) => {
       const secName = cleanSectionName(m.sectionName || docSectionMap[secNum] || '');
 
       const effectivePart = partNum || cleanValue(m.partNumber);
+      const effectiveSerial = String(m.voterSerial || '').trim();
       const masterLoc = getMasterLocationForBooth(effectivePart);
       const finalVillage = masterLoc?.village || village || cleanValue(m.village);
       const finalGP = masterLoc?.gramPanchayat || cleanValue(header.gramPanchayat || sample.gramPanchayat || m.gramPanchayat);
+      // Never allow empty string "" on unique voterId index — assign deterministic REV-<part>-<serial> so ZERO cards drop!
+      const safeVoterId = (cleanEpic && cleanEpic.length >= 6)
+        ? cleanEpic
+        : `REV-${effectivePart || '0'}-${effectiveSerial || crypto.randomBytes(3).toString('hex')}`;
 
       const memberDoc = {
         name: cleanValue(m.name),
         guardianName: cleanValue(m.guardianName),
         relationType: m.relationType || (m.guardianName ? 'father' : ''),
         houseNumber: cleanValue(m.houseNumber),
-        voterSerial: String(m.voterSerial || '').trim(),
-        voterId: cleanEpic,
+        voterSerial: effectiveSerial,
+        voterId: safeVoterId,
+        ocrNeedsReview: !(cleanEpic && isValidEpic(cleanEpic)),
         age: Number(m.age) || undefined,
         gender: normalizeGender(m.gender),
         sectionNumber: secNum,
@@ -3139,6 +3145,7 @@ exports.importMembersJson = async (req, res, next) => {
           'name', 'guardianName', 'relationType', 'houseNumber', 'voterSerial',
           'age', 'gender', 'sectionNumber', 'sectionName',
           'assemblyNumber', 'assemblyName', 'partNumber', 'village', 'gramPanchayat',
+          'panchayatSamiti', 'tehsil', 'panchayatSamitiWard',
         ];
         for (const field of rollFields) {
           const incomingVal = memberDoc[field];
@@ -3227,16 +3234,22 @@ exports.importMembersJson = async (req, res, next) => {
             await Member.updateOne(op.updateOne.filter, op.updateOne.update, { upsert: true });
             importedCount++;
           } catch (singleErr) {
-            // If voterId collided on unique index, save with unique review identifier to prevent data loss
+            // If voterId collided on unique index (empty or duplicate EPIC), save with unique review identifier so ZERO voters drop
             try {
-              const safeUpdate = { ...op.updateOne.update };
-              if (safeUpdate.$set?.voterId) {
-                safeUpdate.$set.ocrNeedsReview = true;
-                safeUpdate.$set.verificationStatus = 'needs_review';
-                safeUpdate.$set.voterId = `${safeUpdate.$set.voterId}-REV-${op.updateOne.filter.voterSerial || Date.now()}`;
-                await Member.updateOne(op.updateOne.filter, safeUpdate, { upsert: true });
-                importedCount++;
-              }
+              const safeUpdate = {
+                ...op.updateOne.update,
+                $set: { ...(op.updateOne.update.$set || {}) },
+              };
+              const basePart = safeUpdate.$set.partNumber || op.updateOne.filter?.partNumber || '0';
+              const baseSerial = safeUpdate.$set.voterSerial || op.updateOne.filter?.voterSerial || crypto.randomBytes(2).toString('hex');
+              const baseEpic = String(safeUpdate.$set.voterId || '').trim();
+              safeUpdate.$set.ocrNeedsReview = true;
+              safeUpdate.$set.verificationStatus = 'needs_review';
+              safeUpdate.$set.voterId = baseEpic
+                ? `${baseEpic}-REV-${basePart}-${baseSerial}-${crypto.randomBytes(2).toString('hex')}`
+                : `REV-${basePart}-${baseSerial}-${crypto.randomBytes(2).toString('hex')}`;
+              await Member.updateOne(op.updateOne.filter, safeUpdate, { upsert: true });
+              importedCount++;
             } catch (_) {}
           }
         }
