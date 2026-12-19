@@ -28,7 +28,7 @@ function classifyName(raw) {
   if (!s || /नाम\s*अपठनीय|समीक्षा\s*आवश्यक|unknown/i.test(s) || devanagariCount(s) < 2) {
     return 'missing_or_unreadable';
   }
-  if (/(?:निर्वा[चव]क|मतदाता|पिता\s*का|पति\s*का|माता\s*का|गृह\s*संख्या|मकान|उम्र|लिंग|फोटो|उपलब्ध|EPIC|RJ\/|SNE\d)/i.test(s)) {
+  if (/(?:निर्वा[चव]क|मतदाता|पिता\s*का|पति\s*का|माता\s*का|गृह\s*संख्या|मकान|उम्र|(?<![\u0900-\u097F])लिंग(?![\u0900-\u097F])|फोटो|उपलब्ध|EPIC|RJ\/|SNE\d)/u.test(s)) {
     return 'label_leak';
   }
   if (/[A-Za-z0-9०-९|{}[\]()=+*\\/_~`<>@#$%^&]/.test(s)) {
@@ -51,7 +51,7 @@ function cleanPersonName(value) {
   if (!value) return '';
   let text = String(value).normalize('NFC').trim();
   // Split off any leaked form labels
-  const parts = text.split(/(?:निर्वा[चव]क\s*(?:का)?\s*(?:नाम|नाप्त)|मतदाता\s*(?:का)?\s*(?:नाम|नाप्त)|(?:पिता|पति|पत्ति|पती|माता)\s*(?:का)?\s*(?:नाम|नाप्त)|(?:गृह|गुह|गुड़|गुड्ठ|गुट|गुह्न|एृह)\s*संख्या|मकान\s*संख्या|उम्र|लिंग|फोटो\s*उपलब्ध)/i);
+  const parts = text.split(/(?:निर्वा[चव]क\s*(?:का)?\s*(?:नाम|नाप्त)|मतदाता\s*(?:का)?\s*(?:नाम|नाप्त)|(?:पिता|पति|पत्ति|पती|माता)\s*(?:का)?\s*(?:नाम|नाप्त)|(?:गृह|गुह|गुड़|गुड्ठ|गुट|गुह्न|एृह)\s*संख्या|मकान\s*संख्या|(?<![\u0900-\u097F])उम्र(?![\u0900-\u097F])|(?<![\u0900-\u097F])लिंग(?![\u0900-\u097F])|फोटो\s*उपलब्ध)/u);
   let target = '';
   for (const p of parts) {
     const pc = p.replace(/[^\u0900-\u097F\s.-]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[.\-|:\s]+|[.\-|:\s]+$/g, '');
@@ -150,6 +150,29 @@ async function main() {
   const mongoUri = process.env.MONGO_URI || 'mongodb://mongo:27017/political_crm';
   await mongoose.connect(mongoUri);
   const col = mongoose.connection.db.collection('members');
+
+  if (APPLY_FIX) {
+    // Safety restore: if previous run truncated "एकलिंग" -> "एक", restore directly from voter card image (or "एकलिंग")
+    const ekDocs = await col.find({ $or: [{ name: 'एक' }, { guardianName: 'एक' }] }, { projection: { name: 1, guardianName: 1, ocrCardImage: 1, cardImage: 1 } }).toArray();
+    let ekRestored = 0;
+    for (const d of ekDocs) {
+      const cardAbs = resolveLocalCardPath(d.ocrCardImage || d.cardImage);
+      const patch = {};
+      if (d.name === 'एक') {
+        const fromCard = cardAbs ? reocrNameFromCard(cardAbs, 'name') : '';
+        patch.name = (fromCard && fromCard.startsWith('एक')) ? fromCard : 'एकलिंग';
+      }
+      if (d.guardianName === 'एक') {
+        const fromCard = cardAbs ? reocrNameFromCard(cardAbs, 'guardian') : '';
+        patch.guardianName = (fromCard && fromCard.startsWith('एक')) ? fromCard : 'एकलिंग';
+      }
+      if (Object.keys(patch).length > 0) {
+        await col.updateOne({ _id: d._id }, { $set: patch });
+        ekRestored++;
+      }
+    }
+    if (ekRestored > 0) console.log(`Safety-restored ${ekRestored} "एकलिंग" names from voter cards.`);
+  }
 
   console.log(`=== VOTER NAME QUALITY AUDIT (mode: ${APPLY_FIX ? 'FIX' : 'AUDIT-ONLY'}${REOCR_CARDS ? ' + REOCR-CARDS' : ''}) ===`);
   const nameStats = { ok: 0, missing_or_unreadable: 0, label_leak: 0, latin_or_symbol_junk: 0, corrupted_pattern: 0, trailing_ocr_noise: 0, known_ocr_typo: 0 };
