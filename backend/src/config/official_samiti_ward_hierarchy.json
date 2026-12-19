@@ -42,17 +42,72 @@
               }
             ],
             "wardDetails": [
-              { "ward": "1", "mukhyaGram": "भींटा - सेमलाट", "voters": 464, "area": "पटवार भवन, सेमलाट सम्पूर्ण" },
-              { "ward": "2", "mukhyaGram": "भींटा", "voters": 461, "area": "चारभुजा मंदिर एवं तुलसी देवी क्षेत्र" },
-              { "ward": "3", "mukhyaGram": "भींटा", "voters": 442, "area": "पटवार भवन, भंवरखेड़ा एवं रामपुरा क्षेत्र" },
-              { "ward": "4", "mukhyaGram": "सरेवडी", "voters": 373, "area": "जैन मोहल्ला, बेरवा मोहल्ला, भीलबस्ती" },
-              { "ward": "5", "mukhyaGram": "सरेवडी", "voters": 364, "area": "चारभुजा मंदिर गली, बस स्टैंड क्षेत्र" },
-              { "ward": "6", "mukhyaGram": "सरेवडी का बाडीया", "voters": 256, "area": "सरेवडी का बाडीया, राजपूत मोहल्ला, निचला बाडीया सम्पूर्ण" },
-              { "ward": "7", "mukhyaGram": "जोरावरपुरा", "voters": 238, "area": "सुथार मोहल्ला एवं सम्पूर्ण ग्राम" },
-              { "ward": "8", "mukhyaGram": "भटेवर", "voters": 401, "area": "सुथार मोहल्ला एवं लुहार मोहल्ला" },
-              { "ward": "9", "mukhyaGram": "भटेवर", "voters": 373, "area": "गुलाब कंवर, मगना गुर्जर क्षेत्र" },
-              { "ward": "10", "mukhyaGram": "भटेवर", "voters": 378, "area": "रुकमती गुर्जर, मीठू लुहार क्षेत्र" },
-              { "ward": "11", "mukhyaGram": "रूपा का खेडा", "voters": 471, "area": "सम्पूर्ण रूपा का खेडा, मेन रोड़ तक" }
+              {
+                "ward": "1",
+                "mukhyaGram": "भींटा - सेमलाट",
+                "voters": 464,
+                "area": "पटवार भवन, सेमलाट सम्पूर्ण"
+              },
+              {
+                "ward": "2",
+                "mukhyaGram": "भींटा",
+                "voters": 461,
+                "area": "चारभुजा मंदिर एवं तुलसी देवी क्षेत्र"
+              },
+              {
+                "ward": "3",
+                "mukhyaGram": "भींटा",
+                "voters": 442,
+                "area": "पटवार भवन, भंवरखेड़ा एवं रामपुरा क्षेत्र"
+              },
+              {
+                "ward": "4",
+                "mukhyaGram": "सरेवडी",
+                "voters": 373,
+                "area": "जैन मोहल्ला, बेरवा मोहल्ला, भीलबस्ती"
+              },
+              {
+                "ward": "5",
+                "mukhyaGram": "सरेवडी",
+                "voters": 364,
+                "area": "चारभुजा मंदिर गली, बस स्टैंड क्षेत्र"
+              },
+              {
+                "ward": "6",
+                "mukhyaGram": "सरेवडी का बाडीया",
+                "voters": 256,
+                "area": "सरेवडी का बाडीया, राजपूत मोहल्ला, निचला बाडीया सम्पूर्ण"
+              },
+              {
+                "ward": "7",
+                "mukhyaGram": "जोरावरपुरा",
+                "voters": 238,
+                "area": "सुथार मोहल्ला एवं सम्पूर्ण ग्राम"
+              },
+              {
+                "ward": "8",
+                "mukhyaGram": "भटेवर",
+                "voters": 401,
+                "area": "सुथार मोहल्ला एवं लुहार मोहल्ला"
+              },
+              {
+                "ward": "9",
+                "mukhyaGram": "भटेवर",
+                "voters": 373,
+                "area": "गुलाब कंवर, मगना गुर्जर क्षेत्र"
+              },
+              {
+                "ward": "10",
+                "mukhyaGram": "भटेवर",
+                "voters": 378,
+                "area": "रुकमती गुर्जर, मीठू लुहार क्षेत्र"
+              },
+              {
+                "ward": "11",
+                "mukhyaGram": "रूपा का खेडा",
+                "voters": 471,
+                "area": "सम्पूर्ण रूपा का खेडा, मेन रोड़ तक"
+              }
             ]
           },
           "कलाल खेडी": {
@@ -1724,17 +1779,14 @@
     }
   },
   "सुवाणा": {
-    "name": "सुवाणा",
+    "totalWards": 12,
     "wards": {
       "वार्ड संख्या 16": {
-        "wardNumber": "16",
-        "wardLabel": "वार्ड संख्या 16",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 16,
         "panchayats": {
           "बीलिया कलां": {
-            "name": "बीलिया कलां",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "बीलिया कलां",
@@ -1749,32 +1801,32 @@
         }
       },
       "वार्ड संख्या 17": {
-        "wardNumber": "17",
-        "wardLabel": "वार्ड संख्या 17",
-        "zilaWard": "जिला परिषद वार्ड संख्या 11",
+        "wardNumber": 17,
         "panchayats": {
           "दरीबा": {
-            "name": "दरीबा",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "दरीबा",
+                "population": 0
+              },
+              {
+                "name": "सालमपुरा",
                 "population": 0
               }
             ]
           },
           "कोटडी": {
-            "name": "कोटडी",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "कोटडी",
                 "population": 0
               },
               {
-                "name": "समोडी",
+                "name": "समोड़ी",
                 "population": 0
               },
               {
@@ -1790,29 +1842,25 @@
         }
       },
       "वार्ड संख्या 18": {
-        "wardNumber": "18",
-        "wardLabel": "वार्ड संख्या 18",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 18,
         "panchayats": {
           "गुन्दली": {
-            "name": "गुन्दली",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "गुन्दली",
                 "population": 0
               },
               {
-                "name": "दादीया",
+                "name": "दादिया",
                 "population": 0
               }
             ]
           },
           "ओझाघर": {
-            "name": "ओझाघर",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "ओझाघर",
@@ -1831,11 +1879,11 @@
                 "population": 0
               },
               {
-                "name": "लापलियाखेडा",
+                "name": "लापलिया खेड़ा",
                 "population": 0
               },
               {
-                "name": "टीलाखेडा",
+                "name": "टीला का खेडा",
                 "population": 0
               }
             ]
@@ -1843,14 +1891,11 @@
         }
       },
       "वार्ड संख्या 19": {
-        "wardNumber": "19",
-        "wardLabel": "वार्ड संख्या 19",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 19,
         "panchayats": {
           "सांगवा": {
-            "name": "सांगवा",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "सांगवा",
@@ -1859,7 +1904,13 @@
               {
                 "name": "तिलोली",
                 "population": 0
-              },
+              }
+            ]
+          },
+          "एकलिंगपुरा": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
               {
                 "name": "एकलिंगपुरा",
                 "population": 0
@@ -1877,25 +1928,11 @@
         }
       },
       "वार्ड संख्या 20": {
-        "wardNumber": "20",
-        "wardLabel": "वार्ड संख्या 20",
-        "zilaWard": "जिला परिषद वार्ड संख्या 11",
+        "wardNumber": 20,
         "panchayats": {
-          "दरीबा": {
-            "name": "दरीबा",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "सालमपुरा",
-                "population": 0
-              }
-            ]
-          },
           "रामपुरिया": {
-            "name": "रामपुरिया",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "रामपुरिया",
@@ -1912,9 +1949,8 @@
             ]
           },
           "कोचरिया": {
-            "name": "कोचरिया",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "मण्डपिया",
@@ -1937,9 +1973,7 @@
         }
       },
       "वार्ड संख्या 21": {
-        "wardNumber": "21",
-        "wardLabel": "वार्ड संख्या 21",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 21,
         "panchayats": {
           "कारोईकलां": {
             "name": "कारोईकलां",
@@ -1967,15 +2001,20 @@
         }
       },
       "वार्ड संख्या 22": {
-        "wardNumber": "22",
-        "wardLabel": "वार्ड संख्या 22",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 22,
         "panchayats": {
           "मोमी": {
-            "name": "मोमी",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
+              {
+                "name": "मोमी",
+                "population": 0
+              },
+              {
+                "name": "चावण्डरी",
+                "population": 0
+              },
               {
                 "name": "जागदरी",
                 "population": 0
@@ -1986,10 +2025,9 @@
               }
             ]
           },
-          "सेथुरिया": {
-            "name": "सेथुरिया",
+          "सैथूरिया": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "चेनपुरा",
@@ -2010,9 +2048,8 @@
             ]
           },
           "सोपुरा": {
-            "name": "सोपुरा",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "गोवलिया",
@@ -2027,7 +2064,11 @@
                 "population": 0
               },
               {
-                "name": "तगडीया",
+                "name": "कैलाशपुरी",
+                "population": 0
+              },
+              {
+                "name": "तगडिया",
                 "population": 0
               }
             ]
@@ -2035,17 +2076,14 @@
         }
       },
       "वार्ड संख्या 23": {
-        "wardNumber": "23",
-        "wardLabel": "वार्ड संख्या 23",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 23,
         "panchayats": {
           "गुरलां": {
-            "name": "गुरलां",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
-                "name": "गुरला",
+                "name": "गुरलां",
                 "population": 0
               },
               {
@@ -2053,63 +2091,33 @@
                 "population": 0
               }
             ]
-          },
-          "सोपुरा": {
-            "name": "सोपुरा",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "कैलाशपुरी",
-                "population": 0
-              }
-            ]
-          },
-          "मोमी": {
-            "name": "मोमी",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "मोमी",
-                "population": 0
-              },
-              {
-                "name": "चावण्डरी",
-                "population": 0
-              }
-            ]
           }
         }
       },
       "वार्ड संख्या 24": {
-        "wardNumber": "24",
-        "wardLabel": "वार्ड संख्या 24",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 24,
         "panchayats": {
           "भोपालगढ": {
-            "name": "भोपालगढ",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "भोपालगढ",
                 "population": 0
               },
               {
-                "name": "ढोलीखेडा",
+                "name": "नौगाँवां",
                 "population": 0
               },
               {
-                "name": "नौगांवा",
+                "name": "ढोलीखेडा",
                 "population": 0
               }
             ]
           },
-          "दूडिया": {
-            "name": "दूडिया",
+          "दुडिया": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "दुडिया",
@@ -2120,18 +2128,11 @@
                 "population": 0
               },
               {
-                "name": "जवासिया",
+                "name": "सायला",
                 "population": 0
-              }
-            ]
-          },
-          "आमली पुरावतन": {
-            "name": "आमली पुरावतन",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
+              },
               {
-                "name": "शिवपुरा",
+                "name": "जवासिया",
                 "population": 0
               }
             ]
@@ -2139,47 +2140,36 @@
         }
       },
       "वार्ड संख्या 25": {
-        "wardNumber": "25",
-        "wardLabel": "वार्ड संख्या 25",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 25,
         "panchayats": {
-          "ओज्याडा": {
-            "name": "ओज्याडा",
+          "औज्याडा": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "सगतपुरिया",
                 "population": 0
-              }
-            ]
-          },
-          "आमली पुरावतन": {
-            "name": "आमली पुरावतन",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "आमली पुरावतन",
-                "population": 0
               },
               {
-                "name": "छाछेडी",
+                "name": "औज्याडा",
                 "population": 0
               }
             ]
           },
-          "बरडोद": {
-            "name": "बरडोद",
+          "आमली पुरावतान": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
-                "name": "मोहनपुरा",
+                "name": "शिवपुरा",
                 "population": 0
               },
               {
-                "name": "बरडोद",
+                "name": "आमली पुरावतान",
+                "population": 0
+              },
+              {
+                "name": "छाछेड़ी",
                 "population": 0
               }
             ]
@@ -2187,17 +2177,28 @@
         }
       },
       "वार्ड संख्या 26": {
-        "wardNumber": "26",
-        "wardLabel": "वार्ड संख्या 26",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 26,
         "panchayats": {
           "बरडोद": {
-            "name": "बरडोद",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
-                "name": "कान्याखेडी",
+                "name": "बरडोद",
+                "population": 0
+              },
+              {
+                "name": "मोहनपुरा",
+                "population": 0
+              }
+            ]
+          },
+          "कान्याखेड़ी": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
+              {
+                "name": "कान्याखेड़ी",
                 "population": 0
               },
               {
@@ -2205,29 +2206,15 @@
                 "population": 0
               }
             ]
-          },
-          "ओज्याडा": {
-            "name": "ओज्याडा",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "ओज्याडा",
-                "population": 0
-              }
-            ]
           }
         }
       },
       "वार्ड संख्या 27": {
-        "wardNumber": "27",
-        "wardLabel": "वार्ड संख्या 27",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 27,
         "panchayats": {
           "खैराबाद": {
-            "name": "खैराबाद",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "खैराबाद",
@@ -2236,28 +2223,37 @@
               {
                 "name": "थला का खेडा",
                 "population": 0
-              },
+              }
+            ]
+          },
+          "नाथड़ियास": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
               {
-                "name": "भैसाकुण्डल",
+                "name": "भैंसाकुण्डल",
                 "population": 0
               },
+              {
+                "name": "कुम्हारिया खेडा",
+                "population": 0
+              },
+              {
+                "name": "नाथड़ियास",
+                "population": 0
+              }
+            ]
+          },
+          "देवली": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
               {
                 "name": "देवली",
                 "population": 0
               },
               {
                 "name": "राजोला",
-                "population": 0
-              }
-            ]
-          },
-          "दूडिया": {
-            "name": "दूडिया",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "सायला",
                 "population": 0
               }
             ]

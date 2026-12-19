@@ -111,7 +111,7 @@ const boothToVillageMap = {
   107: { village: "अरनिया जागीर", label: "भाग 107 - अरनिया जागीर", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 2, अरनिया जागीर" },
   108: { village: "पालरा", label: "भाग 108 - पालरा", building: "राजकीय प्राथमिक विद्यालय, कमरा न0 2, पालरां" },
   109: { village: "उम्मेदपुरा", label: "भाग 109 - उम्मेदपुरा", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 2, उम्मेदपुरा" },
-  110: { village: "नीमखेड़ा", label: "भाग 110 - नीमखेड़ा", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 4, नीमखेड़ा" },
+  110: { village: "उम्मेदपुरा", label: "भाग 110 - उम्मेदपुरा", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 4, नीमखेड़ा" },
   111: { village: "आटावाड़ा", label: "भाग 111 - आटावाड़ा", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 , आटावाड़ा" },
   112: { village: "कोशीथल", label: "भाग 112 - कोशीथल", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 7, कोशीथल" },
   113: { village: "कोशीथल", label: "भाग 113 - कोशीथल", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 8, कोशीथल" },
@@ -287,7 +287,7 @@ const boothToVillageMap = {
   283: { village: "बरड़ोद", label: "भाग 283 - बरड़ोद", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 3, बरड़ोद" },
   284: { village: "बरड़ोद", label: "भाग 284 - बरड़ोद", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 , बरड़ोद" },
   285: { village: "बरड़ोद", label: "भाग 285 - बरड़ोद", building: "महात्मा गांधी राजकीय विद्यालय, कमरा न0 4, बरडोद" },
-  286: { village: "आमली पुरावतन", label: "भाग 286 - आमली पुरावतन", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 2, आमली पुरावतान" },
+  286: { village: "आमली पुरावतान", label: "भाग 286 - आमली पुरावतान", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 2, आमली पुरावतान" },
   287: { village: "छाछेड़ी", label: "भाग 287 - छाछेड़ी", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 2, छाछेड़ी" },
   288: { village: "ओज्याड़ा", label: "भाग 288 - ओज्याड़ा", building: "राजकीय बालिका उच्च प्राथमिक विद्यालय, कमरा न0 9, ओज्याड़ा" },
   289: { village: "ओज्याड़ा", label: "भाग 289 - ओज्याड़ा", building: "राजकीय बालिका उच्च प्राथमिक विद्यालय, कमरा न0 7, ओज्याड़ा" },
@@ -301,11 +301,11 @@ const boothToVillageMap = {
   297: { village: "देवली", label: "भाग 297 - देवली", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 3, देवली" },
   298: { village: "ढोली खेड़ा", label: "भाग 298 - ढोली खेड़ा", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 8, ढोली खेड़ा" },
   299: { village: "राजोला", label: "भाग 299 - राजोला", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 4, राजोला" },
-  300: { village: "देवली", label: "भाग 300 - देवली", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 2, नाथड़ियास" },
-  301: { village: "फांगडिया खेड़ा", label: "भाग 301 - फांगडिया खेड़ा", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 , फामडिया खेड़ा देवली" },
+  300: { village: "नाथड़ियास", label: "भाग 300 - नाथड़ियास", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 2, नाथड़ियास" },
+  301: { village: "फामडिया खेड़ा", label: "भाग 301 - फामडिया खेड़ा", building: "राजकीय उच्च प्राथमिक विद्यालय, कमरा न0 , फामडिया खेड़ा देवली" },
   302: { village: "बीलिया कलां", label: "भाग 302 - बीलिया कलां", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 2, बीलिया कलां" },
   303: { village: "बीलिया कलां", label: "भाग 303 - बीलिया कलां", building: "राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 9, बीलिया कलां" },
-  304: { village: "बीलिया कलां", label: "भाग 304 - बीलिया कलां", building: "राजकीय बालिका उच्च माध्यमिक विद्यालय, कमरा न0 2, हमीरगढ़" },
+  304: { village: "हमीरगढ़", label: "भाग 304 - हमीरगढ़", building: "राजकीय बालिका उच्च माध्यमिक विद्यालय, कमरा न0 2, हमीरगढ़" },
   305: { village: "हमीरगढ़", label: "भाग 305 - हमीरगढ़", building: "राजकीय घासीलाल वरीष्ठ उपाध्याय संस्कृत विद्यालय, कमरा न0 4," },
   306: { village: "हमीरगढ़", label: "भाग 306 - हमीरगढ़", building: "पीएमश्री राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 , हमीरगढ़" },
   307: { village: "हमीरगढ़", label: "भाग 307 - हमीरगढ़", building: "पीएमश्री राजकीय उच्च माध्यमिक विद्यालय, कमरा न0 3, हमीरगढ़" },
@@ -334,6 +334,8 @@ function _normHindiKey(str) {
     .replace(/ू/g, 'ु')
     .replace(/ै/g, 'े')
     .replace(/ौ/g, 'ो')
+    .replace(/औ/g, 'ओ')
+    .replace(/ऐ/g, 'ए')
     .replace(/ण्ड/g, 'ंड')
     .replace(/न्ध/g, 'ंध')
     .replace(/न्द/g, 'ंद')
@@ -368,8 +370,8 @@ for (const [samiti, sObj] of Object.entries(officialSamitiHierarchy || {})) {
 const _explicitPartHierarchyOverrides = {
   136: { panchayatSamiti: 'सहाड़ा', tehsil: 'सहाड़ा', gramPanchayat: 'उल्लाई', panchayatSamitiWard: 'वार्ड संख्या 5', zilaParishadWard: 'जिला परिषद वार्ड 25' },
   140: { panchayatSamiti: 'सहाड़ा', tehsil: 'सहाड़ा', gramPanchayat: 'खांखला', panchayatSamitiWard: 'वार्ड संख्या 8', zilaParishadWard: 'जिला परिषद वार्ड 25' },
-  279: { panchayatSamiti: 'सुवाणा', tehsil: 'सुवाणा', gramPanchayat: 'दूडिया', panchayatSamitiWard: 'वार्ड संख्या 24', zilaParishadWard: 'जिला परिषद वार्ड 29' },
-  301: { panchayatSamiti: 'सुवाणा', tehsil: 'सुवाणा', gramPanchayat: 'खैराबाद', panchayatSamitiWard: 'वार्ड संख्या 27', zilaParishadWard: 'जिला परिषद वार्ड 30' },
+  279: { panchayatSamiti: 'सुवाणा', tehsil: 'सुवाणा', gramPanchayat: 'सोपुरा', panchayatSamitiWard: 'वार्ड संख्या 22', zilaParishadWard: '' },
+  301: { panchayatSamiti: 'सुवाणा', tehsil: 'सुवाणा', gramPanchayat: 'खैराबाद', panchayatSamitiWard: 'वार्ड संख्या 27', zilaParishadWard: '' },
 };
 
 function getExpectedSamitiForPart(partNumber) {
@@ -378,8 +380,8 @@ function getExpectedSamitiForPart(partNumber) {
   if (p >= 1 && p <= 98) return 'रायपुर';
   if (p >= 177 && p <= 191) return 'नगर पालिका गंगापुर';
   if ((p >= 99 && p <= 176) || (p >= 192 && p <= 234)) return 'सहाड़ा';
-  if (p >= 235 && p <= 304) return 'सुवाणा';
-  if (p >= 305 && p <= 315) return 'नगर पालिका हमीरगढ़';
+  if (p >= 235 && p <= 303) return 'सुवाणा';
+  if (p >= 304 && p <= 315) return 'नगर पालिका हमीरगढ़';
   return '';
 }
 
@@ -396,7 +398,7 @@ function resolveHierarchyForVillage(villageName, partNumber = null) {
         zilaParishadWard: '',
       };
     }
-    if (p >= 305 && p <= 315) {
+    if (p >= 304 && p <= 315) {
       return {
         panchayatSamiti: 'नगर पालिका हमीरगढ़',
         tehsil: 'नगर पालिका हमीरगढ़',

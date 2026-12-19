@@ -592,36 +592,53 @@ const samitiHierarchyData = <String, Map<String, dynamic>>{
   'सुवाणा': {
     'icon': Icons.nature_people_rounded,
     'color': Color(0xff9333ea),
-    'gpCount': 19,
-    'villageCount': 68,
+    'gpCount': 23,
+    'villageCount': 70,
     'panchayats': {
-      'आमली पुरावतन': {
-        'wards': 0,
+      'आमली पुरावतान': {
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'शिवपुरा', 'parts': '', 'pop': 0},
-          {'name': 'आमली पुरावतन', 'parts': '', 'pop': 0},
-          {'name': 'छाछेडी', 'parts': '', 'pop': 0},
+          {'name': 'आमली पुरावतान', 'parts': '', 'pop': 0},
+          {'name': 'छाछेड़ी', 'parts': '', 'pop': 0},
         ],
       },
-      'ओज्याडा': {
-        'wards': 0,
+      'एकलिंगपुरा': {
+        'wards': 9,
         'pop': 0,
         'villages': [
-          {'name': 'सगतपुरिया', 'parts': '', 'pop': 0},
-          {'name': 'ओज्याडा', 'parts': '', 'pop': 0},
+          {'name': 'एकलिंगपुरा', 'parts': '', 'pop': 0},
+          {'name': 'आबाखेडी', 'parts': '', 'pop': 0},
+          {'name': 'छापरी', 'parts': '', 'pop': 0},
         ],
       },
       'ओझाघर': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'ओझाघर', 'parts': '', 'pop': 0},
           {'name': 'रायडा', 'parts': '', 'pop': 0},
           {'name': 'रघुनाथपुरा', 'parts': '', 'pop': 0},
           {'name': 'राजपुरा', 'parts': '', 'pop': 0},
-          {'name': 'लापलियाखेडा', 'parts': '', 'pop': 0},
-          {'name': 'टीलाखेडा', 'parts': '', 'pop': 0},
+          {'name': 'लापलिया खेड़ा', 'parts': '', 'pop': 0},
+          {'name': 'टीला का खेडा', 'parts': '', 'pop': 0},
+        ],
+      },
+      'औज्याडा': {
+        'wards': 9,
+        'pop': 0,
+        'villages': [
+          {'name': 'सगतपुरिया', 'parts': '', 'pop': 0},
+          {'name': 'औज्याडा', 'parts': '', 'pop': 0},
+        ],
+      },
+      'कान्याखेड़ी': {
+        'wards': 9,
+        'pop': 0,
+        'villages': [
+          {'name': 'कान्याखेड़ी', 'parts': '', 'pop': 0},
+          {'name': 'तख्तपुरा', 'parts': '', 'pop': 0},
         ],
       },
       'कारोईकलां': {
@@ -635,7 +652,7 @@ const samitiHierarchyData = <String, Map<String, dynamic>>{
         ],
       },
       'कोचरिया': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'मण्डपिया', 'parts': '', 'pop': 0},
@@ -645,72 +662,84 @@ const samitiHierarchyData = <String, Map<String, dynamic>>{
         ],
       },
       'कोटडी': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'कोटडी', 'parts': '', 'pop': 0},
-          {'name': 'समोडी', 'parts': '', 'pop': 0},
+          {'name': 'समोड़ी', 'parts': '', 'pop': 0},
           {'name': 'कीरतपुरा', 'parts': '', 'pop': 0},
           {'name': 'ईरास', 'parts': '', 'pop': 0},
         ],
       },
       'खैराबाद': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'खैराबाद', 'parts': '', 'pop': 0},
           {'name': 'थला का खेडा', 'parts': '', 'pop': 0},
-          {'name': 'भैसाकुण्डल', 'parts': '', 'pop': 0},
-          {'name': 'देवली', 'parts': '', 'pop': 0},
-          {'name': 'राजोला', 'parts': '', 'pop': 0},
         ],
       },
       'गुन्दली': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'गुन्दली', 'parts': '', 'pop': 0},
-          {'name': 'दादीया', 'parts': '', 'pop': 0},
+          {'name': 'दादिया', 'parts': '', 'pop': 0},
         ],
       },
       'गुरलां': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
-          {'name': 'गुरला', 'parts': '', 'pop': 0},
+          {'name': 'गुरलां', 'parts': '', 'pop': 0},
           {'name': 'पार्वतीपुरा', 'parts': '', 'pop': 0},
         ],
       },
       'दरीबा': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'दरीबा', 'parts': '', 'pop': 0},
           {'name': 'सालमपुरा', 'parts': '', 'pop': 0},
         ],
       },
-      'दूडिया': {
-        'wards': 0,
+      'दुडिया': {
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'दुडिया', 'parts': '', 'pop': 0},
           {'name': 'खेत हजारिया', 'parts': '', 'pop': 0},
-          {'name': 'जवासिया', 'parts': '', 'pop': 0},
           {'name': 'सायला', 'parts': '', 'pop': 0},
+          {'name': 'जवासिया', 'parts': '', 'pop': 0},
+        ],
+      },
+      'देवली': {
+        'wards': 9,
+        'pop': 0,
+        'villages': [
+          {'name': 'देवली', 'parts': '', 'pop': 0},
+          {'name': 'राजोला', 'parts': '', 'pop': 0},
+        ],
+      },
+      'नाथड़ियास': {
+        'wards': 9,
+        'pop': 0,
+        'villages': [
+          {'name': 'भैंसाकुण्डल', 'parts': '', 'pop': 0},
+          {'name': 'कुम्हारिया खेडा', 'parts': '', 'pop': 0},
+          {'name': 'नाथड़ियास', 'parts': '', 'pop': 0},
         ],
       },
       'बरडोद': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
-          {'name': 'मोहनपुरा', 'parts': '', 'pop': 0},
           {'name': 'बरडोद', 'parts': '', 'pop': 0},
-          {'name': 'कान्याखेडी', 'parts': '', 'pop': 0},
-          {'name': 'तख्तपुरा', 'parts': '', 'pop': 0},
+          {'name': 'मोहनपुरा', 'parts': '', 'pop': 0},
         ],
       },
       'बीलिया कलां': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'बीलिया कलां', 'parts': '', 'pop': 0},
@@ -718,26 +747,26 @@ const samitiHierarchyData = <String, Map<String, dynamic>>{
         ],
       },
       'भोपालगढ': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'भोपालगढ', 'parts': '', 'pop': 0},
+          {'name': 'नौगाँवां', 'parts': '', 'pop': 0},
           {'name': 'ढोलीखेडा', 'parts': '', 'pop': 0},
-          {'name': 'नौगांवा', 'parts': '', 'pop': 0},
         ],
       },
       'मोमी': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
-          {'name': 'जागदरी', 'parts': '', 'pop': 0},
-          {'name': 'पाबूनगर', 'parts': '', 'pop': 0},
           {'name': 'मोमी', 'parts': '', 'pop': 0},
           {'name': 'चावण्डरी', 'parts': '', 'pop': 0},
+          {'name': 'जागदरी', 'parts': '', 'pop': 0},
+          {'name': 'पाबूनगर', 'parts': '', 'pop': 0},
         ],
       },
       'रामपुरिया': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'रामपुरिया', 'parts': '', 'pop': 0},
@@ -746,18 +775,15 @@ const samitiHierarchyData = <String, Map<String, dynamic>>{
         ],
       },
       'सांगवा': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'सांगवा', 'parts': '', 'pop': 0},
           {'name': 'तिलोली', 'parts': '', 'pop': 0},
-          {'name': 'एकलिंगपुरा', 'parts': '', 'pop': 0},
-          {'name': 'आबाखेडी', 'parts': '', 'pop': 0},
-          {'name': 'छापरी', 'parts': '', 'pop': 0},
         ],
       },
-      'सेथुरिया': {
-        'wards': 0,
+      'सैथूरिया': {
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'चेनपुरा', 'parts': '', 'pop': 0},
@@ -767,14 +793,14 @@ const samitiHierarchyData = <String, Map<String, dynamic>>{
         ],
       },
       'सोपुरा': {
-        'wards': 0,
+        'wards': 9,
         'pop': 0,
         'villages': [
           {'name': 'गोवलिया', 'parts': '', 'pop': 0},
           {'name': 'कानपुरा', 'parts': '', 'pop': 0},
           {'name': 'सोपुरा', 'parts': '', 'pop': 0},
-          {'name': 'तगडीया', 'parts': '', 'pop': 0},
           {'name': 'कैलाशपुरी', 'parts': '', 'pop': 0},
+          {'name': 'तगडिया', 'parts': '', 'pop': 0},
         ],
       },
     },

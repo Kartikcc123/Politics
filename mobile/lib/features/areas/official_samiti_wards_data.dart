@@ -1727,17 +1727,14 @@ const Map<String, dynamic> officialSamitiWardsData = {
     }
   },
   "सुवाणा": {
-    "name": "सुवाणा",
+    "totalWards": 12,
     "wards": {
       "वार्ड संख्या 16": {
-        "wardNumber": "16",
-        "wardLabel": "वार्ड संख्या 16",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 16,
         "panchayats": {
           "बीलिया कलां": {
-            "name": "बीलिया कलां",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "बीलिया कलां",
@@ -1752,32 +1749,32 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 17": {
-        "wardNumber": "17",
-        "wardLabel": "वार्ड संख्या 17",
-        "zilaWard": "जिला परिषद वार्ड संख्या 11",
+        "wardNumber": 17,
         "panchayats": {
           "दरीबा": {
-            "name": "दरीबा",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "दरीबा",
+                "population": 0
+              },
+              {
+                "name": "सालमपुरा",
                 "population": 0
               }
             ]
           },
           "कोटडी": {
-            "name": "कोटडी",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "कोटडी",
                 "population": 0
               },
               {
-                "name": "समोडी",
+                "name": "समोड़ी",
                 "population": 0
               },
               {
@@ -1793,29 +1790,25 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 18": {
-        "wardNumber": "18",
-        "wardLabel": "वार्ड संख्या 18",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 18,
         "panchayats": {
           "गुन्दली": {
-            "name": "गुन्दली",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "गुन्दली",
                 "population": 0
               },
               {
-                "name": "दादीया",
+                "name": "दादिया",
                 "population": 0
               }
             ]
           },
           "ओझाघर": {
-            "name": "ओझाघर",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "ओझाघर",
@@ -1834,11 +1827,11 @@ const Map<String, dynamic> officialSamitiWardsData = {
                 "population": 0
               },
               {
-                "name": "लापलियाखेडा",
+                "name": "लापलिया खेड़ा",
                 "population": 0
               },
               {
-                "name": "टीलाखेडा",
+                "name": "टीला का खेडा",
                 "population": 0
               }
             ]
@@ -1846,14 +1839,11 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 19": {
-        "wardNumber": "19",
-        "wardLabel": "वार्ड संख्या 19",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 19,
         "panchayats": {
           "सांगवा": {
-            "name": "सांगवा",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "सांगवा",
@@ -1862,7 +1852,13 @@ const Map<String, dynamic> officialSamitiWardsData = {
               {
                 "name": "तिलोली",
                 "population": 0
-              },
+              }
+            ]
+          },
+          "एकलिंगपुरा": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
               {
                 "name": "एकलिंगपुरा",
                 "population": 0
@@ -1880,25 +1876,11 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 20": {
-        "wardNumber": "20",
-        "wardLabel": "वार्ड संख्या 20",
-        "zilaWard": "जिला परिषद वार्ड संख्या 11",
+        "wardNumber": 20,
         "panchayats": {
-          "दरीबा": {
-            "name": "दरीबा",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "सालमपुरा",
-                "population": 0
-              }
-            ]
-          },
           "रामपुरिया": {
-            "name": "रामपुरिया",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "रामपुरिया",
@@ -1915,9 +1897,8 @@ const Map<String, dynamic> officialSamitiWardsData = {
             ]
           },
           "कोचरिया": {
-            "name": "कोचरिया",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "मण्डपिया",
@@ -1940,9 +1921,7 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 21": {
-        "wardNumber": "21",
-        "wardLabel": "वार्ड संख्या 21",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 21,
         "panchayats": {
           "कारोईकलां": {
             "name": "कारोईकलां",
@@ -1970,15 +1949,20 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 22": {
-        "wardNumber": "22",
-        "wardLabel": "वार्ड संख्या 22",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 22,
         "panchayats": {
           "मोमी": {
-            "name": "मोमी",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
+              {
+                "name": "मोमी",
+                "population": 0
+              },
+              {
+                "name": "चावण्डरी",
+                "population": 0
+              },
               {
                 "name": "जागदरी",
                 "population": 0
@@ -1989,10 +1973,9 @@ const Map<String, dynamic> officialSamitiWardsData = {
               }
             ]
           },
-          "सेथुरिया": {
-            "name": "सेथुरिया",
+          "सैथूरिया": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "चेनपुरा",
@@ -2013,9 +1996,8 @@ const Map<String, dynamic> officialSamitiWardsData = {
             ]
           },
           "सोपुरा": {
-            "name": "सोपुरा",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "गोवलिया",
@@ -2030,7 +2012,11 @@ const Map<String, dynamic> officialSamitiWardsData = {
                 "population": 0
               },
               {
-                "name": "तगडीया",
+                "name": "कैलाशपुरी",
+                "population": 0
+              },
+              {
+                "name": "तगडिया",
                 "population": 0
               }
             ]
@@ -2038,17 +2024,14 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 23": {
-        "wardNumber": "23",
-        "wardLabel": "वार्ड संख्या 23",
-        "zilaWard": "जिला परिषद वार्ड संख्या 28",
+        "wardNumber": 23,
         "panchayats": {
           "गुरलां": {
-            "name": "गुरलां",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
-                "name": "गुरला",
+                "name": "गुरलां",
                 "population": 0
               },
               {
@@ -2056,63 +2039,33 @@ const Map<String, dynamic> officialSamitiWardsData = {
                 "population": 0
               }
             ]
-          },
-          "सोपुरा": {
-            "name": "सोपुरा",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "कैलाशपुरी",
-                "population": 0
-              }
-            ]
-          },
-          "मोमी": {
-            "name": "मोमी",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "मोमी",
-                "population": 0
-              },
-              {
-                "name": "चावण्डरी",
-                "population": 0
-              }
-            ]
           }
         }
       },
       "वार्ड संख्या 24": {
-        "wardNumber": "24",
-        "wardLabel": "वार्ड संख्या 24",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 24,
         "panchayats": {
           "भोपालगढ": {
-            "name": "भोपालगढ",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "भोपालगढ",
                 "population": 0
               },
               {
-                "name": "ढोलीखेडा",
+                "name": "नौगाँवां",
                 "population": 0
               },
               {
-                "name": "नौगांवा",
+                "name": "ढोलीखेडा",
                 "population": 0
               }
             ]
           },
-          "दूडिया": {
-            "name": "दूडिया",
+          "दुडिया": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "दुडिया",
@@ -2123,18 +2076,11 @@ const Map<String, dynamic> officialSamitiWardsData = {
                 "population": 0
               },
               {
-                "name": "जवासिया",
+                "name": "सायला",
                 "population": 0
-              }
-            ]
-          },
-          "आमली पुरावतन": {
-            "name": "आमली पुरावतन",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
+              },
               {
-                "name": "शिवपुरा",
+                "name": "जवासिया",
                 "population": 0
               }
             ]
@@ -2142,47 +2088,36 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 25": {
-        "wardNumber": "25",
-        "wardLabel": "वार्ड संख्या 25",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 25,
         "panchayats": {
-          "ओज्याडा": {
-            "name": "ओज्याडा",
+          "औज्याडा": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "सगतपुरिया",
                 "population": 0
-              }
-            ]
-          },
-          "आमली पुरावतन": {
-            "name": "आमली पुरावतन",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "आमली पुरावतन",
-                "population": 0
               },
               {
-                "name": "छाछेडी",
+                "name": "औज्याडा",
                 "population": 0
               }
             ]
           },
-          "बरडोद": {
-            "name": "बरडोद",
+          "आमली पुरावतान": {
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
-                "name": "मोहनपुरा",
+                "name": "शिवपुरा",
                 "population": 0
               },
               {
-                "name": "बरडोद",
+                "name": "आमली पुरावतान",
+                "population": 0
+              },
+              {
+                "name": "छाछेड़ी",
                 "population": 0
               }
             ]
@@ -2190,17 +2125,28 @@ const Map<String, dynamic> officialSamitiWardsData = {
         }
       },
       "वार्ड संख्या 26": {
-        "wardNumber": "26",
-        "wardLabel": "वार्ड संख्या 26",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 26,
         "panchayats": {
           "बरडोद": {
-            "name": "बरडोद",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
-                "name": "कान्याखेडी",
+                "name": "बरडोद",
+                "population": 0
+              },
+              {
+                "name": "मोहनपुरा",
+                "population": 0
+              }
+            ]
+          },
+          "कान्याखेड़ी": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
+              {
+                "name": "कान्याखेड़ी",
                 "population": 0
               },
               {
@@ -2208,29 +2154,15 @@ const Map<String, dynamic> officialSamitiWardsData = {
                 "population": 0
               }
             ]
-          },
-          "ओज्याडा": {
-            "name": "ओज्याडा",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "ओज्याडा",
-                "population": 0
-              }
-            ]
           }
         }
       },
       "वार्ड संख्या 27": {
-        "wardNumber": "27",
-        "wardLabel": "वार्ड संख्या 27",
-        "zilaWard": "जिला परिषद वार्ड संख्या 29",
+        "wardNumber": 27,
         "panchayats": {
           "खैराबाद": {
-            "name": "खैराबाद",
+            "totalWards": 9,
             "population": 0,
-            "totalWards": 0,
             "villages": [
               {
                 "name": "खैराबाद",
@@ -2239,11 +2171,31 @@ const Map<String, dynamic> officialSamitiWardsData = {
               {
                 "name": "थला का खेडा",
                 "population": 0
-              },
+              }
+            ]
+          },
+          "नाथड़ियास": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
               {
-                "name": "भैसाकुण्डल",
+                "name": "भैंसाकुण्डल",
                 "population": 0
               },
+              {
+                "name": "कुम्हारिया खेडा",
+                "population": 0
+              },
+              {
+                "name": "नाथड़ियास",
+                "population": 0
+              }
+            ]
+          },
+          "देवली": {
+            "totalWards": 9,
+            "population": 0,
+            "villages": [
               {
                 "name": "देवली",
                 "population": 0
@@ -2253,33 +2205,19 @@ const Map<String, dynamic> officialSamitiWardsData = {
                 "population": 0
               }
             ]
-          },
-          "दूडिया": {
-            "name": "दूडिया",
-            "population": 0,
-            "totalWards": 0,
-            "villages": [
-              {
-                "name": "सायला",
-                "population": 0
-              }
-            ]
           }
         }
       }
     }
-  }
+  },
 };
 
-/// Village to Samiti Wards lookup (for common revenue villages that exist in multiple wards)
 const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
   "भीटा": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 1231
     }
   ],
@@ -2287,9 +2225,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 57
     }
   ],
@@ -2297,49 +2233,31 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 619
-    }
-  ],
-  "सरेवडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
-      "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1191
     }
   ],
   "सरेवडी का बाडीया": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 256
     }
   ],
-  "सरेवड़ी का बाड़िया": [
+  "सरेवडी": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 256
+      "population": 1191
     }
   ],
   "जोरावरपुरा": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 315
     }
   ],
@@ -2347,49 +2265,31 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "भीटा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 1459
-    }
-  ],
-  "थोरियाखेडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "कलाल खेडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 711
     }
   ],
   "कलाल खेडी": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "कलाल खेडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 918
     }
   ],
-  "बाडी": [
+  "धुलखेडा": [
     {
       "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "कलाल खेडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1239
+      "samitiWard": "वार्ड संख्या 1",
+      "gramPanchayat": "सुरास",
+      "population": 1387
     }
   ],
   "पीथा का खेड़ा": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "पीथा का खेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 1140
     }
   ],
@@ -2397,9 +2297,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "पीथा का खेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 619
     }
   ],
@@ -2407,9 +2305,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "पीथा का खेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 148
     }
   ],
@@ -2417,839 +2313,39 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "पीथा का खेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 1171
-    }
-  ],
-  "लडकी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "पीथा का खेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 1276
-    }
-  ],
-  "खेमाणा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खेमाणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 2327
-    }
-  ],
-  "खरडाया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खेमाणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 0
     }
   ],
   "थोरियाखेडा": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "खेमाणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
       "population": 382
-    }
-  ],
-  "चारोट": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "चारोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 904
-    }
-  ],
-  "आसुणा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "चारोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 715
-    }
-  ],
-  "गोविन्दपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "चारोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 431
-    }
-  ],
-  "किशोरपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "चारोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 251
-    }
-  ],
-  "सिंहपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "चारोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 625
-    }
-  ],
-  "गल्यावडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "गल्यावडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 1652
-    }
-  ],
-  "केमुनिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "गल्यावडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 561
     }
   ],
   "पचातरों का खेडा": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "गल्यावडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 578
-    }
-  ],
-  "रेबारियो की ढ़ाणी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खाखरमाला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 400
-    }
-  ],
-  "खाखरमाला": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खाखरमाला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 603
-    }
-  ],
-  "नान्दुडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खाखरमाला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 275
-    }
-  ],
-  "टुंगच": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खाखरमाला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 1035
-    }
-  ],
-  "सिंरोडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "खाखरमाला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 524
-    }
-  ],
-  "गलवा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "गलवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 1555
-    }
-  ],
-  "सज्जनपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "गलवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 0
-    }
-  ],
-  "रालीखेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "गलवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 308
-    }
-  ],
-  "लाठियाखेडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "गलवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 217
-    }
-  ],
-  "टोकरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "गलवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 816
-    }
-  ],
-  "रतनपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "गलवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 0
-    },
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "सालेरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    },
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 21",
-      "samitiWardNumber": "21",
-      "gramPanchayat": "कारोईकलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
-      "population": 0
-    }
-  ],
-  "मौखुन्दा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "मौखुन्दा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 2751
-    }
-  ],
-  "तेलीखेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "मौखुन्दा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 0
-    }
-  ],
-  "माण्डकाखेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "मौखुन्दा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 576
-    }
-  ],
-  "मासिंगपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "मासिंगपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 1250
-    }
-  ],
-  "डांगडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "मासिंगपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 380
-    }
-  ],
-  "डांगडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "मासिंगपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 779
-    }
-  ],
-  "ठिकरिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "मासिंगपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 388
-    }
-  ],
-  "झडोल": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "झडोल",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 3430
-    }
-  ],
-  "नयाखेड़ा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "झडोल",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 311
-    }
-  ],
-  "नाहरी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "नाहरी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 3050
-    }
-  ],
-  "फतेहपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "नाहरी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 0
-    }
-  ],
-  "दुल्हेपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "नाहरी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 0
-    }
-  ],
-  "पनोतिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "पनोतिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 1666
-    }
-  ],
-  "जोगरास": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "पनोतिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 1295
-    }
-  ],
-  "नाथडियास": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नाथडियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 2362
-    }
-  ],
-  "मोटरों का खेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नाथडियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 0
-    }
-  ],
-  "आसपुर": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नाथडियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 637
-    }
-  ],
-  "थला": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
-      "gramPanchayat": "थला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1980
-    }
-  ],
-  "मोखमपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
-      "gramPanchayat": "थला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1114
-    }
-  ],
-  "पिथलपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "थला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 557
-    }
-  ],
-  "सुरास": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "सुरास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1179
-    }
-  ],
-  "लक्ष्मीपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "सुरास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 0
-    },
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "सरगांव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "धुलखेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
-      "gramPanchayat": "सुरास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1387
-    }
-  ],
-  "भीलखेडी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "सुरास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 205
-    }
-  ],
-  "बागोलिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "बागोलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 1444
-    }
-  ],
-  "अर्जुनगढ": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "बागोलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 128
-    }
-  ],
-  "गाडरीखेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
-      "gramPanchayat": "बागोलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 852
-    },
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "कांगणी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "पाटियाखेडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "बागोलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 720
     }
   ],
   "पालरां": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "पालरां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 2346
-    }
-  ],
-  "खाननिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "पालरां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
-      "population": 339
-    }
-  ],
-  "बोराणा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "बोराणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 4616
-    }
-  ],
-  "आशाहोली": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "आशाहोली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 3156
-    }
-  ],
-  "बकाण": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "बकाण",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 475
-    }
-  ],
-  "लखाहोली": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "बकाण",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 808
-    }
-  ],
-  "राणास": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "बकाण",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 1039
-    }
-  ],
-  "दियास": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "बकाण",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 393
-    },
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "नान्दशा जागीर": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "नान्दशा जागीर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 2265
-    }
-  ],
-  "परबती": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "नान्दशा जागीर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 544
-    }
-  ],
-  "बाडियाकलां": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "नान्दशा जागीर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 590
-    }
-  ],
-  "बाडियाखुर्द": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "नान्दशा जागीर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 865
-    }
-  ],
-  "बोरियापुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "बोरियापुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 1547
-    }
-  ],
-  "रेवाडा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "बोरियापुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 629
-    }
-  ],
-  "शिवनाथपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "बोरियापुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 315
-    }
-  ],
-  "तोलास": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "बोरियापुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 0
-    }
-  ],
-  "सगरेव": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
-      "gramPanchayat": "सगरेव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 3087
-    }
-  ],
-  "नयाखेड़ा जाटान्": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
-      "gramPanchayat": "सगरेव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 0
-    }
-  ],
-  "जगपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "सगरेव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
-      "population": 514
-    }
-  ],
-  "नारायणखेड़ा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "नारायणखेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 828
-    }
-  ],
-  "सरंगु": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "नारायणखेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 202
-    }
-  ],
-  "खुटिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नारायणखेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 949
-    }
-  ],
-  "आम्बाखेड़ा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नारायणखेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 369
-    }
-  ],
-  "तेल्याखेड़ी": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नारायणखेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 376
-    }
-  ],
-  "खुटियाखेड़ा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "नारायणखेड़ा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 325
-    }
-  ],
-  "देवरिया": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "देवरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 2902
-    }
-  ],
-  "मानपुरा": [
-    {
-      "samiti": "रायपुर",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "देवरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
-      "population": 0
     }
   ],
   "कोट": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "कोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 2001
     }
   ],
@@ -3257,9 +2353,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "कोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 411
     }
   ],
@@ -3267,9 +2361,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "कोट",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 651
     }
   ],
@@ -3277,9 +2369,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "बागड़",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 1199
     }
   ],
@@ -3287,9 +2377,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "बागड़",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 493
     }
   ],
@@ -3297,9 +2385,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "बागड़",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 854
     }
   ],
@@ -3307,9 +2393,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "बागड़",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 546
     }
   ],
@@ -3317,19 +2401,551 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "बागड़",
-      "zilaWard": "जिला परिषद वार्ड संख्या 5",
       "population": 169
+    }
+  ],
+  "आसुणा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "चारोट",
+      "population": 715
+    }
+  ],
+  "किशोरपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "चारोट",
+      "population": 251
+    }
+  ],
+  "मौखुन्दा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "मौखुन्दा",
+      "population": 2751
+    }
+  ],
+  "तेलीखेडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "मौखुन्दा",
+      "population": 0
+    }
+  ],
+  "माण्डकाखेडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "मौखुन्दा",
+      "population": 576
+    }
+  ],
+  "मासिंगपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "मासिंगपुरा",
+      "population": 1250
+    }
+  ],
+  "ठिकरिया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "मासिंगपुरा",
+      "population": 388
+    }
+  ],
+  "खाननिया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "पालरां",
+      "population": 339
+    }
+  ],
+  "सिंहपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "चारोट",
+      "population": 625
+    }
+  ],
+  "रालीखेडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "गलवा",
+      "population": 308
+    }
+  ],
+  "डांगडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "मासिंगपुरा",
+      "population": 380
+    }
+  ],
+  "डांगडी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "मासिंगपुरा",
+      "population": 779
+    }
+  ],
+  "झडोल": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "झडोल",
+      "population": 3430
+    }
+  ],
+  "नयाखेड़ा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "झडोल",
+      "population": 311
+    }
+  ],
+  "गोविन्दपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "चारोट",
+      "population": 431
+    }
+  ],
+  "गलवा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "गलवा",
+      "population": 1555
+    }
+  ],
+  "सज्जनपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "गलवा",
+      "population": 0
+    }
+  ],
+  "लाठियाखेडी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "गलवा",
+      "population": 217
+    }
+  ],
+  "टोकरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "गलवा",
+      "population": 816
+    }
+  ],
+  "रतनपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "गलवा",
+      "population": 0
+    },
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "सालेरा",
+      "population": 0
+    },
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 21",
+      "gramPanchayat": "कारोईकलां",
+      "population": 0
+    }
+  ],
+  "देवरिया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "देवरिया",
+      "population": 2902
+    }
+  ],
+  "मानपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "देवरिया",
+      "population": 0
+    }
+  ],
+  "खेमाणा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खेमाणा",
+      "population": 2327
+    }
+  ],
+  "खरडाया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खेमाणा",
+      "population": 0
+    }
+  ],
+  "चारोट": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "चारोट",
+      "population": 904
+    }
+  ],
+  "रेबारियो की ढ़ाणी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खाखरमाला",
+      "population": 400
+    }
+  ],
+  "खाखरमाला": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खाखरमाला",
+      "population": 603
+    }
+  ],
+  "नान्दुडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खाखरमाला",
+      "population": 275
+    }
+  ],
+  "टुंगच": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खाखरमाला",
+      "population": 1035
+    }
+  ],
+  "सिंरोडी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "खाखरमाला",
+      "population": 524
+    }
+  ],
+  "गल्यावडी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "गल्यावडी",
+      "population": 1652
+    }
+  ],
+  "केमुनिया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "गल्यावडी",
+      "population": 561
+    }
+  ],
+  "दियास": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "बकाण",
+      "population": 393
+    },
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "नान्दशा जागीर": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "नान्दशा जागीर",
+      "population": 2265
+    }
+  ],
+  "परबती": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "नान्दशा जागीर",
+      "population": 544
+    }
+  ],
+  "बाडियाकलां": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "नान्दशा जागीर",
+      "population": 590
+    }
+  ],
+  "बाडियाखुर्द": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "नान्दशा जागीर",
+      "population": 865
+    }
+  ],
+  "आशाहोली": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "आशाहोली",
+      "population": 3156
+    }
+  ],
+  "बकाण": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "बकाण",
+      "population": 475
+    }
+  ],
+  "लखाहोली": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "बकाण",
+      "population": 808
+    }
+  ],
+  "राणास": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "बकाण",
+      "population": 1039
+    }
+  ],
+  "बोरियापुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "बोरियापुरा",
+      "population": 1547
+    }
+  ],
+  "तोलास": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "बोरियापुरा",
+      "population": 0
+    }
+  ],
+  "नाहरी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "नाहरी",
+      "population": 3050
+    }
+  ],
+  "फतेहपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "नाहरी",
+      "population": 0
+    }
+  ],
+  "दुल्हेपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "नाहरी",
+      "population": 0
+    }
+  ],
+  "जोगरास": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "पनोतिया",
+      "population": 1295
+    }
+  ],
+  "रेवाडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "बोरियापुरा",
+      "population": 629
+    }
+  ],
+  "शिवनाथपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "बोरियापुरा",
+      "population": 315
+    }
+  ],
+  "नारायणखेड़ा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "नारायणखेड़ा",
+      "population": 828
+    }
+  ],
+  "सरंगु": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "नारायणखेड़ा",
+      "population": 202
+    }
+  ],
+  "पनोतिया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "पनोतिया",
+      "population": 1666
+    }
+  ],
+  "नाथडियास": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नाथडियास",
+      "population": 2362
+    }
+  ],
+  "मोटरों का खेडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नाथडियास",
+      "population": 0
+    }
+  ],
+  "आसपुर": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नाथडियास",
+      "population": 637
+    }
+  ],
+  "खुटिया": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नारायणखेड़ा",
+      "population": 949
+    }
+  ],
+  "आम्बाखेड़ा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नारायणखेड़ा",
+      "population": 369
+    }
+  ],
+  "तेल्याखेड़ी": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नारायणखेड़ा",
+      "population": 376
+    }
+  ],
+  "खुटियाखेड़ा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "नारायणखेड़ा",
+      "population": 325
+    }
+  ],
+  "थला": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 12",
+      "gramPanchayat": "थला",
+      "population": 1980
+    }
+  ],
+  "मोखमपुरा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 12",
+      "gramPanchayat": "थला",
+      "population": 1114
+    }
+  ],
+  "गाडरीखेडा": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 12",
+      "gramPanchayat": "बागोलिया",
+      "population": 852
+    },
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "कांगणी",
+      "population": 0
+    }
+  ],
+  "सगरेव": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 12",
+      "gramPanchayat": "सगरेव",
+      "population": 3087
+    }
+  ],
+  "नयाखेड़ा जाटान्": [
+    {
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 12",
+      "gramPanchayat": "सगरेव",
+      "population": 0
     }
   ],
   "रायपुर": [
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "रायपुर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 7372
     }
   ],
@@ -3337,153 +2953,123 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "रायपुर",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "रायपुर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 4",
       "population": 0
     },
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
       "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
-  "आमली": [
+  "थोरियाखेडी": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
-      "gramPanchayat": "आमली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "कलाल खेडी",
+      "population": 711
     }
   ],
-  "बालाजी नगर": [
+  "लडकी": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
-      "gramPanchayat": "आमली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "पीथा का खेड़ा",
+      "population": 1276
     }
   ],
-  "रामरतन नगर": [
+  "बोराणा": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
-      "gramPanchayat": "आमली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "बोराणा",
+      "population": 4616
     }
   ],
-  "संतोष नगर": [
+  "बाडी": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
-      "gramPanchayat": "आमली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "कलाल खेडी",
+      "population": 1239
     }
   ],
-  "चीडखेडा": [
+  "पिथलपुरा": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
-      "gramPanchayat": "चीडखेडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "थला",
+      "population": 557
     }
   ],
-  "अडसीपुरा": [
+  "सुरास": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
-      "gramPanchayat": "चीडखेडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "सुरास",
+      "population": 1179
     }
   ],
-  "उम्मेदपुरा": [
+  "लक्ष्मीपुरा": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "सुरास",
       "population": 0
     },
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "सुरावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "सरगांव",
       "population": 0
     }
   ],
-  "आटावाडा": [
+  "भीलखेडी": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "सुरास",
+      "population": 205
     }
   ],
-  "निमखेडा": [
+  "बागोलिया": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "बागोलिया",
+      "population": 1444
     }
   ],
-  "अरनिया जागीर": [
+  "अर्जुनगढ": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "बागोलिया",
+      "population": 128
     }
   ],
-  "कैलाशपुरी": [
+  "पाटियाखेडा": [
     {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    },
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "बागोलिया",
+      "population": 720
+    }
+  ],
+  "जगपुरा": [
     {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 23",
-      "samitiWardNumber": "23",
-      "gramPanchayat": "सोपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
+      "samiti": "रायपुर",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "सगरेव",
+      "population": 514
     }
   ],
   "कोशीथल": [
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "कोशीथल",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
       "population": 0
     }
   ],
@@ -3491,19 +3077,59 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 1",
-      "samitiWardNumber": "1",
       "gramPanchayat": "कोशीथल",
-      "zilaWard": "जिला परिषद वार्ड संख्या 6",
       "population": 0
     }
   ],
-  "मटुनिया": [
+  "उम्मेदपुरा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "चावण्डिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 2",
+      "gramPanchayat": "उम्मेदपुरा",
+      "population": 0
+    },
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "सुरावास",
+      "population": 0
+    }
+  ],
+  "आटावाडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 2",
+      "gramPanchayat": "उम्मेदपुरा",
+      "population": 0
+    }
+  ],
+  "निमखेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 2",
+      "gramPanchayat": "उम्मेदपुरा",
+      "population": 0
+    }
+  ],
+  "अरनिया जागीर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 2",
+      "gramPanchayat": "उम्मेदपुरा",
+      "population": 0
+    }
+  ],
+  "कैलाशपुरी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 2",
+      "gramPanchayat": "उम्मेदपुरा",
+      "population": 0
+    },
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 22",
+      "gramPanchayat": "सोपुरा",
       "population": 0
     }
   ],
@@ -3511,9 +3137,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "चावण्डिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
@@ -3521,9 +3145,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "चावण्डिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
@@ -3531,521 +3153,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 2",
-      "samitiWardNumber": "2",
       "gramPanchayat": "चावण्डिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "उल्लाई": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "उल्लाई",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "रूपारेल": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "उल्लाई",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "जादुखेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "उल्लाई",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "हरिपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "उल्लाई",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "कांगणी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "कांगणी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "सिरोही खेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "कांगणी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "उदलियास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "कांगणी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "गुमानपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "कांगणी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "जयसिंहपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "सालेरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "विजयपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 5",
-      "samitiWardNumber": "5",
-      "gramPanchayat": "सालेरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "सालेरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "सालेरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "गिरडिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "सालेरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "हाडिया खेडी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "सालेरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
-      "population": 0
-    }
-  ],
-  "गोवलिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "गोवलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    },
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
-      "gramPanchayat": "सोपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
-    }
-  ],
-  "खजुरिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "गोवलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "कालाखेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "गोवलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "गोवलिया का खेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "गोवलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "भगवानपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "गोवलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "रूपपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "गोवलिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    },
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
-      "gramPanchayat": "कोचरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
-      "population": 0
-    }
-  ],
-  "नेगडिया खेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "नेगडिया खेडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "छापरी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "नेगडिया खेडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    },
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "सांगवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
-      "population": 0
-    }
-  ],
-  "फूखिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "नेगडिया खेडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "अर्जुनपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 7",
-      "samitiWardNumber": "7",
-      "gramPanchayat": "नेगडिया खेडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "खांखला": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "खांखला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "ममता नगर": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "खांखला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "गुजरिया खेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "खांखला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "सातलियास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "गणेशपुरा खालशा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "टपरिया खेडी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "मेहन्दी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "सांगास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 8",
-      "samitiWardNumber": "8",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "करणजी की खेडी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 6",
-      "samitiWardNumber": "6",
-      "gramPanchayat": "सातलियास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "माझावास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "माझावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "रायथलियास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "माझावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "सुलतानपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "माझावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "रंगीला": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "माझावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "सुरावास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "सुरावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "धागंडास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "सुरावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "मण्डपिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 9",
-      "samitiWardNumber": "9",
-      "gramPanchayat": "सुरावास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    },
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
-      "gramPanchayat": "कोचरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
-      "population": 0
-    }
-  ],
-  "पोटलां": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 10",
-      "samitiWardNumber": "10",
-      "gramPanchayat": "पोटलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
-      "population": 0
-    }
-  ],
-  "सरगांव": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "सरगांव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "तिरोली": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "सरगांव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "टोडी": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "सरगांव",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "भरक": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "भरक",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "पिछोरिया खेडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "भरक",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "आलोली": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 11",
-      "samitiWardNumber": "11",
-      "gramPanchayat": "भरक",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "सहाडा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "सहाडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "शंकरपुरा": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 4",
-      "samitiWardNumber": "4",
-      "gramPanchayat": "सहाडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4053,9 +3161,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "डेलाना",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
@@ -4063,9 +3169,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "डेलाना",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
@@ -4073,9 +3177,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "डेलाना",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
@@ -4083,9 +3185,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "डेलाना",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
@@ -4093,157 +3193,423 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 3",
-      "samitiWardNumber": "3",
       "gramPanchayat": "डेलाना",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
       "population": 0
     }
   ],
-  "नान्दशा खालसा": [
+  "सहाडा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "नान्दशा खालसा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "सहाडा",
       "population": 0
     }
   ],
-  "झुमपुरा": [
+  "शंकरपुरा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "नान्दशा खालसा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 4",
+      "gramPanchayat": "सहाडा",
       "population": 0
     }
   ],
-  "शिवरती": [
+  "मटुनिया": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "शिवरती",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "चावण्डिया",
       "population": 0
     }
   ],
-  "कालाढुंढा": [
+  "उल्लाई": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "शिवरती",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "उल्लाई",
       "population": 0
     }
   ],
-  "दरीबा": [
+  "रूपारेल": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
-      "gramPanchayat": "शिवरती",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "उल्लाई",
+      "population": 0
+    }
+  ],
+  "जादुखेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "उल्लाई",
+      "population": 0
+    }
+  ],
+  "हरिपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "उल्लाई",
+      "population": 0
+    }
+  ],
+  "जयसिंहपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "सालेरा",
+      "population": 0
+    }
+  ],
+  "विजयपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 5",
+      "gramPanchayat": "सालेरा",
+      "population": 0
+    }
+  ],
+  "कांगणी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "कांगणी",
+      "population": 0
+    }
+  ],
+  "सिरोही खेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "कांगणी",
+      "population": 0
+    }
+  ],
+  "सालेरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "सालेरा",
+      "population": 0
+    }
+  ],
+  "गिरडिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "सालेरा",
+      "population": 0
+    }
+  ],
+  "हाडिया खेडी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "सालेरा",
+      "population": 0
+    }
+  ],
+  "करणजी की खेडी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 6",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "गोवलिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "गोवलिया",
       "population": 0
     },
     {
       "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
-      "gramPanchayat": "दरीबा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 11",
+      "samitiWard": "वार्ड संख्या 22",
+      "gramPanchayat": "सोपुरा",
       "population": 0
     }
   ],
-  "सल्यावडी": [
+  "खजुरिया": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "शिवरती",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "गोवलिया",
       "population": 0
     }
   ],
-  "ढोसर": [
+  "कालाखेडा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "ढोसर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "गोवलिया",
       "population": 0
     }
   ],
-  "गठीला": [
+  "गोवलिया का खेडा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "ढोसर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "गोवलिया",
       "population": 0
     }
   ],
-  "गणेशपुरा": [
+  "भगवानपुरा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "गोवलिया",
       "population": 0
     }
   ],
-  "गलोदिया": [
+  "रूपपुरा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "गोवलिया",
+      "population": 0
+    },
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 20",
+      "gramPanchayat": "कोचरिया",
       "population": 0
     }
   ],
-  "नाथ जी का खेडा": [
+  "नेगडिया खेडा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "नेगडिया खेडा",
       "population": 0
     }
   ],
-  "गायत्री नगर": [
+  "छापरी": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "नेगडिया खेडा",
+      "population": 0
+    },
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 19",
+      "gramPanchayat": "एकलिंगपुरा",
       "population": 0
     }
   ],
-  "श्रीराम नगर": [
+  "फूखिया": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "नेगडिया खेडा",
       "population": 0
     }
   ],
-  "लखमनियास": [
+  "अर्जुनपुरा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 14",
-      "samitiWardNumber": "14",
-      "gramPanchayat": "गणेशपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 7",
+      "gramPanchayat": "नेगडिया खेडा",
+      "population": 0
+    }
+  ],
+  "उदलियास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "कांगणी",
+      "population": 0
+    }
+  ],
+  "गुमानपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "कांगणी",
+      "population": 0
+    }
+  ],
+  "खांखला": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "खांखला",
+      "population": 0
+    }
+  ],
+  "ममता नगर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "खांखला",
+      "population": 0
+    }
+  ],
+  "गुजरिया खेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "खांखला",
+      "population": 0
+    }
+  ],
+  "सातलियास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "गणेशपुरा खालशा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "टपरिया खेडी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "मेहन्दी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "सांगास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 8",
+      "gramPanchayat": "सातलियास",
+      "population": 0
+    }
+  ],
+  "माझावास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "माझावास",
+      "population": 0
+    }
+  ],
+  "रायथलियास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "माझावास",
+      "population": 0
+    }
+  ],
+  "सुलतानपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "माझावास",
+      "population": 0
+    }
+  ],
+  "रंगीला": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "माझावास",
+      "population": 0
+    }
+  ],
+  "सुरावास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "सुरावास",
+      "population": 0
+    }
+  ],
+  "धागंडास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "सुरावास",
+      "population": 0
+    }
+  ],
+  "मण्डपिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 9",
+      "gramPanchayat": "सुरावास",
+      "population": 0
+    },
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 20",
+      "gramPanchayat": "कोचरिया",
+      "population": 0
+    }
+  ],
+  "पोटलां": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 10",
+      "gramPanchayat": "पोटलां",
+      "population": 0
+    }
+  ],
+  "सरगांव": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "सरगांव",
+      "population": 0
+    }
+  ],
+  "तिरोली": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "सरगांव",
+      "population": 0
+    }
+  ],
+  "टोडी": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "सरगांव",
+      "population": 0
+    }
+  ],
+  "भरक": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "भरक",
+      "population": 0
+    }
+  ],
+  "पिछोरिया खेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "भरक",
+      "population": 0
+    }
+  ],
+  "आलोली": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 11",
+      "gramPanchayat": "भरक",
       "population": 0
     }
   ],
@@ -4251,9 +3617,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
       "gramPanchayat": "लाखोला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4261,9 +3625,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
       "gramPanchayat": "लाखोला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4271,9 +3633,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
       "gramPanchayat": "लाखोला",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4281,9 +3641,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
       "gramPanchayat": "गुढा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
       "population": 0
     }
   ],
@@ -4291,9 +3649,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 12",
-      "samitiWardNumber": "12",
       "gramPanchayat": "गुढा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 8",
       "population": 0
     }
   ],
@@ -4301,9 +3657,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "अरनिया खालसा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4311,17 +3665,13 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "अरनिया खालसा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     },
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
       "gramPanchayat": "रामपुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4329,9 +3679,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "अरनिया खालसा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4339,9 +3687,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "अरनिया खालसा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4349,9 +3695,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "सोनियाणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4359,129 +3703,93 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 13",
-      "samitiWardNumber": "13",
       "gramPanchayat": "सोनियाणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
-  "झबरकिया": [
+  "सल्यावडी": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "सोनियाणा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "शिवरती",
       "population": 0
     }
   ],
-  "पालरा": [
+  "गणेशपुरा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "गणेशपुरा",
       "population": 0
     }
   ],
-  "सुरत सिंह जी का खेडा": [
+  "गलोदिया": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "उम्मेदपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 7",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "गणेशपुरा",
       "population": 0
     }
   ],
-  "गठीला खेडा": [
+  "नाथ जी का खेडा": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "ढोसर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "गणेशपुरा",
       "population": 0
     }
   ],
-  "बाधपुरा": [
+  "गायत्री नगर": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "ढोसर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "गणेशपुरा",
       "population": 0
     }
   ],
-  "साकरिया": [
+  "श्रीराम नगर": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "ढोसर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "गणेशपुरा",
       "population": 0
     }
   ],
-  "सतढुंढिया": [
+  "लखमनियास": [
     {
       "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
-      "gramPanchayat": "ढोसर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "samitiWard": "वार्ड संख्या 14",
+      "gramPanchayat": "गणेशपुरा",
       "population": 0
     }
   ],
-  "भूणास": [
+  "शिवरती": [
     {
       "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "शिवरती",
+      "population": 0
+    }
+  ],
+  "कालाढुंढा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "शिवरती",
+      "population": 0
+    }
+  ],
+  "दरीबा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 15",
+      "gramPanchayat": "शिवरती",
+      "population": 0
+    },
+    {
+      "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
-      "gramPanchayat": "भूणास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "रामदेव नगर": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
-      "gramPanchayat": "भूणास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "मेघरास": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
-      "gramPanchayat": "भूणास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "माकडिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
-      "gramPanchayat": "मेघरास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
-      "population": 0
-    }
-  ],
-  "उंचकिया": [
-    {
-      "samiti": "सहाड़ा",
-      "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
-      "gramPanchayat": "मेघरास",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "gramPanchayat": "दरीबा",
       "population": 0
     }
   ],
@@ -4489,9 +3797,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
       "gramPanchayat": "महेन्द्रगढ",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
       "population": 0
     }
   ],
@@ -4499,9 +3805,183 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सहाड़ा",
       "samitiWard": "वार्ड संख्या 15",
-      "samitiWardNumber": "15",
       "gramPanchayat": "महेन्द्रगढ",
-      "zilaWard": "जिला परिषद वार्ड संख्या 9",
+      "population": 0
+    }
+  ],
+  "ढोसर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "ढोसर",
+      "population": 0
+    }
+  ],
+  "गठीला": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "ढोसर",
+      "population": 0
+    }
+  ],
+  "गठीला खेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "ढोसर",
+      "population": 0
+    }
+  ],
+  "बाधपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "ढोसर",
+      "population": 0
+    }
+  ],
+  "साकरिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "ढोसर",
+      "population": 0
+    }
+  ],
+  "सतढुंढिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "ढोसर",
+      "population": 0
+    }
+  ],
+  "झबरकिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 16",
+      "gramPanchayat": "सोनियाणा",
+      "population": 0
+    }
+  ],
+  "भूणास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 17",
+      "gramPanchayat": "भूणास",
+      "population": 0
+    }
+  ],
+  "रामदेव नगर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 17",
+      "gramPanchayat": "भूणास",
+      "population": 0
+    }
+  ],
+  "मेघरास": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 17",
+      "gramPanchayat": "भूणास",
+      "population": 0
+    }
+  ],
+  "माकडिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 17",
+      "gramPanchayat": "मेघरास",
+      "population": 0
+    }
+  ],
+  "उंचकिया": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 17",
+      "gramPanchayat": "मेघरास",
+      "population": 0
+    }
+  ],
+  "आमली": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 18",
+      "gramPanchayat": "आमली",
+      "population": 0
+    }
+  ],
+  "बालाजी नगर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 18",
+      "gramPanchayat": "आमली",
+      "population": 0
+    }
+  ],
+  "रामरतन नगर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 18",
+      "gramPanchayat": "आमली",
+      "population": 0
+    }
+  ],
+  "संतोष नगर": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 18",
+      "gramPanchayat": "आमली",
+      "population": 0
+    }
+  ],
+  "चीडखेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 18",
+      "gramPanchayat": "चीडखेडा",
+      "population": 0
+    }
+  ],
+  "अडसीपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 18",
+      "gramPanchayat": "चीडखेडा",
+      "population": 0
+    }
+  ],
+  "नान्दशा खालसा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 19",
+      "gramPanchayat": "नान्दशा खालसा",
+      "population": 0
+    }
+  ],
+  "झुमपुरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 19",
+      "gramPanchayat": "नान्दशा खालसा",
+      "population": 0
+    }
+  ],
+  "पालरा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 19",
+      "gramPanchayat": "उम्मेदपुरा",
+      "population": 0
+    }
+  ],
+  "सुरत सिंह जी का खेडा": [
+    {
+      "samiti": "सहाड़ा",
+      "samitiWard": "वार्ड संख्या 19",
+      "gramPanchayat": "उम्मेदपुरा",
       "population": 0
     }
   ],
@@ -4509,9 +3989,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
       "gramPanchayat": "बीलिया कलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -4519,19 +3997,15 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 16",
-      "samitiWardNumber": "16",
       "gramPanchayat": "बीलिया कलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
   "सालमपुरा": [
     {
       "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
+      "samitiWard": "वार्ड संख्या 17",
       "gramPanchayat": "दरीबा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 11",
       "population": 0
     }
   ],
@@ -4539,19 +4013,15 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
       "gramPanchayat": "कोटडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 11",
       "population": 0
     }
   ],
-  "समोडी": [
+  "समोड़ी": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
       "gramPanchayat": "कोटडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 11",
       "population": 0
     }
   ],
@@ -4559,9 +4029,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
       "gramPanchayat": "कोटडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 11",
       "population": 0
     }
   ],
@@ -4569,9 +4037,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 17",
-      "samitiWardNumber": "17",
       "gramPanchayat": "कोटडी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 11",
       "population": 0
     }
   ],
@@ -4579,19 +4045,15 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "गुन्दली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
-  "दादीया": [
+  "दादिया": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "गुन्दली",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4599,9 +4061,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "ओझाघर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4609,9 +4069,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "ओझाघर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4619,9 +4077,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "ओझाघर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4629,29 +4085,23 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "ओझाघर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
-  "लापलियाखेडा": [
+  "लापलिया खेड़ा": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "ओझाघर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
-  "टीलाखेडा": [
+  "टीला का खेडा": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 18",
-      "samitiWardNumber": "18",
       "gramPanchayat": "ओझाघर",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4659,9 +4109,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
       "gramPanchayat": "सांगवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4669,9 +4117,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
       "gramPanchayat": "सांगवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4679,9 +4125,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "सांगवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "gramPanchayat": "एकलिंगपुरा",
       "population": 0
     }
   ],
@@ -4689,9 +4133,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 19",
-      "samitiWardNumber": "19",
-      "gramPanchayat": "सांगवा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "gramPanchayat": "एकलिंगपुरा",
       "population": 0
     }
   ],
@@ -4699,9 +4141,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
       "gramPanchayat": "रामपुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4709,9 +4149,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
       "gramPanchayat": "रामपुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4719,9 +4157,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
       "gramPanchayat": "कोचरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4729,9 +4165,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 20",
-      "samitiWardNumber": "20",
       "gramPanchayat": "कोचरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4739,9 +4173,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 21",
-      "samitiWardNumber": "21",
       "gramPanchayat": "कारोईकलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4749,9 +4181,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 21",
-      "samitiWardNumber": "21",
       "gramPanchayat": "कारोईकलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4759,9 +4189,23 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 21",
-      "samitiWardNumber": "21",
       "gramPanchayat": "कारोईकलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "population": 0
+    }
+  ],
+  "मोमी": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 22",
+      "gramPanchayat": "मोमी",
+      "population": 0
+    }
+  ],
+  "चावण्डरी": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 22",
+      "gramPanchayat": "मोमी",
       "population": 0
     }
   ],
@@ -4769,9 +4213,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
       "gramPanchayat": "मोमी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -4779,9 +4221,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
       "gramPanchayat": "मोमी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -4789,9 +4229,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
-      "gramPanchayat": "सेथुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "gramPanchayat": "सैथूरिया",
       "population": 0
     }
   ],
@@ -4799,9 +4237,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
-      "gramPanchayat": "सेथुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "gramPanchayat": "सैथूरिया",
       "population": 0
     }
   ],
@@ -4809,9 +4245,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
-      "gramPanchayat": "सेथुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "gramPanchayat": "सैथूरिया",
       "population": 0
     }
   ],
@@ -4819,9 +4253,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
-      "gramPanchayat": "सेथुरिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
+      "gramPanchayat": "सैथूरिया",
       "population": 0
     }
   ],
@@ -4829,9 +4261,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
       "gramPanchayat": "सोपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -4839,29 +4269,23 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
       "gramPanchayat": "सोपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
-  "तगडीया": [
+  "तगडिया": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 22",
-      "samitiWardNumber": "22",
       "gramPanchayat": "सोपुरा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
-  "गुरला": [
+  "गुरलां": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 23",
-      "samitiWardNumber": "23",
       "gramPanchayat": "गुरलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
       "population": 0
     }
   ],
@@ -4869,29 +4293,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 23",
-      "samitiWardNumber": "23",
       "gramPanchayat": "गुरलां",
-      "zilaWard": "जिला परिषद वार्ड संख्या 28",
-      "population": 0
-    }
-  ],
-  "मोमी": [
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 23",
-      "samitiWardNumber": "23",
-      "gramPanchayat": "मोमी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
-    }
-  ],
-  "चावण्डरी": [
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 23",
-      "samitiWardNumber": "23",
-      "gramPanchayat": "मोमी",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -4899,9 +4301,15 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
       "gramPanchayat": "भोपालगढ",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "population": 0
+    }
+  ],
+  "नौगाँवां": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 24",
+      "gramPanchayat": "भोपालगढ",
       "population": 0
     }
   ],
@@ -4909,19 +4317,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
       "gramPanchayat": "भोपालगढ",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
-    }
-  ],
-  "नौगांवा": [
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
-      "gramPanchayat": "भोपालगढ",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -4929,9 +4325,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
-      "gramPanchayat": "दूडिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "दुडिया",
       "population": 0
     }
   ],
@@ -4939,9 +4333,15 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
-      "gramPanchayat": "दूडिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "दुडिया",
+      "population": 0
+    }
+  ],
+  "सायला": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 24",
+      "gramPanchayat": "दुडिया",
       "population": 0
     }
   ],
@@ -4949,19 +4349,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
-      "gramPanchayat": "दूडिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
-    }
-  ],
-  "शिवपुरा": [
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 24",
-      "samitiWardNumber": "24",
-      "gramPanchayat": "आमली पुरावतन",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "दुडिया",
       "population": 0
     }
   ],
@@ -4969,59 +4357,63 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 25",
-      "samitiWardNumber": "25",
-      "gramPanchayat": "ओज्याडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "औज्याडा",
       "population": 0
     }
   ],
-  "आमली पुरावतन": [
+  "औज्याडा": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 25",
-      "samitiWardNumber": "25",
-      "gramPanchayat": "आमली पुरावतन",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "औज्याडा",
       "population": 0
     }
   ],
-  "छाछेडी": [
+  "शिवपुरा": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 25",
-      "samitiWardNumber": "25",
-      "gramPanchayat": "आमली पुरावतन",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "आमली पुरावतान",
       "population": 0
     }
   ],
-  "मोहनपुरा": [
+  "आमली पुरावतान": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 25",
-      "samitiWardNumber": "25",
-      "gramPanchayat": "बरडोद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "आमली पुरावतान",
+      "population": 0
+    }
+  ],
+  "छाछेड़ी": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 25",
+      "gramPanchayat": "आमली पुरावतान",
       "population": 0
     }
   ],
   "बरडोद": [
     {
       "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 25",
-      "samitiWardNumber": "25",
+      "samitiWard": "वार्ड संख्या 26",
       "gramPanchayat": "बरडोद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
-  "कान्याखेडी": [
+  "मोहनपुरा": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 26",
-      "samitiWardNumber": "26",
       "gramPanchayat": "बरडोद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "population": 0
+    }
+  ],
+  "कान्याखेड़ी": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 26",
+      "gramPanchayat": "कान्याखेड़ी",
       "population": 0
     }
   ],
@@ -5029,19 +4421,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 26",
-      "samitiWardNumber": "26",
-      "gramPanchayat": "बरडोद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
-    }
-  ],
-  "ओज्याडा": [
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 26",
-      "samitiWardNumber": "26",
-      "gramPanchayat": "ओज्याडा",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "कान्याखेड़ी",
       "population": 0
     }
   ],
@@ -5049,9 +4429,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 27",
-      "samitiWardNumber": "27",
       "gramPanchayat": "खैराबाद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
@@ -5059,19 +4437,31 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 27",
-      "samitiWardNumber": "27",
       "gramPanchayat": "खैराबाद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
       "population": 0
     }
   ],
-  "भैसाकुण्डल": [
+  "भैंसाकुण्डल": [
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 27",
-      "samitiWardNumber": "27",
-      "gramPanchayat": "खैराबाद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "नाथड़ियास",
+      "population": 0
+    }
+  ],
+  "कुम्हारिया खेडा": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 27",
+      "gramPanchayat": "नाथड़ियास",
+      "population": 0
+    }
+  ],
+  "नाथड़ियास": [
+    {
+      "samiti": "सुवाणा",
+      "samitiWard": "वार्ड संख्या 27",
+      "gramPanchayat": "नाथड़ियास",
       "population": 0
     }
   ],
@@ -5079,9 +4469,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 27",
-      "samitiWardNumber": "27",
-      "gramPanchayat": "खैराबाद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "देवली",
       "population": 0
     }
   ],
@@ -5089,19 +4477,7 @@ const Map<String, List<Map<String, dynamic>>> villageToSamitiWardsLookup = {
     {
       "samiti": "सुवाणा",
       "samitiWard": "वार्ड संख्या 27",
-      "samitiWardNumber": "27",
-      "gramPanchayat": "खैराबाद",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
-      "population": 0
-    }
-  ],
-  "सायला": [
-    {
-      "samiti": "सुवाणा",
-      "samitiWard": "वार्ड संख्या 27",
-      "samitiWardNumber": "27",
-      "gramPanchayat": "दूडिया",
-      "zilaWard": "जिला परिषद वार्ड संख्या 29",
+      "gramPanchayat": "देवली",
       "population": 0
     }
   ]
