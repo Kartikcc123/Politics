@@ -9,17 +9,20 @@ const VALID_EPIC_RE = /^(?:[A-Z]{3}\d{7}|RJ\/\d{2}\/\d{3}\/\d{6})$/;
 function normalizeTopStripEpic(rawText) {
   const raw = String(rawText || '').toUpperCase().replace(/[^A-Z0-9/]/g, '');
   if (!raw || raw.length < 9) return '';
-  const rjMatch = raw.match(/R[J1I]\/?([0-9OILSBZ]{2})\/?([0-9OILSBZ]{3})\/?([0-9OILSBZ]{6})/);
+  const fixD = (x) => x.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2').replace(/G/g, '6');
+  const rjMatch = raw.match(/[RFPBK][J1IU]\/?([0-9OILSBZ]{2})\/?([0-9OILSBZ]{3})\/?([0-9OILSBZ]{6})/)
+    || raw.match(/\/([0-9OILSBZ]{2})\/([0-9OILSBZ]{3})\/([0-9OILSBZ]{6})/);
   if (rjMatch) {
-    const fixD = (x) => x.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2');
     const cand = `RJ/${fixD(rjMatch[1])}/${fixD(rjMatch[2])}/${fixD(rjMatch[3])}`;
     if (VALID_EPIC_RE.test(cand)) return cand;
   }
+  if (raw.includes('/') || raw.replace(/\//g, '').length >= 12) return '';
   const noSlash = raw.replace(/\//g, '');
   for (let i = 0; i <= noSlash.length - 10; i++) {
     const sub = noSlash.slice(i, i + 10);
-    const pfx = sub.slice(0, 3).replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S').replace(/8/g, 'B').replace(/2/g, 'Z');
-    const num = sub.slice(3).replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2').replace(/G/g, '6');
+    const pfx = sub.slice(0, 3).replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S').replace(/8/g, 'B');
+    if (!/^[A-Z]{3}$/.test(pfx)) continue;
+    const num = fixD(sub.slice(3));
     const cand = pfx + num;
     if (/^[A-Z]{3}\d{7}$/.test(cand)) return cand;
   }

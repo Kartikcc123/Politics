@@ -99,18 +99,25 @@ def _normalize_ocr_epic(raw_text: str) -> str:
     raw = re.sub(r"[^A-Z0-9/]", "", str(raw_text or "").upper())
     if len(raw) < 9:
         return ""
-    rj_m = re.search(r"R[J1I]/?([0-9OILSBZ]{2})/?([0-9OILSBZ]{3})/?([0-9OILSBZ]{6})", raw)
+    def fix_d(x):
+        return x.replace("O", "0").replace("I", "1").replace("L", "1").replace("S", "5").replace("B", "8").replace("Z", "2").replace("G", "6")
+    rj_m = (
+        re.search(r"[RFPBK][J1IU]/?([0-9OILSBZ]{2})/?([0-9OILSBZ]{3})/?([0-9OILSBZ]{6})", raw)
+        or re.search(r"/([0-9OILSBZ]{2})/([0-9OILSBZ]{3})/([0-9OILSBZ]{6})", raw)
+    )
     if rj_m:
-        def fix_d(x):
-            return x.replace("O", "0").replace("I", "1").replace("L", "1").replace("S", "5").replace("B", "8").replace("Z", "2")
         cand = f"RJ/{fix_d(rj_m.group(1))}/{fix_d(rj_m.group(2))}/{fix_d(rj_m.group(3))}"
         if VALID_EPIC_RE.match(cand):
             return cand
+    if "/" in raw or len(raw.replace("/", "")) >= 12:
+        return ""
     no_slash = raw.replace("/", "")
     for i in range(0, len(no_slash) - 9):
         sub = no_slash[i:i + 10]
-        pfx = sub[:3].replace("0", "O").replace("1", "I").replace("5", "S").replace("8", "B").replace("2", "Z")
-        num = sub[3:].replace("O", "0").replace("I", "1").replace("L", "1").replace("S", "5").replace("B", "8").replace("Z", "2").replace("G", "6")
+        pfx = sub[:3].replace("0", "O").replace("1", "I").replace("5", "S").replace("8", "B")
+        if not re.match(r"^[A-Z]{3}$", pfx):
+            continue
+        num = fix_d(sub[3:])
         cand = pfx + num
         if re.match(r"^[A-Z]{3}\d{7}$", cand):
             return cand

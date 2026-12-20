@@ -29,17 +29,28 @@ const PRESERVE_FIELDS = [
 function normalizeOcrEpic(rawText) {
   const raw = String(rawText || '').toUpperCase().replace(/[^A-Z0-9/]/g, '');
   if (!raw || raw.length < 9) return '';
-  const rjMatch = raw.match(/R[J1I]\/?([0-9OILSBZ]{2})\/?([0-9OILSBZ]{3})\/?([0-9OILSBZ]{6})/);
+  const fixD = (x) => x.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2').replace(/G/g, '6');
+
+  // Case 1: Old Rajasthan format RJ/20/152/040282 or RJ/20/153/744403 or RJ/20/184/744402
+  // Tolerate R misread as F/P/B/K and J misread as J/1/I/U
+  const rjMatch = raw.match(/[RFPBK][J1IU]\/?([0-9OILSBZ]{2})\/?([0-9OILSBZ]{3})\/?([0-9OILSBZ]{6})/)
+    || raw.match(/\/([0-9OILSBZ]{2})\/([0-9OILSBZ]{3})\/([0-9OILSBZ]{6})/);
   if (rjMatch) {
-    const fixD = (x) => x.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2');
     const cand = `RJ/${fixD(rjMatch[1])}/${fixD(rjMatch[2])}/${fixD(rjMatch[3])}`;
     if (VALID_EPIC_RE.test(cand)) return cand;
   }
+
+  // Never let a slash-containing or 12+ char RJ-style string fall through into the 10-char sliding window!
+  if (raw.includes('/') || raw.replace(/\//g, '').length >= 12) return '';
+
+  // Case 2: Standard 10-char EPIC (3 real letters + 7 digits), e.g. SNE1952142, KDY1254976
+  // Never turn digits like '2' into 'Z' in the 3-letter prefix!
   const noSlash = raw.replace(/\//g, '');
   for (let i = 0; i <= noSlash.length - 10; i++) {
     const sub = noSlash.slice(i, i + 10);
-    const pfx = sub.slice(0, 3).replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S').replace(/8/g, 'B').replace(/2/g, 'Z');
-    const num = sub.slice(3).replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2').replace(/G/g, '6');
+    const pfx = sub.slice(0, 3).replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S').replace(/8/g, 'B');
+    if (!/^[A-Z]{3}$/.test(pfx)) continue;
+    const num = fixD(sub.slice(3));
     const cand = pfx + num;
     if (/^[A-Z]{3}\d{7}$/.test(cand)) return cand;
   }
@@ -99,7 +110,11 @@ async function main() {
 
   const revDocs = await col.find({
     partNumber: { $regex: /^\d{1,3}$/ },
-    voterId: { $not: VALID_EPIC_RE },
+    $or: [
+      { voterId: { $not: VALID_EPIC_RE } },
+      // Also catch RJ/20/... EPICs previously mangled into FJZ015... / RJZ015... / PJZ015...
+      { voterId: /^[RFPBK]JZ0\d{6}$/i },
+    ],
   }).toArray();
 
   console.log(`Found ${revDocs.length} non-standard/REV EPIC assembly records to inspect for collisions...`);
