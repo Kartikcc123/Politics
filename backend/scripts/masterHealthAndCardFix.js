@@ -27,15 +27,25 @@ function devanagariCount(s) {
 }
 
 function stripNirvachakPrefix(raw) {
-  const s = String(raw || '').normalize('NFC').trim();
+  let s = String(raw || '').normalize('NFC').trim();
   if (!s) return '';
-  // Strip OCR variants like "निर्वाचक का जाम सोहन", "ब..... निर्वाचक का जाम कमा", "नीयत. निर्वाचक का जाप्त धन्नालाल"
-  const m = s.match(/(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता)\s*(?:का|की|के)?\s*(?:नाम|नाप्त|नाप|नाघ|जाम|जाप|जाप्त|जाभ)\s*[:：\-]?\s*(.+)$/u);
+  let changed = false;
+  // 1) Strip trailing leaked house-number labels like "रूपलाल गृन संख्या", "नाथूत्ल श्रृह संख्या"
+  const strippedTrail = s.replace(/\s*(?:गृह|गृन|श्रृह|शृह|गुह|एृह)\s*संख्या.*$/u, '').trim();
+  if (strippedTrail !== s && devanagariCount(strippedTrail) >= 2) {
+    s = strippedTrail;
+    changed = true;
+  }
+  // 2) Strip OCR variants like "निर्वाचक का जाम सोहन", "अभि किक निर्वाचक का नाप्म ..."
+  const m = s.match(/(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता)\s*(?:का|की|के)?\s*(?:नाम|नाप्त|नाप्म|नाप|नाघ|जाम|जाप|जाप्त|जाभ)\s*[:：\-]?\s*(.+)$/u);
   if (m && m[1]) {
     const cleaned = m[1].replace(/[^\u0900-\u097F\s.-]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (devanagariCount(cleaned) >= 2) return cleaned;
+    if (devanagariCount(cleaned) >= 2) {
+      s = cleaned;
+      changed = true;
+    }
   }
-  return '';
+  return changed ? s : '';
 }
 
 function normalizeOcrEpic(rawText) {
@@ -135,8 +145,8 @@ async function main() {
   console.log('================================================================');
   const prefixDocs = await col.find({
     $or: [
-      { name: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता)/ },
-      { guardianName: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता)/ },
+      { name: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या)/ },
+      { guardianName: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या)/ },
     ],
   }, { projection: { name: 1, guardianName: 1 } }).toArray();
 

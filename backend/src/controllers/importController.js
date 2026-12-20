@@ -3156,15 +3156,32 @@ exports.importMembersJson = async (req, res, next) => {
           }
         }
 
-        // Keep user's manually edited demographic fields; fill blanks or unverified OCR fields
+        // NEVER overwrite an already-clean existing demographic value (name/guardian/house/age/gender)
+        // during PDF re-sync! Only fill if existing value is blank, unreadable, or contains OCR label-leak junk.
         const demographicFields = ['name', 'guardianName', 'relationType', 'houseNumber', 'age', 'gender'];
+        const isExistingCorrupted = (field, val) => {
+          const s = String(val ?? '').trim();
+          if (!s || s === '0') return true;
+          if (field === 'name' || field === 'guardianName') {
+            if (/नाम\s*अपठनीय|समीक्षा\s*आवश्यक|निर्वा[चव]क|विर्बा[चव]क|गृ[हन]\s*संख्या|श्रृह\s*संख्या|गृह\s*संख्या/u.test(s)) return true;
+            if ((s.match(/[\u0900-\u097F]/g) || []).length < 2) return true;
+          }
+          if (field === 'age') {
+            const n = Number(s);
+            if (!Number.isFinite(n) || n < 18 || n > 115) return true;
+          }
+          return false;
+        };
         for (const field of demographicFields) {
           const incomingVal = memberDoc[field];
           if (incomingVal === undefined || incomingVal === null || String(incomingVal).trim() === '') continue;
-          const existingEmpty = existing[field] === undefined
-            || existing[field] === null
-            || String(existing[field]).trim() === '';
-          if (!isProtectedEdit || existingEmpty) {
+          if (isProtectedEdit) {
+            if (existing[field] === undefined || existing[field] === null || String(existing[field]).trim() === '') {
+              safeSet[field] = incomingVal;
+            }
+            continue;
+          }
+          if (isExistingCorrupted(field, existing[field]) && !isExistingCorrupted(field, incomingVal)) {
             safeSet[field] = incomingVal;
           }
         }
