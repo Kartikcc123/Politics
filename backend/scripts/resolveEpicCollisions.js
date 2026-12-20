@@ -108,12 +108,25 @@ async function main() {
   await mongoose.connect(mongoUri);
   const col = mongoose.connection.db.collection('members');
 
+  // Print prefix audit first so any bogus OCR prefix (like FJZ, RJZ, RIZ, etc.) is 100% visible
+  const prefixAgg = await col.aggregate([
+    { $match: { partNumber: { $regex: /^\d{1,3}$/ } } },
+    { $group: { _id: { $substrCP: [{ $ifNull: ['$voterId', ''] }, 0, 3] }, count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+  ]).toArray();
+  console.log('=== TOP EPIC PREFIXES IN ASSEMBLY DB ===');
+  console.log(prefixAgg.slice(0, 15).map((x) => `${x._id}:${x.count}`).join(' | '));
+  const suspiciousPrefixes = prefixAgg.filter((x) => x._id && /^[A-Z]{2}Z$/i.test(x._id));
+  if (suspiciousPrefixes.length) {
+    console.log('Suspicious *JZ/*IZ/*Z prefixes found:', suspiciousPrefixes.map((x) => `${x._id}:${x.count}`).join(', '));
+  }
+
   const revDocs = await col.find({
     partNumber: { $regex: /^\d{1,3}$/ },
     $or: [
       { voterId: { $not: VALID_EPIC_RE } },
-      // Also catch RJ/20/... EPICs previously mangled into FJZ015... / RJZ015... / PJZ015...
-      { voterId: /^[RFPBK]JZ0\d{6}$/i },
+      // Catch ALL RJ/20/... EPICs mangled into XXZ0... (e.g. FJZ0157444, RJZ0152..., RIZ0153..., PJZ0184...)
+      { voterId: /^[A-Z]{2}Z0\d{6}$/i },
     ],
   }).toArray();
 
