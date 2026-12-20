@@ -3125,8 +3125,8 @@ exports.importMembersJson = async (req, res, next) => {
         || null;
 
       if (existing) {
-        const isProtectedEdit = ['verified', 'manual'].includes(existing.ocrValues?.status)
-          || existing.verificationStatus === 'verified';
+        // Only treat truly manual user edits as protected — NOT every auto-imported 'verified' roll record!
+        const isProtectedEdit = existing.ocrValues?.status === 'manual';
         const safeSet = {
           hasAssemblyMembership: true,
           contactType: existing.contactType || 'electoral',
@@ -3138,16 +3138,27 @@ exports.importMembersJson = async (req, res, next) => {
           safeSet.isDeleted = true;
           if (memberDoc.deletionDate) safeSet.deletionDate = memberDoc.deletionDate;
           if (memberDoc.deletionReason) safeSet.deletionReason = memberDoc.deletionReason;
+        } else if (existing.isDeleted && memberDoc.supplementType !== 'deletion') {
+          // Voter appears as active in fresh 2026 PDF roll -> restore active status
+          safeSet.isDeleted = false;
         }
 
-        // Keep user's manually edited/verified demographic fields; fill blanks or unverified OCR fields
-        const rollFields = [
-          'name', 'guardianName', 'relationType', 'houseNumber', 'voterSerial',
-          'age', 'gender', 'sectionNumber', 'sectionName',
-          'assemblyNumber', 'assemblyName', 'partNumber', 'village', 'gramPanchayat',
+        // Structural electoral-roll fields ALWAYS stay synced with the latest official PDF roll
+        const alwaysSyncRollFields = [
+          'voterSerial', 'partNumber', 'sectionNumber', 'sectionName',
+          'assemblyNumber', 'assemblyName', 'village', 'gramPanchayat',
           'panchayatSamiti', 'tehsil', 'panchayatSamitiWard',
         ];
-        for (const field of rollFields) {
+        for (const field of alwaysSyncRollFields) {
+          const incomingVal = memberDoc[field];
+          if (incomingVal !== undefined && incomingVal !== null && String(incomingVal).trim() !== '') {
+            safeSet[field] = incomingVal;
+          }
+        }
+
+        // Keep user's manually edited demographic fields; fill blanks or unverified OCR fields
+        const demographicFields = ['name', 'guardianName', 'relationType', 'houseNumber', 'age', 'gender'];
+        for (const field of demographicFields) {
           const incomingVal = memberDoc[field];
           if (incomingVal === undefined || incomingVal === null || String(incomingVal).trim() === '') continue;
           const existingEmpty = existing[field] === undefined
