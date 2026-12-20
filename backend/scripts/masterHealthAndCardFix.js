@@ -135,6 +135,29 @@ async function extractAgeGenderHouseFromCard(cardAbs, tag) {
   }
 }
 
+async function reocrSingleLineFromCard(cardAbs, field, tag) {
+  const tmp = `/tmp/m_line_${process.pid}_${tag}_${field}.png`;
+  const crop = field === 'name' ? '58%x22%+18%+16%' : '58%x22%+18%+36%';
+  try {
+    await execFileAsync('convert', [
+      cardAbs, '-crop', crop, '+repage', '-resize', '280%',
+      '-colorspace', 'Gray', '-contrast-stretch', '1%x1%', tmp,
+    ], { timeout: 8000 });
+    const { stdout } = await execFileAsync('tesseract', [tmp, 'stdout', '-l', 'hin', '--oem', '1', '--psm', '7'], { timeout: 8000 });
+    let s = String(stdout || '').normalize('NFC').trim();
+    s = s.replace(/\s*(?:गृह|गृन|श्रृह|शृह|गुह|एृह)\s*संख्या.*$/u, '').trim();
+    const m = s.match(/(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|पिता|पति|माता)\s*(?:का|की|के)?\s*(?:नाम|नाप्त|नाप्म|नाप|नाघ|जाम|जाप|जाप्त|जाभ)\s*[:：\-]?\s*(.+)$/u);
+    if (m && m[1]) s = m[1].trim();
+    s = s.replace(/[^\u0900-\u097F\s.-]/g, ' ').replace(/\s+/g, ' ').replace(/^[.\-|:\s]+|[.\-|:\s]+$/g, '').trim();
+    if (devanagariCount(s) >= 2 && !/(?:निर्वा[चव]क|विर्बा[चव]क|संख्या)/u.test(s)) return s;
+    return '';
+  } catch (_) {
+    return '';
+  } finally {
+    try { fs.unlinkSync(tmp); } catch (_) {}
+  }
+}
+
 async function main() {
   const mongoUri = process.env.MONGO_URI || 'mongodb://politics_mongo:27017/political_crm';
   await mongoose.connect(mongoUri);
@@ -145,24 +168,50 @@ async function main() {
   console.log('================================================================');
   const prefixDocs = await col.find({
     $or: [
-      { name: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या)/ },
-      { guardianName: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या)/ },
+      { name: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या|नाम\s*अपठनीय)/ },
+      { guardianName: /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या|नाम\s*अपठनीय)/ },
+      { houseNumber: /^\d{1,5}\s+[A-Za-z]$/ },
     ],
-  }, { projection: { name: 1, guardianName: 1 } }).toArray();
+  }, { projection: { name: 1, guardianName: 1, houseNumber: 1, ocrCardImage: 1, cardImage: 1 } }).toArray();
 
   let prefixFixed = 0;
+  let cardNameReocrFixed = 0;
+  let houseStrayFixed = 0;
   for (const d of prefixDocs) {
     const patch = {};
-    const fn = stripNirvachakPrefix(d.name);
-    if (fn && fn !== d.name) patch.name = fn;
-    const fg = stripNirvachakPrefix(d.guardianName);
-    if (fg && fg !== d.guardianName) patch.guardianName = fg;
+    const badNameRe = /(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|(?:गृह|गृन|श्रृह|शृह|गुह)\s*संख्या|नाम\s*अपठनीय)/;
+    if (badNameRe.test(String(d.name || ''))) {
+      let fn = stripNirvachakPrefix(d.name);
+      if (!fn || badNameRe.test(fn)) {
+        const abs = resolveLocalCard(d.ocrCardImage || d.cardImage);
+        if (abs) {
+          fn = await reocrSingleLineFromCard(abs, 'name', 'n');
+          if (fn) cardNameReocrFixed++;
+        }
+      }
+      if (fn && fn !== d.name) patch.name = fn;
+    }
+    if (badNameRe.test(String(d.guardianName || ''))) {
+      let fg = stripNirvachakPrefix(d.guardianName);
+      if (!fg || badNameRe.test(fg)) {
+        const abs = resolveLocalCard(d.ocrCardImage || d.cardImage);
+        if (abs) {
+          fg = await reocrSingleLineFromCard(abs, 'guardian', 'g');
+          if (fg) cardNameReocrFixed++;
+        }
+      }
+      if (fg && fg !== d.guardianName) patch.guardianName = fg;
+    }
+    if (/^\d{1,5}\s+[A-Za-z]$/.test(String(d.houseNumber || '').trim())) {
+      patch.houseNumber = String(d.houseNumber).trim().replace(/\s+[A-Za-z]$/, '');
+      houseStrayFixed++;
+    }
     if (Object.keys(patch).length) {
       await col.updateOne({ _id: d._id }, { $set: patch });
       prefixFixed++;
     }
   }
-  console.log(`Fixed ${prefixFixed} / ${prefixDocs.length} leaked-prefix names.`);
+  console.log(`Fixed ${prefixFixed} / ${prefixDocs.length} leaked-label/house records (re-OCRed from card: ${cardNameReocrFixed}, house stray letters cleaned: ${houseStrayFixed}).`);
 
   console.log('\n================================================================');
   console.log(' 2. HARD-PASS BINARIZED EPIC RECOVERY FOR REMAINING ASSEMBLY REV-*');

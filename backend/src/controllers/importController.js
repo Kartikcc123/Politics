@@ -2990,11 +2990,29 @@ exports.importMembersJson = async (req, res, next) => {
         ? cleanEpic
         : `REV-${effectivePart || '0'}-${effectiveSerial || crypto.randomBytes(3).toString('hex')}`;
 
+      const sanitizeIncomingPersonName = (val) => {
+        let s = cleanValue(val).normalize('NFC');
+        if (!s) return '';
+        // Strip leaked house-number labels like "गृन संख्या", "श्रृह संख्या", "गृह संख्या"
+        s = s.replace(/\s*(?:गृह|गृन|श्रृह|शृह|गुह|एृह)\s*संख्या.*$/u, '').trim();
+        // Strip leaked header prefixes like "निर्वाचक का नाम/नाप्म/जाम/नाप :"
+        const m = s.match(/(?:निर्वा[चव]क|विर्बा[चव]क|मतदाता|पिता|पति|माता)\s*(?:का|की|के)?\s*(?:नाम|नाप्त|नाप्म|नाप|नाघ|जाम|जाप|जाप्त|जाभ)\s*[:：\-]?\s*(.+)$/u);
+        if (m && m[1]) s = m[1].trim();
+        s = s.replace(/[A-Za-z0-9०-९|{}[\]()=+*\\/_~`<>]+/g, ' ').replace(/\s+/g, ' ').replace(/^[.\-|:\s]+|[.\-|:\s]+$/g, '').trim();
+        return (s.match(/[\u0900-\u097F]/g) || []).length >= 2 ? s : cleanValue(val);
+      };
+      const sanitizeIncomingHouse = (val) => {
+        let h = cleanValue(val).replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966));
+        // Strip stray single-letter OCR noise after numeric house numbers (e.g. "675 E" -> "675")
+        h = h.replace(/^(\d{1,5})\s+[A-Z]$/i, '$1').trim();
+        return h;
+      };
+
       const memberDoc = {
-        name: cleanValue(m.name),
-        guardianName: cleanValue(m.guardianName),
+        name: sanitizeIncomingPersonName(m.name),
+        guardianName: sanitizeIncomingPersonName(m.guardianName),
         relationType: m.relationType || (m.guardianName ? 'father' : ''),
-        houseNumber: cleanValue(m.houseNumber),
+        houseNumber: sanitizeIncomingHouse(m.houseNumber),
         voterSerial: effectiveSerial,
         voterId: safeVoterId,
         ocrNeedsReview: !(cleanEpic && isValidEpic(cleanEpic)),
