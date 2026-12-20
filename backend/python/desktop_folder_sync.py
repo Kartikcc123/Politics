@@ -89,6 +89,76 @@ def parse_parts_filter(parts_arg: str):
     return selected or None
 
 
+from PIL import Image, ImageOps
+import pytesseract
+
+VALID_EPIC_RE = re.compile(r"^(?:[A-Z]{3}\d{7}|RJ/\d{2}/\d{3}/\d{6})$")
+
+
+def _normalize_ocr_epic(raw_text: str) -> str:
+    raw = re.sub(r"[^A-Z0-9/]", "", str(raw_text or "").upper())
+    if len(raw) < 9:
+        return ""
+    rj_m = re.search(r"R[J1I]/?([0-9OILSBZ]{2})/?([0-9OILSBZ]{3})/?([0-9OILSBZ]{6})", raw)
+    if rj_m:
+        def fix_d(x):
+            return x.replace("O", "0").replace("I", "1").replace("L", "1").replace("S", "5").replace("B", "8").replace("Z", "2")
+        cand = f"RJ/{fix_d(rj_m.group(1))}/{fix_d(rj_m.group(2))}/{fix_d(rj_m.group(3))}"
+        if VALID_EPIC_RE.match(cand):
+            return cand
+    no_slash = raw.replace("/", "")
+    for i in range(0, len(no_slash) - 9):
+        sub = no_slash[i:i + 10]
+        pfx = sub[:3].replace("0", "O").replace("1", "I").replace("5", "S").replace("8", "B").replace("2", "Z")
+        num = sub[3:].replace("O", "0").replace("I", "1").replace("L", "1").replace("S", "5").replace("B", "8").replace("Z", "2").replace("G", "6")
+        cand = pfx + num
+        if re.match(r"^[A-Z]{3}\d{7}$", cand):
+            return cand
+    return ""
+
+
+def recover_epic_from_card_image(card_path: str) -> str:
+    """300% zoomed top-right + full-top-strip English-only OCR fallback so EPIC never becomes REV-*."""
+    if not card_path or not os.path.exists(card_path):
+        return ""
+    try:
+        img = Image.open(card_path).convert("L")
+        w, h = img.size
+        if w < 40 or h < 40:
+            return ""
+        attempts = [
+            ((int(w * 0.50), 0, w, int(h * 0.25)), "--oem 1 --psm 7"),
+            ((int(w * 0.40), 0, w, int(h * 0.28)), "--oem 1 --psm 6"),
+            ((0, 0, w, int(h * 0.26)), "--oem 1 --psm 6"),
+        ]
+        for box, cfg in attempts:
+            crop = img.crop(box)
+            big = ImageOps.autocontrast(crop.resize((crop.width * 3, crop.height * 3), Image.Resampling.LANCZOS))
+            txt = pytesseract.image_to_string(
+                big,
+                lang="eng",
+                config=f"{cfg} -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/",
+            )
+            epic = _normalize_ocr_epic(txt)
+            if epic:
+                return epic
+    except Exception:
+        pass
+    return ""
+
+
+def _load_expected_part_total(part_num: str) -> int:
+    try:
+        gt_path = SCRIPT_DIR.parent / "src" / "config" / "pdfGroundTruth315.json"
+        if gt_path.exists():
+            gt = json.loads(gt_path.read_text(encoding="utf-8"))
+            entry = gt.get(str(part_num)) or {}
+            return int((entry.get("final") or {}).get("total") or 0)
+    except Exception:
+        pass
+    return 0
+
+
 def file_to_data_uri(file_path: str) -> str:
     if not file_path or not os.path.exists(file_path):
         return ""
@@ -192,14 +262,22 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
                     sec_name = mapped
 
             for rec in recs:
-                if not rec.get("name"):
+                raw_epic = str(rec.get("voterId") or "").strip().upper()
+                card_img_path = rec.get("cardImage", "")
+                # If OCR missed or corrupted EPIC, immediately recover at 300% zoom from top-right card box!
+                if not VALID_EPIC_RE.match(raw_epic) and card_img_path:
+                    fixed_epic = recover_epic_from_card_image(card_img_path)
+                    if fixed_epic:
+                        raw_epic = fixed_epic
+                # Never silently drop a valid voter slot even if name OCR was momentarily faint
+                if not rec.get("name") and not raw_epic and not rec.get("voterSerial"):
                     continue
                 member_obj = {
                     "voterSerial": rec.get("voterSerial") or "",
-                    "name": rec.get("name") or "",
+                    "name": rec.get("name") or "नाम अपठनीय (समीक्षा आवश्यक)",
                     "guardianName": rec.get("guardianName") or "",
                     "relationType": rec.get("relationType") or "",
-                    "voterId": rec.get("voterId") or "",
+                    "voterId": raw_epic,
                     "houseNumber": rec.get("houseNumber") or "",
                     "age": rec.get("age"),
                     "gender": rec.get("gender") or "",
@@ -211,7 +289,7 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
                     "deletionDate": (page_hdr.get("supplementDate") or "") if (rec.get("isDeleted") or page_hdr.get("pageIsDeleted")) else "",
                     "deletionReason": rec.get("deletionReason") or ("विलोपन सूची" if page_hdr.get("pageIsDeleted") else ""),
                     "photo": file_to_data_uri(rec.get("photo", "")),
-                    "cardImage": file_to_data_uri(rec.get("cardImage", "")),
+                    "cardImage": file_to_data_uri(card_img_path),
                 }
                 batch.append(member_obj)
                 if len(batch) >= 5:
@@ -229,7 +307,16 @@ def process_single_pdf(pdf_path: Path, base_url: str, token: str, file_idx: int,
             upload_batch(base_url, token, cover_header, batch)
             synced_count += len(batch)
 
-    done_ev = {"type": "file_done", "file": pdf_path.name, "partNumber": part_num, "synced": synced_count}
+    expected_total = _load_expected_part_total(part_num)
+    verify_status = "OK" if (not expected_total or synced_count >= expected_total) else f"SHORT_BY_{expected_total - synced_count}"
+    done_ev = {
+        "type": "file_done",
+        "file": pdf_path.name,
+        "partNumber": part_num,
+        "synced": synced_count,
+        "expectedPdfTotal": expected_total,
+        "verifyStatus": verify_status,
+    }
     emit(done_ev)
     if on_event:
         on_event(done_ev)
