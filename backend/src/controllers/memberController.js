@@ -767,7 +767,7 @@ exports.list = async (req, res, next) => {
     );
     const hasLocationScope = Boolean(village || partNumber || booth || sectionName || gramPanchayat || isWardScope);
     const sortParam = String(req.query.sortBy || req.query.sort || '').toLowerCase();
-    let sortObj = { _id: -1 };
+    let sortObj = { partNumber: 1, voterSerial: 1, name: 1 };
     const hasSpecificWard = Boolean(ward || req.query.wardNumber || req.query.municipalWard || req.query.municipalWardNumber);
 
     if (sortParam === 'recent') {
