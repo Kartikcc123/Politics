@@ -84,9 +84,11 @@ function resolveLocalCardPath(cardUrl) {
 async function extractEpicFromCardImage(cardAbsPath, workerTag) {
   const tmp1 = `/tmp/epic_ocr_${process.pid}_${workerTag}_1.png`;
   const tmp2 = `/tmp/epic_ocr_${process.pid}_${workerTag}_2.png`;
+  const tmp3 = `/tmp/epic_ocr_${process.pid}_${workerTag}_3.png`;
   const cropAttempts = [
-    { file: tmp1, crop: '48%x24%+51%+0%' },   // Primary top-right EPIC box (matches ECI card layout)
-    { file: tmp2, crop: '58%x28%+42%+0%' },   // Wider fallback if card shifted slightly
+    { file: tmp1, crop: '48%x24%+51%+0%', psm: '7' },   // Primary top-right EPIC box (standard ECI assembly card)
+    { file: tmp2, crop: '58%x28%+42%+0%', psm: '6' },   // Wider top-right block if shifted or 2-line
+    { file: tmp3, crop: '98%x26%+1%+0%', psm: '6' },    // Full top strip fallback (municipal/ward cards & old RJ/ format)
   ];
   try {
     for (const attempt of cropAttempts) {
@@ -106,7 +108,7 @@ async function extractEpicFromCardImage(cardAbsPath, workerTag) {
         'stdout',
         '-l', 'eng',
         '--oem', '1',
-        '--psm', '7',
+        '--psm', attempt.psm,
         '-c', 'tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/',
       ], { timeout: 8000 });
 
@@ -119,6 +121,7 @@ async function extractEpicFromCardImage(cardAbsPath, workerTag) {
   } finally {
     try { fs.unlinkSync(tmp1); } catch (_) {}
     try { fs.unlinkSync(tmp2); } catch (_) {}
+    try { fs.unlinkSync(tmp3); } catch (_) {}
   }
 }
 
