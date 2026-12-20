@@ -1,7 +1,54 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawn } = require('child_process');
+const { spawn, execFile } = require('child_process');
+const { promisify } = require('util');
+const execFileAsync = promisify(execFile);
+const VALID_EPIC_RE = /^(?:[A-Z]{3}\d{7}|RJ\/\d{2}\/\d{3}\/\d{6})$/;
+
+function normalizeTopStripEpic(rawText) {
+  const raw = String(rawText || '').toUpperCase().replace(/[^A-Z0-9/]/g, '');
+  if (!raw || raw.length < 9) return '';
+  const rjMatch = raw.match(/R[J1I]\/?([0-9OILSBZ]{2})\/?([0-9OILSBZ]{3})\/?([0-9OILSBZ]{6})/);
+  if (rjMatch) {
+    const fixD = (x) => x.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2');
+    const cand = `RJ/${fixD(rjMatch[1])}/${fixD(rjMatch[2])}/${fixD(rjMatch[3])}`;
+    if (VALID_EPIC_RE.test(cand)) return cand;
+  }
+  const noSlash = raw.replace(/\//g, '');
+  for (let i = 0; i <= noSlash.length - 10; i++) {
+    const sub = noSlash.slice(i, i + 10);
+    const pfx = sub.slice(0, 3).replace(/0/g, 'O').replace(/1/g, 'I').replace(/5/g, 'S').replace(/8/g, 'B').replace(/2/g, 'Z');
+    const num = sub.slice(3).replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2').replace(/G/g, '6');
+    const cand = pfx + num;
+    if (/^[A-Z]{3}\d{7}$/.test(cand)) return cand;
+  }
+  return '';
+}
+
+async function extractEpicFromTopRightFallback(cardPath, directory) {
+  const crops = [
+    { file: path.join(directory, 'epic1.png'), crop: '48%x24%+51%+0%', psm: '7' },
+    { file: path.join(directory, 'epic2.png'), crop: '58%x28%+42%+0%', psm: '6' },
+    { file: path.join(directory, 'epic3.png'), crop: '98%x26%+1%+0%', psm: '6' },
+  ];
+  const tessBin = commandFromEnv('TESSERACT_PATH', 'tesseract');
+  for (const c of crops) {
+    try {
+      await execFileAsync('convert', [
+        cardPath, '-crop', c.crop, '+repage', '-resize', '300%',
+        '-colorspace', 'Gray', '-contrast-stretch', '1%x1%', '-sharpen', '0x1', c.file,
+      ], { timeout: 7000 });
+      const { stdout } = await execFileAsync(tessBin, [
+        c.file, 'stdout', '-l', 'eng', '--oem', '1', '--psm', c.psm,
+        '-c', 'tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/',
+      ], { timeout: 7000 });
+      const epic = normalizeTopStripEpic(stdout);
+      if (epic) return epic;
+    } catch (_) {}
+  }
+  return '';
+}
 const mongoose = require('mongoose');
 const MediaAsset = require('../models/MediaAsset');
 const { resolveUploadPublicPath } = require('./uploadPath');
@@ -108,6 +155,14 @@ exports.recheckCardOcr = async (source) => {
     const cardPath = await resolveCardImage(source, directory);
     const size = fs.statSync(cardPath).size;
     if (size < 1 || size > 10 * 1024 * 1024) throw new Error('Saved voter card image has an invalid size.');
-    return await runWorker(cardPath);
+    const workerResult = await runWorker(cardPath);
+    const curEpic = String(workerResult?.voterId || '').trim().toUpperCase();
+    if (!VALID_EPIC_RE.test(curEpic)) {
+      const recoveredEpic = await extractEpicFromTopRightFallback(cardPath, directory);
+      if (recoveredEpic) {
+        workerResult.voterId = recoveredEpic;
+      }
+    }
+    return workerResult;
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 };
