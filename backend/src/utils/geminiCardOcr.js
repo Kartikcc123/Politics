@@ -71,17 +71,23 @@ exports.readVoterCardWithGemini = async (cardPath, apiKeyOverride = '') => {
     },
   };
 
-  // Try Vertex Express endpoint first for AQ.* keys, Google AI Studio endpoint first for AIza* keys
+  // Try current active Gemini Vision models (with automatic fallback across Vertex Express & AI Studio)
+  const models = [
+    process.env.GEMINI_VISION_MODEL || 'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-2.5-flash-lite',
+  ].filter(Boolean);
   const isVertexExpress = apiKey.startsWith('AQ.');
-  const endpoints = isVertexExpress
-    ? [
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-      ]
-    : [
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-      ];
+  const endpoints = [];
+  for (const model of models) {
+    if (isVertexExpress) {
+      endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
+      endpoints.push(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
+    } else {
+      endpoints.push(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
+      endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
+    }
+  }
 
   let jsonResp = null;
   let lastErr = null;
