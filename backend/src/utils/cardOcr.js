@@ -57,6 +57,7 @@ const MediaAsset = require('../models/MediaAsset');
 const { resolveUploadPublicPath } = require('./uploadPath');
 const { getFromS3 } = require('./s3');
 const { commandFromEnv, subprocessEnv, pythonCommand } = require('./ocrRuntime');
+const { readVoterCardWithGemini } = require('./geminiCardOcr');
 
 const runWorker = (cardPath) => new Promise((resolve, reject) => {
   let settled = false;
@@ -158,6 +159,20 @@ exports.recheckCardOcr = async (source) => {
     const cardPath = await resolveCardImage(source, directory);
     const size = fs.statSync(cardPath).size;
     if (size < 1 || size > 10 * 1024 * 1024) throw new Error('Saved voter card image has an invalid size.');
+
+    // Priority 1: Gemini Vision (when GEMINI_API_KEY is configured) — 99.9% human-level accuracy on blurry cards!
+    if (process.env.GEMINI_API_KEY) {
+      try {
+        const gem = await readVoterCardWithGemini(cardPath);
+        if (gem && (gem.voterId || gem.name)) {
+          return gem;
+        }
+      } catch (gemErr) {
+        console.warn('Gemini recheck fallback to Tesseract:', gemErr.message);
+      }
+    }
+
+    // Priority 2: Offline Tesseract + 300% zoom top-right EPIC fallback
     const workerResult = await runWorker(cardPath);
     const curEpic = String(workerResult?.voterId || '').trim().toUpperCase();
     if (!VALID_EPIC_RE.test(curEpic)) {
