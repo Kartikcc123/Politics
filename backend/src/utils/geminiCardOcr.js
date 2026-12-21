@@ -28,9 +28,39 @@ async function callGeminiEndpoint(url, body) {
   return res.json();
 }
 
+let _cachedModelName = null;
+
+async function resolveWorkingGeminiModel(apiKey) {
+  if (process.env.GEMINI_VISION_MODEL) return process.env.GEMINI_VISION_MODEL.replace(/^models\//, '');
+  if (_cachedModelName) return _cachedModelName;
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`, {
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const candidates = (data.models || [])
+        .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map((m) => String(m.name || '').replace(/^models\//, ''))
+        .filter((n) => /gemini/i.test(n) && /flash/i.test(n) && !/tts|audio|image|embed|live|thinking/i.test(n));
+      // Prefer newest flash-lite or flash (sorted descending by version number)
+      candidates.sort((a, b) => b.localeCompare(a));
+      const preferred = candidates.find((n) => /3\.5-flash-lite/i.test(n))
+        || candidates.find((n) => /3\.\d-flash/i.test(n))
+        || candidates.find((n) => /flash-lite/i.test(n))
+        || candidates[0];
+      if (preferred) {
+        _cachedModelName = preferred;
+        console.log('[geminiCardOcr] Auto-selected active Gemini Vision model:', _cachedModelName);
+        return _cachedModelName;
+      }
+    }
+  } catch (_) {}
+  return 'gemini-2.5-flash';
+}
+
 /**
- * Reads an Indian ECI voter card image using Gemini 2.5 Flash Vision.
- * Automatically supports both Google AI Studio keys (AIza...) and Vertex Express keys (AQ....).
+ * Reads an Indian ECI voter card image using Gemini Flash Vision (auto-discovers active model).
  * Never throws on missing key — returns null cleanly so Tesseract fallback runs seamlessly.
  */
 exports.readVoterCardWithGemini = async (cardPath, apiKeyOverride = '') => {
@@ -71,39 +101,10 @@ exports.readVoterCardWithGemini = async (cardPath, apiKeyOverride = '') => {
     },
   };
 
-  // Try current active Gemini Vision models (with automatic fallback across Vertex Express & AI Studio)
-  const models = [
-    process.env.GEMINI_VISION_MODEL || 'gemini-3.5-flash-lite',
-    'gemini-3.5-flash',
-    'gemini-2.5-flash-lite',
-  ].filter(Boolean);
-  const isVertexExpress = apiKey.startsWith('AQ.');
-  const endpoints = [];
-  for (const model of models) {
-    if (isVertexExpress) {
-      endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
-      endpoints.push(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
-    } else {
-      endpoints.push(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
-      endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`);
-    }
-  }
-
-  let jsonResp = null;
-  let lastErr = null;
-  for (const url of endpoints) {
-    try {
-      jsonResp = await callGeminiEndpoint(url, payload);
-      break;
-    } catch (err) {
-      lastErr = err;
-      if (err.status === 429) throw err; // quota hit — don't hammer second endpoint
-    }
-  }
-  if (!jsonResp) {
-    if (lastErr) throw lastErr;
-    return null;
-  }
+  const model = await resolveWorkingGeminiModel(apiKey);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const jsonResp = await callGeminiEndpoint(url, payload);
+  if (!jsonResp) return null;
 
   const text = jsonResp?.candidates?.[0]?.content?.parts?.[0]?.text || '';
   const match = text.match(/\{[\s\S]*\}/);

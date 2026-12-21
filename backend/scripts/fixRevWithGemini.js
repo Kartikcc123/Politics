@@ -103,6 +103,7 @@ async function main() {
     if (!holder) {
       await col.updateOne({ _id: d._id }, { $set: patch });
       directFixed++;
+      console.log(`  [FIXED] P${d.partNumber} #${d.voterSerial} | ${patch.name || d.name} | ${d.voterId} -> ${gem.voterId}`);
     } else {
       const holderNoPart = !holder.partNumber || !/^\d{1,3}$/.test(String(holder.partNumber).trim());
       const holderSamePart = String(holder.partNumber || '').trim() === String(d.partNumber || '').trim();
@@ -119,6 +120,7 @@ async function main() {
         await col.deleteOne({ _id: holder._id });
         await col.updateOne({ _id: d._id }, { $set: patch });
         collisionMerged++;
+        console.log(`  [MERGED] P${d.partNumber} #${d.voterSerial} | ${patch.name || d.name} | ${d.voterId} -> ${gem.voterId}`);
       } else {
         diffPerson++;
       }
