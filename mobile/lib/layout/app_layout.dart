@@ -365,60 +365,63 @@ class DesktopHeader extends StatelessWidget {
             const SizedBox(width: 4),
           ],
           if (showNotifications) ...[
-            FutureBuilder<Map<String, dynamic>>(
-              future: api.get('/api/notifications/today'),
-              builder: (context, snapshot) {
-                final count = snapshot.data?['count'] ?? 0;
-                return Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    IconButton.filledTonal(
-                      tooltip: 'आज की सूचनाएँ',
-                      style: IconButton.styleFrom(backgroundColor: softBlue),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CelebrationsPage(),
-                        ),
-                      ),
-                      icon: const Icon(
-                        Icons.notifications_none_rounded,
-                        color: navy,
-                        size: 21,
-                      ),
-                    ),
-                    if (count > 0)
-                      Positioned(
-                        right: -2,
-                        top: -2,
-                        child: Container(
-                          constraints: const BoxConstraints(minWidth: 18),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 5,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: rose,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Colors.white,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Text(
-                            count > 99 ? '99+' : '$count',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w900,
-                            ),
+            ValueListenableBuilder<int>(
+              valueListenable: api.dataVersion,
+              builder: (context, _, __) => FutureBuilder<Map<String, dynamic>>(
+                future: api.get('/api/notifications/today'),
+                builder: (context, snapshot) {
+                  final count = snapshot.data?['count'] ?? 0;
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      IconButton.filledTonal(
+                        tooltip: 'आज की सूचनाएँ व कार्यक्रम',
+                        style: IconButton.styleFrom(backgroundColor: softBlue),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CelebrationsPage(),
                           ),
                         ),
+                        icon: const Icon(
+                          Icons.notifications_none_rounded,
+                          color: navy,
+                          size: 21,
+                        ),
                       ),
-                  ],
-                );
-              },
+                      if (count > 0)
+                        Positioned(
+                          right: -2,
+                          top: -2,
+                          child: Container(
+                            constraints: const BoxConstraints(minWidth: 18),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: rose,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Text(
+                              count > 99 ? '99+' : '$count',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
             ),
             const SizedBox(width: 12),
           ],

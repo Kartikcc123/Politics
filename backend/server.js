@@ -141,6 +141,7 @@ app.use('/api/political-analytics', require('./src/routes/politicalAnalytics'));
 app.use('/api/messages', requestLogger, require('./src/routes/messages'));
 app.use('/api/notifications', require('./src/routes/notifications'));
 app.use('/api/follow-ups', requestLogger, require('./src/routes/followUps'));
+app.use('/api/calendar-events', requestLogger, require('./src/routes/calendarEvents'));
 
 // Serve installable Flutter Web Desktop/Mobile PWA at root (https://politics.mathxmedia.tech)
 const webAppDir = path.join(__dirname, 'public', 'web');

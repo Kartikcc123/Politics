@@ -59,6 +59,17 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
   final _minAgeCtrl = TextEditingController();
   final _maxAgeCtrl = TextEditingController();
   final _horizontalCtrl = ScrollController();
+  final _verticalCtrl = ScrollController();
+
+  // Staged Draft Edits + Undo / Redo + Last Edited Jump (prevents accidental saves & scroll jumps)
+  final Map<String, Map<String, dynamic>> _pendingEdits = {};
+  final Map<String, Map<String, dynamic>> _originalSnapshots = {};
+  final List<_SpreadsheetEditAction> _undoStack = [];
+  final List<_SpreadsheetEditAction> _redoStack = [];
+  String? _lastEditedMemberId;
+  String? _lastEditedField;
+  String? _lastEditedName;
+  bool _savingDrafts = false;
 
   Timer? _debounce;
   bool _loading = true;
@@ -141,6 +152,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     _minAgeCtrl.dispose();
     _maxAgeCtrl.dispose();
     _horizontalCtrl.dispose();
+    _verticalCtrl.dispose();
     super.dispose();
   }
 
@@ -1073,34 +1085,278 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     nextMaxAgeCtrl.dispose();
   }
 
+  Future<bool> _confirmDiscardOrSavePending() async {
+    if (_pendingEdits.isEmpty) return true;
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.save_as_rounded, color: orange),
+            SizedBox(width: 8),
+            Expanded(child: Text('बिना सेव किए बदलाव बाकी हैं')),
+          ],
+        ),
+        content: Text(
+          'आपने ${_pendingEdits.length} मतदाता रिकॉर्ड में बदलाव किए हैं जो अभी सेव नहीं हुए हैं। आगे बढ़ने से पहले क्या करना चाहते हैं?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'cancel'),
+            child: const Text('रुकें'),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            onPressed: () => Navigator.pop(ctx, 'discard'),
+            child: const Text('बिना सेव छोड़ें'),
+          ),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: green),
+            onPressed: () => Navigator.pop(ctx, 'save'),
+            icon: const Icon(Icons.save_rounded, size: 18),
+            label: Text('सेव करें (${_pendingEdits.length})'),
+          ),
+        ],
+      ),
+    );
+    if (choice == 'save') {
+      return await _saveAllDrafts();
+    }
+    if (choice == 'discard') {
+      _clearDraftState(restoreRows: true);
+      return true;
+    }
+    return false;
+  }
+
+  void _clearDraftState({bool restoreRows = false}) {
+    setState(() {
+      if (restoreRows) {
+        for (final entry in _originalSnapshots.entries) {
+          final rowIdx = _rows.indexWhere((r) => '${r['_id'] ?? ''}' == entry.key);
+          if (rowIdx != -1) {
+            for (final kv in entry.value.entries) {
+              _rows[rowIdx][kv.key] = kv.value;
+            }
+          }
+        }
+      }
+      _pendingEdits.clear();
+      _originalSnapshots.clear();
+      _undoStack.clear();
+      _redoStack.clear();
+    });
+  }
+
+  void _syncPendingField(String id, String field, dynamic currentValue) {
+    final orig = _originalSnapshots[id];
+    final isBackToOriginal = orig != null &&
+        orig.containsKey(field) &&
+        '${orig[field] ?? ''}' == '${currentValue ?? ''}';
+    if (isBackToOriginal) {
+      _pendingEdits[id]?.remove(field);
+      if (_pendingEdits[id]?.isEmpty ?? false) {
+        _pendingEdits.remove(id);
+      }
+    } else {
+      _pendingEdits.putIfAbsent(id, () => <String, dynamic>{})[field] =
+          currentValue;
+    }
+  }
+
+  void _scrollToMemberRow(String memberId) {
+    final idx = _rows.indexWhere((r) => '${r['_id'] ?? ''}' == memberId);
+    if (idx == -1 || !_verticalCtrl.hasClients) return;
+    final targetOffset = (idx * 50.0 - 120.0).clamp(
+      0.0,
+      _verticalCtrl.position.maxScrollExtent,
+    );
+    _verticalCtrl.animateTo(
+      targetOffset,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  void _undoLastEdit() {
+    if (_undoStack.isEmpty) return;
+    final action = _undoStack.removeLast();
+    _redoStack.add(action);
+    setState(() {
+      final rowIdx =
+          _rows.indexWhere((r) => '${r['_id'] ?? ''}' == action.memberId);
+      if (rowIdx != -1) {
+        _rows[rowIdx][action.field] = action.oldValue;
+      }
+      _syncPendingField(action.memberId, action.field, action.oldValue);
+      _lastEditedMemberId = action.memberId;
+      _lastEditedField = action.field;
+      _lastEditedName = action.memberName;
+    });
+    _scrollToMemberRow(action.memberId);
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('↩ Undo: ${action.memberName} (${action.field}) वापस किया गया'),
+        duration: const Duration(milliseconds: 1400),
+      ),
+    );
+  }
+
+  void _redoLastEdit() {
+    if (_redoStack.isEmpty) return;
+    final action = _redoStack.removeLast();
+    _undoStack.add(action);
+    setState(() {
+      final rowIdx =
+          _rows.indexWhere((r) => '${r['_id'] ?? ''}' == action.memberId);
+      if (rowIdx != -1) {
+        _rows[rowIdx][action.field] = action.newValue;
+      }
+      _syncPendingField(action.memberId, action.field, action.newValue);
+      _lastEditedMemberId = action.memberId;
+      _lastEditedField = action.field;
+      _lastEditedName = action.memberName;
+    });
+    _scrollToMemberRow(action.memberId);
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('↪ Redo: ${action.memberName} (${action.field}) फिर लागू किया गया'),
+        duration: const Duration(milliseconds: 1400),
+      ),
+    );
+  }
+
+  void _jumpToLastEdited() {
+    final id = _lastEditedMemberId;
+    if (id == null || id.isEmpty) return;
+    final idx = _rows.indexWhere((r) => '${r['_id'] ?? ''}' == id);
+    if (idx == -1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('अंतिम एडिट किया गया मतदाता इस पेज पर नहीं है।'),
+        ),
+      );
+      return;
+    }
+    _scrollToMemberRow(id);
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '📍 अंतिम एडिट: ${_lastEditedName ?? 'मतदाता'} (पंक्ति #${idx + 1})',
+        ),
+        duration: const Duration(milliseconds: 1500),
+      ),
+    );
+  }
+
+  Future<bool> _saveAllDrafts() async {
+    if (_pendingEdits.isEmpty || _savingDrafts) return true;
+    setState(() => _savingDrafts = true);
+    int savedCount = 0;
+    final failedIds = <String>[];
+    final entries = _pendingEdits.entries
+        .map((e) => MapEntry(e.key, Map<String, dynamic>.from(e.value)))
+        .toList();
+    try {
+      for (final entry in entries) {
+        try {
+          await api.put('/api/members/${entry.key}', entry.value);
+          savedCount++;
+          _pendingEdits.remove(entry.key);
+          _originalSnapshots.remove(entry.key);
+        } catch (_) {
+          failedIds.add(entry.key);
+        }
+      }
+      if (savedCount > 0) {
+        await OfflineVoterCache.clear();
+        api.notifyDataChanged();
+      }
+      if (!mounted) return failedIds.isEmpty;
+      setState(() {
+        _savingDrafts = false;
+        if (failedIds.isEmpty) {
+          _undoStack.clear();
+          _redoStack.clear();
+        }
+      });
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: failedIds.isEmpty ? green : orange,
+          content: Text(
+            failedIds.isEmpty
+                ? '✅ $savedCount मतदाताओं के सभी बदलाव सुरक्षित सेव हो गए!'
+                : '⚠️ $savedCount सेव हुए, ${failedIds.length} में त्रुटि आई — दोबारा प्रयास करें।',
+          ),
+        ),
+      );
+      return failedIds.isEmpty;
+    } catch (e) {
+      if (mounted) {
+        setState(() => _savingDrafts = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('सेव त्रुटि: $e')),
+        );
+      }
+      return false;
+    }
+  }
+
   Future<void> _updateCell(
     Map<String, dynamic> row,
     Map<String, dynamic> updates,
   ) async {
     final id = '${row['_id'] ?? ''}'.trim();
     if (id.isEmpty) return;
-    try {
-      await api.put('/api/members/$id', updates);
-      await OfflineVoterCache.clear();
-      api.notifyDataChanged();
-      if (!mounted) return;
-      setState(() {
-        for (final entry in updates.entries) {
-          row[entry.key] = entry.value;
+    final rowIdx = _rows.indexWhere((r) => '${r['_id'] ?? ''}' == id);
+    final memberName = '${row['name'] ?? 'मतदाता'}'.trim();
+    var anyChanged = false;
+
+    setState(() {
+      for (final entry in updates.entries) {
+        final field = entry.key;
+        final newVal = entry.value;
+        final oldVal = row[field];
+        if ('${oldVal ?? ''}' == '${newVal ?? ''}') continue;
+
+        anyChanged = true;
+        final snap = _originalSnapshots.putIfAbsent(id, () => <String, dynamic>{});
+        if (!snap.containsKey(field)) {
+          snap[field] = oldVal;
         }
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('सेल अपडेट हो गया'),
-          duration: Duration(milliseconds: 1100),
+        row[field] = newVal;
+        _undoStack.add(
+          _SpreadsheetEditAction(
+            memberId: id,
+            memberName: memberName,
+            field: field,
+            oldValue: oldVal,
+            newValue: newVal,
+            rowIndex: rowIdx,
+          ),
+        );
+        _redoStack.clear();
+        _syncPendingField(id, field, newVal);
+        _lastEditedMemberId = id;
+        _lastEditedField = field;
+        _lastEditedName = memberName;
+      }
+    });
+
+    if (!anyChanged) return;
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '✏️ ड्राफ्ट में बदला गया (${_pendingEdits.length} बाकी) — ऊपर "सेव करें" दबाएं या Undo करें',
         ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('अपडेट त्रुटि: $e')),
-      );
-    }
+        duration: const Duration(milliseconds: 1600),
+      ),
+    );
   }
 
   Future<void> _applyBulkFindReplace({
@@ -1389,7 +1645,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('सेव करें'),
+              child: const Text('लागू करें'),
             ),
           ],
         ),
@@ -1925,17 +2181,29 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     VoidCallback? onLongPress,
     double maxWidth = 170,
     bool bold = false,
+    bool isDirty = false,
     String? subtitle,
   }) {
     final text = value.trim().isEmpty ? '—' : value.trim();
     return DataCell(
       ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth, minWidth: 55),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          decoration: isDirty
+              ? BoxDecoration(
+                  color: const Color(0xffFEF3C7),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: const Color(0xffF59E0B), width: 1),
+                )
+              : null,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (isDirty) ...[
+                const Icon(Icons.circle, size: 7, color: Color(0xffD97706)),
+                const SizedBox(width: 4),
+              ],
               Flexible(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -1947,8 +2215,12 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.5,
-                        fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
-                        color: text == '—' ? muted : navy,
+                        fontWeight: (bold || isDirty)
+                            ? FontWeight.w800
+                            : FontWeight.w600,
+                        color: isDirty
+                            ? const Color(0xff92400E)
+                            : (text == '—' ? muted : navy),
                       ),
                     ),
                     if (subtitle != null && subtitle.trim().isNotEmpty)
@@ -1962,8 +2234,13 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 ),
               ),
               const SizedBox(width: 4),
-              const Icon(Icons.edit_outlined,
-                  size: 12, color: Color(0xff94a3b8)),
+              Icon(
+                Icons.edit_outlined,
+                size: 12,
+                color: isDirty
+                    ? const Color(0xffD97706)
+                    : const Color(0xff94a3b8),
+              ),
             ],
           ),
         ),
@@ -1982,39 +2259,51 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
     final allSelectedOnPage =
         allPageIds.isNotEmpty && allPageIds.every(_selectedIds.contains);
     final filterCount = _activeFilterCount;
+    final embedded = !Navigator.of(context).canPop();
+    final hasDraftTools = _pendingEdits.isNotEmpty ||
+        _undoStack.isNotEmpty ||
+        _redoStack.isNotEmpty ||
+        _lastEditedMemberId != null;
 
     return Scaffold(
       backgroundColor: const Color(0xfff8fafc),
-      appBar: AppBar(
-        title: const Text('एक्सेल शीट व्यू (तेज़ सर्च व एडिट)'),
-        actions: [
-          IconButton(
-            tooltip: 'एक साथ नाम / शब्द बदलें (Find & Replace)',
-            onPressed: _openFindReplaceDialog,
-            icon: const Icon(Icons.find_replace_rounded),
-          ),
-          IconButton(
-            tooltip: 'Refresh',
-            onPressed: _loading ? null : () => _loadPage(resetPage: false),
-            icon: const Icon(Icons.refresh_rounded),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilledButton.icon(
-              onPressed: _exporting ? null : _exportCurrentSheet,
-              icon: _exporting
-                  ? const SizedBox(
-                      width: 14,
-                      height: 14,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
-                    )
-                  : const Icon(Icons.download_rounded, size: 18),
-              label: const Text('Excel'),
+      appBar: embedded
+          ? null
+          : AppBar(
+              title: const Text('एक्सेल शीट व्यू (तेज़ सर्च व एडिट)'),
+              actions: [
+                IconButton(
+                  tooltip: 'एक साथ नाम / शब्द बदलें (Find & Replace)',
+                  onPressed: _openFindReplaceDialog,
+                  icon: const Icon(Icons.find_replace_rounded),
+                ),
+                IconButton(
+                  tooltip: 'Refresh',
+                  onPressed: _loading
+                      ? null
+                      : () async {
+                          if (!await _confirmDiscardOrSavePending()) return;
+                          _loadPage(resetPage: false);
+                        },
+                  icon: const Icon(Icons.refresh_rounded),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilledButton.icon(
+                    onPressed: _exporting ? null : _exportCurrentSheet,
+                    icon: _exporting
+                        ? const SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white),
+                          )
+                        : const Icon(Icons.download_rounded, size: 18),
+                    label: const Text('Excel'),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
       body: Column(
         children: [
           // Top Excel-style Search & Multi-Filter Bar
@@ -2071,6 +2360,38 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                       label: Text(
                           filterCount > 0 ? 'फ़िल्टर ($filterCount)' : 'फ़िल्टर'),
                     ),
+                    if (embedded) ...[
+                      const SizedBox(width: 6),
+                      IconButton(
+                        tooltip: 'एक साथ नाम / शब्द बदलें (Find & Replace)',
+                        onPressed: _openFindReplaceDialog,
+                        icon: const Icon(Icons.find_replace_rounded, color: navy),
+                      ),
+                      IconButton(
+                        tooltip: 'Refresh',
+                        onPressed: _loading
+                            ? null
+                            : () async {
+                                if (!await _confirmDiscardOrSavePending()) {
+                                  return;
+                                }
+                                _loadPage(resetPage: false);
+                              },
+                        icon: const Icon(Icons.refresh_rounded, color: navy),
+                      ),
+                      FilledButton.icon(
+                        onPressed: _exporting ? null : _exportCurrentSheet,
+                        icon: _exporting
+                            ? const SizedBox(
+                                width: 14,
+                                height: 14,
+                                child: CircularProgressIndicator(
+                                    strokeWidth: 2, color: Colors.white),
+                              )
+                            : const Icon(Icons.download_rounded, size: 18),
+                        label: const Text('Excel'),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -2446,6 +2767,107 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
             ),
           ),
           const Divider(height: 1),
+          // Sticky Draft Save + Undo / Redo + Jump-to-Last-Edited Toolbar
+          if (hasDraftTools)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: const BoxDecoration(
+                color: Color(0xffFFFBEB),
+                border: Border(
+                  bottom: BorderSide(color: Color(0xffFCD34D), width: 1.2),
+                ),
+              ),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    const Icon(Icons.edit_note_rounded,
+                        color: Color(0xffB45309), size: 20),
+                    const SizedBox(width: 6),
+                    Text(
+                      _pendingEdits.isNotEmpty
+                          ? '${_pendingEdits.length} मतदाता एडिट (ड्राफ्ट)'
+                          : 'एडिट इतिहास तैयार',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12.5,
+                        color: Color(0xff92400E),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    OutlinedButton.icon(
+                      onPressed: _undoStack.isEmpty ? null : _undoLastEdit,
+                      icon: const Icon(Icons.undo_rounded, size: 16),
+                      label: Text(
+                          'Undo${_undoStack.isNotEmpty ? ' (${_undoStack.length})' : ''}'),
+                      style: OutlinedButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        foregroundColor: navy,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    OutlinedButton.icon(
+                      onPressed: _redoStack.isEmpty ? null : _redoLastEdit,
+                      icon: const Icon(Icons.redo_rounded, size: 16),
+                      label: Text(
+                          'Redo${_redoStack.isNotEmpty ? ' (${_redoStack.length})' : ''}'),
+                      style: OutlinedButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        foregroundColor: navy,
+                      ),
+                    ),
+                    if (_lastEditedMemberId != null) ...[
+                      const SizedBox(width: 6),
+                      OutlinedButton.icon(
+                        onPressed: _jumpToLastEdited,
+                        icon: const Icon(Icons.my_location_rounded, size: 16),
+                        label: const Text('अंतिम एडिट'),
+                        style: OutlinedButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          foregroundColor: blue,
+                        ),
+                      ),
+                    ],
+                    if (_pendingEdits.isNotEmpty) ...[
+                      const SizedBox(width: 10),
+                      TextButton.icon(
+                        onPressed: _savingDrafts
+                            ? null
+                            : () => _clearDraftState(restoreRows: true),
+                        icon: const Icon(Icons.restore_rounded, size: 16),
+                        label: const Text('सब वापस करें'),
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          foregroundColor: Colors.red,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: green,
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        onPressed: _savingDrafts ? null : _saveAllDrafts,
+                        icon: _savingDrafts
+                            ? const SizedBox(
+                                width: 14,
+                                height: 14,
+                                child: CircularProgressIndicator(
+                                    strokeWidth: 2, color: Colors.white),
+                              )
+                            : const Icon(Icons.save_rounded, size: 16),
+                        label: Text(
+                          _savingDrafts
+                              ? 'सेव हो रहा है...'
+                              : 'सेव करें (${_pendingEdits.length})',
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
           // Spreadsheet Body
           Expanded(
             child: _loading
@@ -2479,6 +2901,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                               controller: _horizontalCtrl,
                               scrollDirection: Axis.horizontal,
                               child: SingleChildScrollView(
+                                controller: _verticalCtrl,
                                 child: DataTable(
                                   columnSpacing: 14,
                                   horizontalMargin: 12,
@@ -2621,14 +3044,28 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                     final guardian = '${r['guardianName'] ?? r['relativeName'] ?? ''}'
                                         .trim();
                                     final isFav = r['isFavorite'] == true;
+                                    final dirtyFields = _pendingEdits[id];
+                                    final isRowDirty = dirtyFields != null &&
+                                        dirtyFields.isNotEmpty;
+                                    final isLastEdited =
+                                        _lastEditedMemberId == id;
+                                    bool cellDirty(String f) =>
+                                        dirtyFields?.containsKey(f) == true;
 
                                     return DataRow(
                                       color: WidgetStatePropertyAll(
-                                        isSelected
-                                            ? blue.withValues(alpha: .08)
-                                            : (idx.isEven
-                                                ? Colors.white
-                                                : const Color(0xfff8fafc)),
+                                        isLastEdited
+                                            ? const Color(0xffFEF08A)
+                                                .withValues(alpha: .55)
+                                            : isRowDirty
+                                                ? const Color(0xffFFFBEB)
+                                                : isSelected
+                                                    ? blue.withValues(
+                                                        alpha: .08)
+                                                    : (idx.isEven
+                                                        ? Colors.white
+                                                        : const Color(
+                                                            0xfff8fafc)),
                                       ),
                                       cells: [
                                         DataCell(
@@ -2666,6 +3103,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                           '${r['voterSerial'] ?? ''}',
                                           maxWidth: 70,
                                           bold: true,
+                                          isDirty: cellDirty('voterSerial'),
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'voterSerial',
@@ -2677,6 +3115,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                           '${r['name'] ?? ''}',
                                           maxWidth: 170,
                                           bold: true,
+                                          isDirty: cellDirty('name'),
                                           onLongPress: () => _copyToClipboard(
                                               'name', 'नाम', r['name']),
                                           onTap: () => _editTextCell(
@@ -2688,6 +3127,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           guardian,
                                           maxWidth: 160,
+                                          isDirty: cellDirty('guardianName'),
                                           onLongPress: () => _copyToClipboard(
                                               'guardianName',
                                               'पिता / पति',
@@ -2699,13 +3139,22 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                             initialValue: guardian,
                                           ),
                                         ),
-                                        DataCell(Text('${r['voterId'] ?? '-'}',
-                                            style: const TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w600))),
+                                        _editableCell(
+                                          '${r['voterId'] ?? ''}',
+                                          maxWidth: 145,
+                                          bold: true,
+                                          isDirty: cellDirty('voterId'),
+                                          onTap: () => _editTextCell(
+                                            r,
+                                            field: 'voterId',
+                                            label: 'EPIC ID',
+                                            allowBulkSimilar: false,
+                                          ),
+                                        ),
                                         _editableCell(
                                           '${r['age'] ?? ''}',
                                           maxWidth: 65,
+                                          isDirty: cellDirty('age'),
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'age',
@@ -2716,6 +3165,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           genderLabel,
                                           maxWidth: 80,
+                                          isDirty: cellDirty('gender'),
                                           onTap: () => _editChoiceCell(
                                             r,
                                             field: 'gender',
@@ -2727,6 +3177,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['mobile'] ?? ''}',
                                           maxWidth: 130,
+                                          isDirty: cellDirty('mobile'),
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'mobile',
@@ -2737,6 +3188,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['houseNumber'] ?? ''}',
                                           maxWidth: 95,
+                                          isDirty: cellDirty('houseNumber'),
                                           onLongPress: () => _copyToClipboard(
                                               'houseNumber',
                                               'मकान नं.',
@@ -2750,6 +3202,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['village'] ?? ''}',
                                           maxWidth: 140,
+                                          isDirty: cellDirty('village'),
                                           onLongPress: () => _copyToClipboard(
                                               'village', 'गाँव', r['village']),
                                           onTap: () => _editDropdownFieldCell(
@@ -2761,6 +3214,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['gramPanchayat'] ?? ''}',
                                           maxWidth: 145,
+                                          isDirty: cellDirty('gramPanchayat'),
                                           onLongPress: () => _copyToClipboard(
                                               'gramPanchayat',
                                               'ग्राम पंचायत',
@@ -2774,6 +3228,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['tehsil'] ?? ''}',
                                           maxWidth: 135,
+                                          isDirty: cellDirty('tehsil'),
                                           onLongPress: () => _copyToClipboard(
                                               'tehsil',
                                               'तहसील / समिति',
@@ -2787,6 +3242,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['sectionName'] ?? ''}',
                                           maxWidth: 160,
+                                          isDirty: cellDirty('sectionName'),
                                           onLongPress: () => _copyToClipboard(
                                               'sectionName',
                                               'अनुभाग',
@@ -2800,6 +3256,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['caste'] ?? ''}',
                                           maxWidth: 130,
+                                          isDirty: cellDirty('caste'),
                                           onLongPress: () => _copyToClipboard(
                                               'caste', 'जाति', r['caste']),
                                           onTap: () => _editCasteCell(
@@ -2811,6 +3268,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['subCaste'] ?? ''}',
                                           maxWidth: 130,
+                                          isDirty: cellDirty('subCaste'),
                                           onLongPress: () => _copyToClipboard(
                                               'subCaste',
                                               'उपजाति',
@@ -2824,6 +3282,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['gotra'] ?? ''}',
                                           maxWidth: 120,
+                                          isDirty: cellDirty('gotra'),
                                           onLongPress: () => _copyToClipboard(
                                               'gotra', 'गोत्र', r['gotra']),
                                           onTap: () => _editCasteCell(
@@ -2835,6 +3294,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           partyLabel,
                                           maxWidth: 135,
+                                          isDirty: cellDirty('partyPreference'),
                                           onTap: () => _editChoiceCell(
                                             r,
                                             field: 'partyPreference',
@@ -2846,6 +3306,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['organizationPost'] ?? ''}',
                                           maxWidth: 140,
+                                          isDirty: cellDirty('organizationPost'),
                                           onLongPress: () => _copyToClipboard(
                                               'organizationPost',
                                               'पद',
@@ -2859,6 +3320,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['occupation'] ?? ''}',
                                           maxWidth: 135,
+                                          isDirty: cellDirty('occupation'),
                                           onLongPress: () => _copyToClipboard(
                                               'occupation',
                                               'व्यवसाय',
@@ -2872,6 +3334,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['education'] ?? ''}',
                                           maxWidth: 135,
+                                          isDirty: cellDirty('education'),
                                           onLongPress: () => _copyToClipboard(
                                               'education',
                                               'शिक्षा',
@@ -2885,6 +3348,7 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                                         _editableCell(
                                           '${r['notes'] ?? ''}',
                                           maxWidth: 180,
+                                          isDirty: cellDirty('notes'),
                                           onTap: () => _editTextCell(
                                             r,
                                             field: 'notes',
@@ -2985,7 +3449,8 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 OutlinedButton.icon(
                   onPressed: (_loading || _page <= 1)
                       ? null
-                      : () {
+                      : () async {
+                          if (!await _confirmDiscardOrSavePending()) return;
                           _page--;
                           _loadPage(resetPage: false);
                         },
@@ -3000,7 +3465,8 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
                 OutlinedButton.icon(
                   onPressed: (_loading || _page >= _totalPages)
                       ? null
-                      : () {
+                      : () async {
+                          if (!await _confirmDiscardOrSavePending()) return;
                           _page++;
                           _loadPage(resetPage: false);
                         },
@@ -3014,4 +3480,22 @@ class _VoterSpreadsheetPageState extends State<VoterSpreadsheetPage> {
       ),
     );
   }
+}
+
+class _SpreadsheetEditAction {
+  const _SpreadsheetEditAction({
+    required this.memberId,
+    required this.memberName,
+    required this.field,
+    required this.oldValue,
+    required this.newValue,
+    required this.rowIndex,
+  });
+
+  final String memberId;
+  final String memberName;
+  final String field;
+  final dynamic oldValue;
+  final dynamic newValue;
+  final int rowIndex;
 }

@@ -1008,34 +1008,60 @@ class _ConfigurablePrintPageState extends State<ConfigurablePrintPage> {
 
   @override
   Widget build(BuildContext context) {
+    final embedded = !Navigator.of(context).canPop();
     return Scaffold(
       backgroundColor: const Color(0xfff8fafc),
-      appBar: AppBar(
-        title: const Text('स्मार्ट PDF व Excel एक्सपोर्ट', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.white,
-        foregroundColor: navy,
-        elevation: 0.5,
-        actions: [
-          IconButton(
-            icon: isDownloadingExcel
-                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xff16a34a)))
-                : const Icon(Icons.table_view_rounded, color: Color(0xff16a34a)),
-            tooltip: 'Excel डाउनलोड करें',
-            onPressed: isDownloadingExcel ? null : _handleDownloadExcel,
-          ),
-          IconButton(
-            icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'रिफ्रेश करें',
-            onPressed: _loadHierarchy,
-          ),
-        ],
-      ),
+      appBar: embedded
+          ? null
+          : AppBar(
+              title: const Text('स्मार्ट PDF व Excel एक्सपोर्ट', style: TextStyle(fontWeight: FontWeight.bold)),
+              backgroundColor: Colors.white,
+              foregroundColor: navy,
+              elevation: 0.5,
+              actions: [
+                IconButton(
+                  icon: isDownloadingExcel
+                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xff16a34a)))
+                      : const Icon(Icons.table_view_rounded, color: Color(0xff16a34a)),
+                  tooltip: 'Excel डाउनलोड करें',
+                  onPressed: isDownloadingExcel ? null : _handleDownloadExcel,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.refresh_rounded),
+                  tooltip: 'रिफ्रेश करें',
+                  onPressed: _loadHierarchy,
+                ),
+              ],
+            ),
       body: loading
           ? const Center(child: CircularProgressIndicator())
           : errorMessage != null
               ? _buildErrorView()
               : Column(
                   children: [
+                    if (embedded)
+                      Container(
+                        color: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            OutlinedButton.icon(
+                              onPressed: isDownloadingExcel ? null : _handleDownloadExcel,
+                              icon: isDownloadingExcel
+                                  ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                                  : const Icon(Icons.table_view_rounded, size: 17, color: Color(0xff16a34a)),
+                              label: const Text('Excel डाउनलोड'),
+                            ),
+                            const SizedBox(width: 8),
+                            IconButton(
+                              icon: const Icon(Icons.refresh_rounded, color: navy),
+                              tooltip: 'रिफ्रेश करें',
+                              onPressed: _loadHierarchy,
+                            ),
+                          ],
+                        ),
+                      ),
                     _buildStepIndicator(),
                     Expanded(
                       child: SingleChildScrollView(

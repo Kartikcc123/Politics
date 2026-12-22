@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../layout/app_layout.dart';
 import '../../widgets/mobile_components.dart';
 import '../activity/activity_page.dart';
+import '../calendar/calendar_events_page.dart';
 import '../messages/bulk_message_page.dart';
 import '../messages/whatsapp_page.dart';
 import '../reminders/reminder_dashboard_page.dart';
@@ -56,6 +57,12 @@ class MorePage extends StatelessWidget {
             const AdminReviewHubPage()),
     ];
     final workOptions = <_Option>[
+      _Option(
+          'कार्यक्रम कैलेंडर (इवेंट व निमंत्रण)',
+          'तारीख के अनुसार रैली, बैठक, निमंत्रण कार्ड फोटो और लाइव नोटिफिकेशन सेव करें',
+          Icons.calendar_month_rounded,
+          const Color(0xff2563EB),
+          const CalendarEventsPage()),
       _Option(
           'एक्सेल शीट व्यू (तेज़ सर्च व एडिट)',
           'एक्सेल की तरह टेबल में तेज़ी से सर्च, सेल-एडिट, जाति अपडेट और एक्सपोर्ट करें',
@@ -197,10 +204,15 @@ class MorePage extends StatelessWidget {
   }
 
   static void _open(BuildContext context, Widget page, String title) {
+    final hasOwnAppBar = page is VoterSpreadsheetPage ||
+        page is CalendarEventsPage ||
+        page is WhatsAppPage ||
+        page is ConfigurablePrintPage;
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => _StandalonePage(title: title, child: page),
+        builder: (_) =>
+            hasOwnAppBar ? page : _StandalonePage(title: title, child: page),
       ),
     );
   }

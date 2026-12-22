@@ -1,4 +1,6 @@
 const Member = require('../models/Member');
+const CalendarEvent = require('../models/CalendarEvent');
+const { getIstDateString } = require('./calendarEventController');
 const { applyMemberScope } = require('../utils/boothAccess');
 
 const monthDayExpr = (field) => ({
@@ -14,11 +16,40 @@ exports.today = async (req, res, next) => {
   try {
     const scope = applyMemberScope(req.currentUser, {});
     const daysAhead = Math.min(Math.max(Number(req.query.days) || 0, 0), 30);
+    const todayIst = getIstDateString(0);
+    const tomorrowIst = getIstDateString(1);
+    const futureLimitIst = getIstDateString(Math.max(daysAhead, 3));
+
+    const [todayEvents, upcomingEvents] = await Promise.all([
+      CalendarEvent.find({
+        date: todayIst,
+        status: { $ne: 'cancelled' },
+        reminderEnabled: { $ne: false },
+      })
+        .sort({ time: 1, createdAt: -1 })
+        .lean(),
+      CalendarEvent.find({
+        date: { $gt: todayIst, $lte: futureLimitIst },
+        status: { $ne: 'cancelled' },
+        reminderEnabled: { $ne: false },
+      })
+        .sort({ date: 1, time: 1 })
+        .limit(20)
+        .lean(),
+    ]);
 
     if (daysAhead === 0) {
       const birthdays = await Member.find({ ...scope, ...monthDayExpr('dob') }).populate('party ward booth').lean();
       const anniversaries = await Member.find({ ...scope, ...monthDayExpr('anniversary') }).populate('party ward booth').lean();
-      return res.json({ birthdays, anniversaries, count: birthdays.length + anniversaries.length });
+      return res.json({
+        today: todayIst,
+        tomorrow: tomorrowIst,
+        calendarEvents: todayEvents,
+        upcomingEvents,
+        birthdays,
+        anniversaries,
+        count: birthdays.length + anniversaries.length + todayEvents.length,
+      });
     }
 
     // Fetch members with DOB or Anniversary defined to calculate upcoming dates in JS
@@ -46,9 +77,13 @@ exports.today = async (req, res, next) => {
     const anniversaries = members.filter((m) => isUpcoming(m.anniversary));
 
     res.json({
+      today: todayIst,
+      tomorrow: tomorrowIst,
+      calendarEvents: todayEvents,
+      upcomingEvents,
       birthdays,
       anniversaries,
-      count: birthdays.length + anniversaries.length,
+      count: birthdays.length + anniversaries.length + todayEvents.length,
       daysAhead,
     });
   } catch (e) { next(e); }

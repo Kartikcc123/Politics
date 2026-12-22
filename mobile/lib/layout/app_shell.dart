@@ -6,11 +6,13 @@ import '../features/activity/activity_page.dart';
 import '../features/analytics/party_analytics_page.dart';
 import '../features/areas/samiti_hierarchy_page.dart';
 import '../features/auth/login_page.dart';
+import '../features/calendar/calendar_events_page.dart';
 import '../features/contacts/device_phonebook_page.dart';
 import '../features/members/bulk_location_edit_page.dart';
 import '../features/messages/bulk_message_page.dart';
 import '../features/messages/whatsapp_page.dart';
 import '../features/more/more_page.dart';
+import '../features/notifications/celebrations_page.dart';
 import '../features/reminders/reminder_dashboard_page.dart';
 import '../features/reports/configurable_print_page.dart';
 import '../features/reports/reports_page.dart';
@@ -35,6 +37,49 @@ class _AppShellState extends State<AppShell> {
   int selected = 0;
   int desktopSelected = 0;
   final pageController = PageController();
+  bool _checkedTodayEvents = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkTodayCalendarAlerts();
+  }
+
+  Future<void> _checkTodayCalendarAlerts() async {
+    if (_checkedTodayEvents) return;
+    _checkedTodayEvents = true;
+    try {
+      final data = await api.get('/api/notifications/today');
+      if (!mounted) return;
+      final events = List.from(data['calendarEvents'] ?? []);
+      if (events.isEmpty) return;
+      final firstTitle = '${(events.first as Map)['title'] ?? ''}'.trim();
+      final msg = events.length == 1
+          ? '📅 आज का कार्यक्रम: $firstTitle'
+          : '📅 आज ${events.length} कार्यक्रम निर्धारित हैं (जैसे: $firstTitle)';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 6),
+            backgroundColor: navy,
+            content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+            action: SnackBarAction(
+              label: 'देखें',
+              textColor: Colors.amberAccent,
+              onPressed: () {
+                if (!mounted) return;
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CelebrationsPage()),
+                );
+              },
+            ),
+          ),
+        );
+      });
+    } catch (_) {}
+  }
 
   void select(int index) {
     if (index == selected) return;
@@ -169,6 +214,11 @@ class _AppShellState extends State<AppShell> {
         'एक्सेल शीट व्यू (तेज़ एडिट)',
         Icons.table_chart_rounded,
         VoterSpreadsheetPage(key: ValueKey('desktop-spreadsheet')),
+      ),
+      const NavItem(
+        'कार्यक्रम कैलेंडर',
+        Icons.calendar_month_rounded,
+        CalendarEventsPage(key: ValueKey('desktop-calendar')),
       ),
       const NavItem(
         'पार्टी गणना व मतदान टिक',

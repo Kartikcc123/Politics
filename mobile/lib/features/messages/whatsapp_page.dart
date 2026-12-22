@@ -1257,49 +1257,84 @@ class _WhatsAppPageState extends State<WhatsAppPage> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     final totalWithMobile = _voters.where((v) => (v['mobile'] ?? '').toString().trim().isNotEmpty).length;
+    final embedded = !Navigator.of(context).canPop();
+
+    final tabBar = TabBar(
+      controller: _tabController,
+      indicatorColor: Colors.amberAccent,
+      indicatorWeight: 3,
+      labelColor: Colors.white,
+      unselectedLabelColor: Colors.white70,
+      labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
+      tabs: const [
+        Tab(icon: Icon(Icons.how_to_vote_rounded, size: 20), text: 'मतदाता सूची व पार्टी बल्क'),
+        Tab(icon: Icon(Icons.share_rounded, size: 20), text: 'डायरेक्ट शेयर व संपर्क'),
+      ],
+    );
 
     return Scaffold(
       backgroundColor: const Color(0xfff8fafc),
-      appBar: AppBar(
-        title: const Text('WhatsApp संदेश केंद्र', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
-        backgroundColor: const Color(0xff1e3a8a),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        actions: [
-          IconButton(
-            tooltip: 'लाइव अभियान स्थिति (Live Campaign Tracker)',
-            icon: const Icon(Icons.analytics_outlined),
-            onPressed: _showCampaignTrackerModal,
-          ),
-          IconButton(
-            tooltip: 'QR कनेक्ट व बल्क अभियान',
-            icon: const Icon(Icons.qr_code_scanner_rounded),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const BulkMessagePage()),
-              );
-            },
-          ),
-        ],
-        bottom: TabBar(
-          controller: _tabController,
-          indicatorColor: Colors.amberAccent,
-          indicatorWeight: 3,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white70,
-          labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
-          tabs: const [
-            Tab(icon: Icon(Icons.how_to_vote_rounded, size: 20), text: 'मतदाता सूची व पार्टी बल्क'),
-            Tab(icon: Icon(Icons.share_rounded, size: 20), text: 'डायरेक्ट शेयर व संपर्क'),
-          ],
-        ),
-      ),
-      body: TabBarView(
-        controller: _tabController,
+      appBar: embedded
+          ? null
+          : AppBar(
+              title: const Text('WhatsApp संदेश केंद्र', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+              backgroundColor: const Color(0xff1e3a8a),
+              foregroundColor: Colors.white,
+              elevation: 0,
+              actions: [
+                IconButton(
+                  tooltip: 'लाइव अभियान स्थिति (Live Campaign Tracker)',
+                  icon: const Icon(Icons.analytics_outlined),
+                  onPressed: _showCampaignTrackerModal,
+                ),
+                IconButton(
+                  tooltip: 'QR कनेक्ट व बल्क अभियान',
+                  icon: const Icon(Icons.qr_code_scanner_rounded),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const BulkMessagePage()),
+                    );
+                  },
+                ),
+              ],
+              bottom: tabBar,
+            ),
+      body: Column(
         children: [
-          _buildVoterListTab(totalWithMobile),
-          _buildDirectShareTab(),
+          if (embedded)
+            Material(
+              color: const Color(0xff1e3a8a),
+              child: Row(
+                children: [
+                  Expanded(child: tabBar),
+                  IconButton(
+                    tooltip: 'लाइव अभियान स्थिति (Live Campaign Tracker)',
+                    icon: const Icon(Icons.analytics_outlined, color: Colors.white),
+                    onPressed: _showCampaignTrackerModal,
+                  ),
+                  IconButton(
+                    tooltip: 'QR कनेक्ट व बल्क अभियान',
+                    icon: const Icon(Icons.qr_code_scanner_rounded, color: Colors.white),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const BulkMessagePage()),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                _buildVoterListTab(totalWithMobile),
+                _buildDirectShareTab(),
+              ],
+            ),
+          ),
         ],
       ),
       bottomNavigationBar: _selectedVoterIds.isNotEmpty
